@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
 
 interface PhaseDef {
@@ -65,34 +65,40 @@ const LINK_PT = iso(LINK_POS.gx, LINK_POS.gy);
 const JAR_PT = iso(JAR_POS.gx, JAR_POS.gy);
 const RELAY_PT = iso(RELAY_POS.gx, RELAY_POS.gy);
 
+const SLAB_W = iso(-2.5, 2.5);
+const SLAB_S = iso(2.5, 2.5);
+const SLAB_E = iso(2.5, -2.5);
+
+const TILES: { gx: number; gy: number; kind: 'farm' | 'link' | 'jar' | 'relay' | 'floor' }[] = [];
+for (let gx = -2; gx <= 2; gx++) {
+  for (let gy = -2; gy <= 2; gy++) {
+    let kind: 'farm' | 'link' | 'jar' | 'relay' | 'floor' = 'floor';
+    if (gx === LINK_POS.gx && gy === LINK_POS.gy) kind = 'link';
+    else if (gx === JAR_POS.gx && gy === JAR_POS.gy) kind = 'jar';
+    else if (gx === RELAY_POS.gx && gy === RELAY_POS.gy) kind = 'relay';
+    else if (CROP_TILES.some((c) => c.gx === gx && c.gy === gy)) kind = 'farm';
+    TILES.push({ gx, gy, kind });
+  }
+}
+
 export function SourceNetworkDiorama() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(stageRef, { amount: 0.2 });
+
   const [phase, setPhase] = useState(1);
   const [isPlaying, setIsPlaying] = useState(true);
 
+  const shouldAnimate = isPlaying && inView;
+
   useEffect(() => {
-    if (!isPlaying) return;
+    if (!shouldAnimate) return;
     const timer = setTimeout(() => {
       setPhase((prev) => (prev >= 3 ? 1 : prev + 1));
     }, phase === 3 ? 3400 : 2600);
     return () => clearTimeout(timer);
-  }, [isPlaying, phase]);
+  }, [shouldAnimate, phase]);
 
   const activePhase = PHASES[phase - 1];
-  const slabW = iso(-2.5, 2.5);
-  const slabS = iso(2.5, 2.5);
-  const slabE = iso(2.5, -2.5);
-
-  const tiles: { gx: number; gy: number; kind: 'farm' | 'link' | 'jar' | 'relay' | 'floor' }[] = [];
-  for (let gx = -2; gx <= 2; gx++) {
-    for (let gy = -2; gy <= 2; gy++) {
-      let kind: 'farm' | 'link' | 'jar' | 'relay' | 'floor' = 'floor';
-      if (gx === LINK_POS.gx && gy === LINK_POS.gy) kind = 'link';
-      else if (gx === JAR_POS.gx && gy === JAR_POS.gy) kind = 'jar';
-      else if (gx === RELAY_POS.gx && gy === RELAY_POS.gy) kind = 'relay';
-      else if (CROP_TILES.some((c) => c.gx === gx && c.gy === gy)) kind = 'farm';
-      tiles.push({ gx, gy, kind });
-    }
-  }
 
   return (
     <div className="space-y-4">
@@ -174,6 +180,7 @@ export function SourceNetworkDiorama() {
       {/* Stone-brick 3D Stage */}
       <div className="stone-brick-frame overflow-hidden rounded-md p-3 sm:p-5">
         <div
+          ref={stageRef}
           className="relative mx-auto w-full max-w-[680px] overflow-hidden rounded-sm border-2 border-[#161410] bg-[radial-gradient(circle_at_50%_46%,rgba(168,85,247,0.2),rgba(13,11,22,0.98)_70%)]"
           style={{ aspectRatio: `${W} / ${H}` }}
         >
@@ -183,18 +190,18 @@ export function SourceNetworkDiorama() {
 
           <svg viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 z-0 h-full w-full">
             <polygon
-              points={`${slabW.x},${slabW.y} ${slabS.x},${slabS.y} ${slabS.x},${slabS.y + SLAB} ${slabW.x},${slabW.y + SLAB}`}
+              points={`${SLAB_W.x},${SLAB_W.y} ${SLAB_S.x},${SLAB_S.y} ${SLAB_S.x},${SLAB_S.y + SLAB} ${SLAB_W.x},${SLAB_W.y + SLAB}`}
               fill="#191624"
               stroke="#3b334f"
               strokeWidth="1.2"
             />
             <polygon
-              points={`${slabS.x},${slabS.y} ${slabE.x},${slabE.y} ${slabE.x},${slabE.y + SLAB} ${slabS.x},${slabS.y + SLAB}`}
+              points={`${SLAB_S.x},${SLAB_S.y} ${SLAB_E.x},${SLAB_E.y} ${SLAB_E.x},${SLAB_E.y + SLAB} ${SLAB_S.x},${SLAB_S.y + SLAB}`}
               fill="#110f1a"
               stroke="#2f2840"
               strokeWidth="1.2"
             />
-            {tiles.map(({ gx, gy, kind }) => {
+            {TILES.map(({ gx, gy, kind }) => {
               const isChecker = (gx + gy) % 2 === 0;
               let fill = isChecker ? '#262235' : '#211d2e';
               let stroke = '#3c3452';
@@ -227,120 +234,137 @@ export function SourceNetworkDiorama() {
               );
             })}
 
-            {/* Phase 2+: Sourcelink -> Source Jar stream */}
             {phase >= 2 && (
-              <motion.path
+              <path
                 d={`M ${LINK_PT.x} ${LINK_PT.y - 34} Q ${(LINK_PT.x + JAR_PT.x) / 2} ${JAR_PT.y - 98} ${JAR_PT.x} ${JAR_PT.y - 38}`}
                 fill="none"
                 stroke="#e879f9"
                 strokeWidth="2.8"
                 strokeDasharray="6 6"
-                animate={{ strokeDashoffset: [0, -24] }}
-                transition={{ repeat: Infinity, duration: 0.9, ease: 'linear' }}
+                className={inView ? 'iso-dash-line' : undefined}
               />
             )}
 
-            {/* Phase 3: Source Jar -> Source Relay long-range beam */}
             {phase >= 3 && (
-              <motion.path
+              <path
                 d={`M ${JAR_PT.x} ${JAR_PT.y - 38} Q ${(JAR_PT.x + RELAY_PT.x) / 2} ${RELAY_PT.y - 104} ${RELAY_PT.x} ${RELAY_PT.y - 36}`}
                 fill="none"
                 stroke="#facc15"
                 strokeWidth="2.8"
                 strokeDasharray="6 6"
-                animate={{ strokeDashoffset: [0, -24] }}
-                transition={{ repeat: Infinity, duration: 0.85, ease: 'linear' }}
+                className={inView ? 'iso-dash-line-fast' : undefined}
               />
             )}
           </svg>
 
-          {/* Wheat crops around Agronomic Sourcelink */}
+          {/* Wheat crops centered directly on their farm tiles */}
           {CROP_TILES.map((c, idx) => {
             const pt = iso(c.gx, c.gy);
             return (
-              <motion.img
+              <div
                 key={idx}
-                src="./assets/items/minecraft/wheat.png"
-                alt="Wheat Crop"
-                animate={{ y: [0, -3, 0] }}
-                transition={{ repeat: Infinity, duration: 2 + idx * 0.25, ease: 'easeInOut' }}
-                style={{ left: pctX(pt.x), top: pctY(pt.y + 4) }}
-                className="pixelated pointer-events-none absolute z-10 h-6 w-6 -translate-x-1/2 -translate-y-full object-contain sm:h-7 sm:w-7"
-                draggable={false}
-              />
+                style={{ left: pctX(pt.x), top: pctY(pt.y + 10), width: '4.6%' }}
+                className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full"
+              >
+                <motion.div
+                  animate={inView ? { y: [0, -3, 0] } : { y: 0 }}
+                  transition={{ repeat: Infinity, duration: 2 + idx * 0.25, ease: 'easeInOut' }}
+                >
+                  <img
+                    src="./assets/items/minecraft/wheat.png"
+                    alt="Wheat Crop"
+                    decoding="async"
+                    className="pixelated block h-auto w-full object-contain"
+                    draggable={false}
+                  />
+                </motion.div>
+              </div>
             );
           })}
 
           {/* Agronomic Sourcelink (Left) */}
           <div
-            style={{ left: pctX(LINK_PT.x), top: pctY(LINK_PT.y + 14) }}
+            style={{ left: pctX(LINK_PT.x), top: pctY(LINK_PT.y + 20), width: '10.8%' }}
             className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full"
           >
-            {phase === 1 && (
-              <motion.div
-                animate={{ scale: [1, 1.35, 1], opacity: [0.35, 0.85, 0.35] }}
-                transition={{ repeat: Infinity, duration: 1.4, ease: 'easeInOut' }}
-                className="pointer-events-none absolute inset-[-20%] rounded-full bg-[radial-gradient(circle,rgba(52,211,153,0.65)_0%,transparent_72%)]"
+            <div className="relative">
+              {phase === 1 && inView && (
+                <motion.div
+                  animate={{ scale: [1, 1.35, 1], opacity: [0.35, 0.85, 0.35] }}
+                  transition={{ repeat: Infinity, duration: 1.4, ease: 'easeInOut' }}
+                  className="pointer-events-none absolute inset-[-20%] rounded-full bg-[radial-gradient(circle,rgba(52,211,153,0.65)_0%,transparent_72%)]"
+                />
+              )}
+              <img
+                src="./assets/items/ars_nouveau/agronomic_sourcelink.png"
+                alt="Agronomic Sourcelink"
+                decoding="async"
+                className="relative z-10 block h-auto w-full object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
+                draggable={false}
               />
-            )}
-            <img
-              src="./assets/items/ars_nouveau/agronomic_sourcelink.png"
-              alt="Agronomic Sourcelink"
-              className="relative z-10 w-[10%] min-w-[42px] max-w-[66px] object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
-              draggable={false}
-            />
+            </div>
           </div>
 
           {/* Source Jar (Center) */}
           <AnimatePresence>
             {phase >= 2 && (
-              <motion.div
-                initial={{ y: -24, opacity: 0, scale: 0.72 }}
-                animate={{ y: 0, opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.7 }}
-                transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-                style={{ left: pctX(JAR_PT.x), top: pctY(JAR_PT.y + 16) }}
+              <div
+                style={{ left: pctX(JAR_PT.x), top: pctY(JAR_PT.y + 20), width: '11.2%' }}
                 className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full"
               >
-                <img
-                  src="./assets/items/ars_nouveau/source_jar.png"
-                  alt="Source Jar"
-                  className="w-[10.5%] min-w-[46px] max-w-[70px] object-contain drop-shadow-[0_0_16px_rgba(232,121,249,0.58)]"
-                  draggable={false}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Source Relay + Dominion Wand (Right) */}
-          <AnimatePresence>
-            {phase >= 3 && (
-              <>
                 <motion.div
-                  initial={{ y: -24, opacity: 0, scale: 0.72 }}
+                  initial={{ y: -22, opacity: 0, scale: 0.72 }}
                   animate={{ y: 0, opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.7 }}
+                  exit={{ opacity: 0, scale: 0.72 }}
                   transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-                  style={{ left: pctX(RELAY_PT.x), top: pctY(RELAY_PT.y + 14) }}
-                  className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-full"
                 >
                   <img
-                    src="./assets/items/ars_nouveau/relay.png"
-                    alt="Source Relay"
-                    className="w-[10%] min-w-[42px] max-w-[66px] object-contain drop-shadow-[0_0_14px_rgba(250,204,21,0.5)]"
+                    src="./assets/items/ars_nouveau/source_jar.png"
+                    alt="Source Jar"
+                    decoding="async"
+                    className="block h-auto w-full object-contain drop-shadow-[0_0_16px_rgba(232,121,249,0.58)]"
                     draggable={false}
                   />
                 </motion.div>
+              </div>
+            )}
+          </AnimatePresence>
 
-                <motion.img
-                  src="./assets/items/ars_nouveau/dominion_wand.png"
-                  alt="Dominion Wand"
-                  initial={{ opacity: 0, scale: 0.4, left: pctX(JAR_PT.x + 20), top: pctY(JAR_PT.y - 68) }}
+          {/* Source Relay (Right) */}
+          <AnimatePresence>
+            {phase >= 3 && (
+              <>
+                <div
+                  style={{ left: pctX(RELAY_PT.x), top: pctY(RELAY_PT.y + 20), width: '10.8%' }}
+                  className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-full"
+                >
+                  <motion.div
+                    initial={{ y: -22, opacity: 0, scale: 0.72 }}
+                    animate={{ y: 0, opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.72 }}
+                    transition={{ type: 'spring', stiffness: 280, damping: 20 }}
+                  >
+                    <img
+                      src="./assets/items/ars_nouveau/relay.png"
+                      alt="Source Relay"
+                      decoding="async"
+                      className="block h-auto w-full object-contain drop-shadow-[0_0_14px_rgba(250,204,21,0.5)]"
+                      draggable={false}
+                    />
+                  </motion.div>
+                </div>
+
+                {/* Dominion Wand moving cleanly between Jar & Relay */}
+                <motion.div
+                  initial={{ opacity: 0, left: pctX(JAR_PT.x + 12), top: pctY(JAR_PT.y - 72) }}
                   animate={{
                     opacity: 1,
-                    scale: 1,
-                    left: [pctX(JAR_PT.x + 12), pctX(RELAY_PT.x - 10), pctX(JAR_PT.x + 12)],
-                    top: [pctY(JAR_PT.y - 72), pctY(RELAY_PT.y - 76), pctY(JAR_PT.y - 72)],
+                    left: inView
+                      ? [pctX(JAR_PT.x + 12), pctX(RELAY_PT.x - 10), pctX(JAR_PT.x + 12)]
+                      : pctX((JAR_PT.x + RELAY_PT.x) / 2),
+                    top: inView
+                      ? [pctY(JAR_PT.y - 72), pctY(RELAY_PT.y - 76), pctY(JAR_PT.y - 72)]
+                      : pctY(JAR_PT.y - 76),
                   }}
                   exit={{ opacity: 0 }}
                   transition={{
@@ -348,16 +372,23 @@ export function SourceNetworkDiorama() {
                     top: { repeat: Infinity, duration: 2.2, ease: 'easeInOut' },
                     opacity: { duration: 0.25 },
                   }}
-                  className="pixelated pointer-events-none absolute z-35 h-8 w-8 -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_0_12px_rgba(250,204,21,0.8)] sm:h-10 sm:w-10"
-                  draggable={false}
-                />
+                  className="pointer-events-none absolute z-[35] w-[5.8%] min-w-[28px] max-w-[40px]"
+                >
+                  <img
+                    src="./assets/items/ars_nouveau/dominion_wand.png"
+                    alt="Dominion Wand"
+                    decoding="async"
+                    className="pixelated block h-auto w-full -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_0_12px_rgba(250,204,21,0.8)]"
+                    draggable={false}
+                  />
+                </motion.div>
               </>
             )}
           </AnimatePresence>
 
           {/* Animated purple energy orb: Sourcelink -> Jar */}
           <AnimatePresence>
-            {phase >= 2 && (
+            {phase >= 2 && inView && (
               <motion.div
                 key="orb-link-jar"
                 animate={{
@@ -366,14 +397,16 @@ export function SourceNetworkDiorama() {
                   opacity: [0.9, 1, 0],
                 }}
                 transition={{ repeat: Infinity, duration: 1.1, ease: 'easeInOut' }}
-                className="pointer-events-none absolute z-30 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-400 shadow-[0_0_14px_rgba(232,121,249,0.95)]"
-              />
+                className="pointer-events-none absolute z-30"
+              >
+                <div className="h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-400 shadow-[0_0_14px_rgba(232,121,249,0.95)]" />
+              </motion.div>
             )}
           </AnimatePresence>
 
           {/* Animated gold energy orb: Jar -> Relay */}
           <AnimatePresence>
-            {phase >= 3 && (
+            {phase >= 3 && inView && (
               <motion.div
                 key="orb-jar-relay"
                 animate={{
@@ -382,8 +415,10 @@ export function SourceNetworkDiorama() {
                   opacity: [0.9, 1, 0],
                 }}
                 transition={{ repeat: Infinity, duration: 1.0, ease: 'easeInOut', delay: 0.35 }}
-                className="pointer-events-none absolute z-30 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-300 shadow-[0_0_14px_rgba(250,204,21,0.95)]"
-              />
+                className="pointer-events-none absolute z-30"
+              >
+                <div className="h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-300 shadow-[0_0_14px_rgba(250,204,21,0.95)]" />
+              </motion.div>
             )}
           </AnimatePresence>
         </div>
@@ -411,10 +446,10 @@ export function SourceNetworkDiorama() {
           <AnimatePresence mode="wait">
             <motion.div
               key={activePhase.step}
-              initial={{ opacity: 0, y: 4 }}
+              initial={{ opacity: 0, y: 3 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, y: -3 }}
+              transition={{ duration: 0.14 }}
               className="space-y-0.5"
             >
               <p className="text-sm font-bold text-[#f6d97c] sm:text-[15px]">

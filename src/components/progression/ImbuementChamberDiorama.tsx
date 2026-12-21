@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { Pause, Play, RotateCcw, Sparkles, Zap } from 'lucide-react';
 
 interface PhaseDef {
@@ -55,32 +55,38 @@ const pctY = (y: number) => `${(y / H) * 100}%`;
 const CENTER = iso(0, 0);
 const JAR = iso(1, -1);
 
+const SLAB_W = iso(-1.5, 1.5);
+const SLAB_S = iso(1.5, 1.5);
+const SLAB_E = iso(1.5, -1.5);
+
+const TILES: { gx: number; gy: number; kind: 'center' | 'jar' | 'floor' }[] = [];
+for (let gx = -1; gx <= 1; gx++) {
+  for (let gy = -1; gy <= 1; gy++) {
+    const kind = gx === 0 && gy === 0 ? 'center' : gx === 1 && gy === -1 ? 'jar' : 'floor';
+    TILES.push({ gx, gy, kind });
+  }
+}
+
 export function ImbuementChamberDiorama() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(stageRef, { amount: 0.2 });
+
   const [boosted, setBoosted] = useState(false);
   const [phase, setPhase] = useState(1);
   const [isPlaying, setIsPlaying] = useState(true);
 
+  const shouldAnimate = isPlaying && inView;
+
   useEffect(() => {
-    if (!isPlaying) return;
+    if (!shouldAnimate) return;
     const baseDelay = boosted ? 1850 : 2500;
     const timer = setTimeout(() => {
       setPhase((prev) => (prev >= 3 ? 1 : prev + 1));
     }, phase === 3 ? 2800 : baseDelay);
     return () => clearTimeout(timer);
-  }, [isPlaying, phase, boosted]);
+  }, [shouldAnimate, phase, boosted]);
 
   const activePhase = PHASES[phase - 1];
-  const slabW = iso(-1.5, 1.5);
-  const slabS = iso(1.5, 1.5);
-  const slabE = iso(1.5, -1.5);
-
-  const tiles: { gx: number; gy: number; kind: 'center' | 'jar' | 'floor' }[] = [];
-  for (let gx = -1; gx <= 1; gx++) {
-    for (let gy = -1; gy <= 1; gy++) {
-      const kind = gx === 0 && gy === 0 ? 'center' : gx === 1 && gy === -1 ? 'jar' : 'floor';
-      tiles.push({ gx, gy, kind });
-    }
-  }
 
   return (
     <div className="space-y-4">
@@ -187,6 +193,7 @@ export function ImbuementChamberDiorama() {
       {/* Stone-brick Stage */}
       <div className="stone-brick-frame overflow-hidden rounded-md p-3 sm:p-4">
         <div
+          ref={stageRef}
           className="relative mx-auto w-full max-w-[600px] overflow-hidden rounded-sm border-2 border-[#161410] bg-[radial-gradient(circle_at_50%_48%,rgba(168,85,247,0.22),rgba(13,11,22,0.98)_70%)]"
           style={{ aspectRatio: `${W} / ${H}` }}
         >
@@ -196,18 +203,18 @@ export function ImbuementChamberDiorama() {
 
           <svg viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 z-0 h-full w-full">
             <polygon
-              points={`${slabW.x},${slabW.y} ${slabS.x},${slabS.y} ${slabS.x},${slabS.y + SLAB} ${slabW.x},${slabW.y + SLAB}`}
+              points={`${SLAB_W.x},${SLAB_W.y} ${SLAB_S.x},${SLAB_S.y} ${SLAB_S.x},${SLAB_S.y + SLAB} ${SLAB_W.x},${SLAB_W.y + SLAB}`}
               fill="#191624"
               stroke="#3b334f"
               strokeWidth="1.2"
             />
             <polygon
-              points={`${slabS.x},${slabS.y} ${slabE.x},${slabE.y} ${slabE.x},${slabE.y + SLAB} ${slabS.x},${slabS.y + SLAB}`}
+              points={`${SLAB_S.x},${SLAB_S.y} ${SLAB_E.x},${SLAB_E.y} ${SLAB_E.x},${SLAB_E.y + SLAB} ${SLAB_S.x},${SLAB_S.y + SLAB}`}
               fill="#110f1a"
               stroke="#2f2840"
               strokeWidth="1.2"
             />
-            {tiles.map(({ gx, gy, kind }) => {
+            {TILES.map(({ gx, gy, kind }) => {
               const isChecker = (gx + gy) % 2 === 0;
               let fill = isChecker ? '#262235' : '#211d2e';
               let stroke = '#3c3452';
@@ -233,99 +240,112 @@ export function ImbuementChamberDiorama() {
             })}
 
             {boosted && (
-              <motion.path
+              <path
                 d={`M ${JAR.x} ${JAR.y - 38} Q ${(JAR.x + CENTER.x) / 2 + 12} ${CENTER.y - 98} ${CENTER.x + 12} ${CENTER.y - 44}`}
                 fill="none"
                 stroke="#e879f9"
                 strokeWidth="2.8"
                 strokeDasharray="6 6"
-                animate={{ strokeDashoffset: [0, -24] }}
-                transition={{ repeat: Infinity, duration: phase === 2 ? 0.55 : 1.1, ease: 'linear' }}
+                className={inView ? (phase === 2 ? 'iso-dash-line-fast' : 'iso-dash-line') : undefined}
               />
             )}
           </svg>
 
-          {/* CENTER: Imbuement Chamber */}
+          {/* CENTER: Imbuement Chamber locked cleanly onto diamond tile */}
           <div
-            style={{ left: pctX(CENTER.x), top: pctY(CENTER.y + 18) }}
+            style={{ left: pctX(CENTER.x), top: pctY(CENTER.y + TH), width: '15.2%' }}
             className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full"
           >
-            {phase === 2 && (
-              <motion.div
-                initial={{ scale: 0.7, opacity: 0 }}
-                animate={{ scale: [1, 1.38, 1.05], opacity: [0.35, 0.85, 0.45] }}
-                transition={{ repeat: Infinity, duration: boosted ? 0.75 : 1.35, ease: 'easeInOut' }}
-                className="pointer-events-none absolute inset-[-22%] rounded-full bg-[radial-gradient(circle,rgba(192,132,252,0.72)_0%,rgba(99,102,241,0.3)_55%,transparent_75%)]"
+            <div className="relative">
+              {phase === 2 && inView && (
+                <motion.div
+                  initial={{ scale: 0.7, opacity: 0 }}
+                  animate={{ scale: [1, 1.38, 1.05], opacity: [0.35, 0.85, 0.45] }}
+                  transition={{ repeat: Infinity, duration: boosted ? 0.75 : 1.35, ease: 'easeInOut' }}
+                  className="pointer-events-none absolute inset-[-22%] rounded-full bg-[radial-gradient(circle,rgba(192,132,252,0.72)_0%,rgba(99,102,241,0.3)_55%,transparent_75%)]"
+                />
+              )}
+              <img
+                src="./assets/items/ars_nouveau/imbuement_chamber.png"
+                alt="Imbuement Chamber"
+                decoding="async"
+                className="relative z-10 block h-auto w-full object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,0.88)]"
+                draggable={false}
               />
-            )}
-            <img
-              src="./assets/items/ars_nouveau/imbuement_chamber.png"
-              alt="Imbuement Chamber"
-              className="relative z-10 w-[12.5%] min-w-[56px] max-w-[82px] object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,0.88)]"
-              draggable={false}
-            />
+            </div>
           </div>
 
           {/* Optional Source Jar (Boosted Mode) */}
           <AnimatePresence>
             {boosted && (
-              <motion.div
-                initial={{ y: -24, opacity: 0, scale: 0.7 }}
-                animate={{ y: 0, opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.7 }}
-                transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-                style={{ left: pctX(JAR.x), top: pctY(JAR.y + 16) }}
+              <div
+                style={{ left: pctX(JAR.x), top: pctY(JAR.y + 22), width: '13.2%' }}
                 className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full"
               >
-                <img
-                  src="./assets/items/ars_nouveau/source_jar.png"
-                  alt="Source Jar"
-                  className="w-[10.8%] min-w-[46px] max-w-[68px] object-contain drop-shadow-[0_0_16px_rgba(232,121,249,0.55)]"
-                  draggable={false}
-                />
-              </motion.div>
+                <motion.div
+                  initial={{ y: -22, opacity: 0, scale: 0.72 }}
+                  animate={{ y: 0, opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.72 }}
+                  transition={{ type: 'spring', stiffness: 280, damping: 20 }}
+                >
+                  <img
+                    src="./assets/items/ars_nouveau/source_jar.png"
+                    alt="Source Jar"
+                    decoding="async"
+                    className="block h-auto w-full object-contain drop-shadow-[0_0_16px_rgba(232,121,249,0.55)]"
+                    draggable={false}
+                  />
+                </motion.div>
+              </div>
             )}
           </AnimatePresence>
 
-          {/* Phase 1 & 2: Input Lapis / Amethyst floating into chamber */}
+          {/* Phase 1 & 2: Input Lapis / Amethyst centered above Chamber */}
           <AnimatePresence>
             {(phase === 1 || phase === 2) && (
-              <motion.div
-                key="input-items"
-                initial={{ opacity: 0, top: pctY(CENTER.y - 110) }}
-                animate={
-                  phase === 1
-                    ? { opacity: 1, top: pctY(CENTER.y - 78), scale: 1 }
-                    : { opacity: [1, 0.75, 1], top: pctY(CENTER.y - 72), scale: [1, 0.85, 1] }
-                }
-                exit={{ opacity: 0, scale: 0.3 }}
-                transition={{
-                  opacity: { duration: 0.3 },
-                  scale: phase === 2 ? { repeat: Infinity, duration: boosted ? 0.6 : 1.1 } : { duration: 0.3 },
-                }}
-                style={{ left: pctX(CENTER.x) }}
-                className="pointer-events-none absolute z-30 flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5"
+              <div
+                style={{ left: pctX(CENTER.x), top: pctY(CENTER.y - 84) }}
+                className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
               >
-                <img
-                  src="./assets/items/minecraft/lapis_lazuli.png"
-                  alt="Lapis Lazuli"
-                  className="pixelated h-7 w-7 sm:h-8 sm:w-8 object-contain drop-shadow-[0_0_8px_rgba(59,130,246,0.8)]"
-                  draggable={false}
-                />
-                <span className="text-[11px] font-bold text-parchment-200">/</span>
-                <img
-                  src="./assets/items/minecraft/amethyst_shard.png"
-                  alt="Amethyst Shard"
-                  className="pixelated h-7 w-7 sm:h-8 sm:w-8 object-contain drop-shadow-[0_0_8px_rgba(192,132,252,0.8)]"
-                  draggable={false}
-                />
-              </motion.div>
+                <motion.div
+                  key="input-items"
+                  initial={{ opacity: 0, y: -18 }}
+                  animate={
+                    phase === 1
+                      ? { opacity: 1, y: 0, scale: 1 }
+                      : { opacity: [1, 0.75, 1], y: inView ? [0, 8, 0] : 0, scale: inView ? [1, 0.86, 1] : 1 }
+                  }
+                  exit={{ opacity: 0, scale: 0.35 }}
+                  transition={{
+                    opacity: { duration: 0.25 },
+                    y: phase === 2 ? { repeat: Infinity, duration: boosted ? 0.6 : 1.1 } : { duration: 0.28 },
+                    scale: phase === 2 ? { repeat: Infinity, duration: boosted ? 0.6 : 1.1 } : { duration: 0.28 },
+                  }}
+                  className="flex items-center gap-1.5 whitespace-nowrap"
+                >
+                  <img
+                    src="./assets/items/minecraft/lapis_lazuli.png"
+                    alt="Lapis Lazuli"
+                    decoding="async"
+                    className="pixelated h-7 w-7 sm:h-8 sm:w-8 object-contain drop-shadow-[0_0_8px_rgba(59,130,246,0.8)]"
+                    draggable={false}
+                  />
+                  <span className="text-[11px] font-bold text-parchment-200">/</span>
+                  <img
+                    src="./assets/items/minecraft/amethyst_shard.png"
+                    alt="Amethyst Shard"
+                    decoding="async"
+                    className="pixelated h-7 w-7 sm:h-8 sm:w-8 object-contain drop-shadow-[0_0_8px_rgba(192,132,252,0.8)]"
+                    draggable={false}
+                  />
+                </motion.div>
+              </div>
             )}
           </AnimatePresence>
 
           {/* Flying Source orb in Boosted Phase 2 */}
           <AnimatePresence>
-            {boosted && phase === 2 && (
+            {boosted && phase === 2 && inView && (
               <motion.div
                 key="imbuement-orb"
                 initial={{ left: pctX(JAR.x), top: pctY(JAR.y - 38), opacity: 1 }}
@@ -335,44 +355,47 @@ export function ImbuementChamberDiorama() {
                   opacity: [0.9, 1, 0],
                 }}
                 transition={{ repeat: Infinity, duration: 0.85, ease: 'easeInOut' }}
-                className="pointer-events-none absolute z-30 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-400 shadow-[0_0_16px_rgba(232,121,249,0.95)]"
-              />
+                className="pointer-events-none absolute z-30"
+              >
+                <div className="h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-400 shadow-[0_0_16px_rgba(232,121,249,0.95)]" />
+              </motion.div>
             )}
           </AnimatePresence>
 
           {/* Phase 3: Glowing Source Gem output */}
           <AnimatePresence>
             {phase === 3 && (
-              <motion.div
-                key="gem-result"
-                initial={{ opacity: 0, scale: 0.3, top: pctY(CENTER.y - 54) }}
-                animate={{
-                  opacity: 1,
-                  scale: 1.08,
-                  top: [pctY(CENTER.y - 84), pctY(CENTER.y - 94), pctY(CENTER.y - 84)],
-                }}
-                exit={{ opacity: 0, scale: 0.4 }}
-                transition={{
-                  opacity: { duration: 0.25 },
-                  scale: { type: 'spring', stiffness: 300, damping: 16 },
-                  top: { repeat: Infinity, duration: 1.9, ease: 'easeInOut' },
-                }}
-                style={{ left: pctX(CENTER.x) }}
-                className="pointer-events-none absolute z-30 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
+              <div
+                style={{ left: pctX(CENTER.x), top: pctY(CENTER.y - 92) }}
+                className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
               >
-                <div className="relative flex h-11 w-11 items-center justify-center">
-                  <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(232,121,249,0.8)_0%,rgba(99,102,241,0.35)_55%,transparent_75%)] blur-[2px]" />
-                  <img
-                    src="./assets/items/ars_nouveau/source_gem.png"
-                    alt="Source Gem"
-                    className="pixelated relative z-10 h-9 w-9 object-contain"
-                    draggable={false}
-                  />
-                </div>
-                <span className="mt-0.5 whitespace-nowrap rounded border border-gold-300 bg-[#14101a]/95 px-2 py-0.5 text-[10px] font-bold text-[#fde68a] shadow-lg">
-                  ✨ Source Gem
-                </span>
-              </motion.div>
+                <motion.div
+                  key="gem-result"
+                  initial={{ opacity: 0, scale: 0.3, y: 18 }}
+                  animate={{ opacity: 1, scale: 1, y: inView ? [0, -8, 0] : 0 }}
+                  exit={{ opacity: 0, scale: 0.4 }}
+                  transition={{
+                    opacity: { duration: 0.25 },
+                    scale: { type: 'spring', stiffness: 300, damping: 16 },
+                    y: { repeat: Infinity, duration: 1.9, ease: 'easeInOut' },
+                  }}
+                  className="flex flex-col items-center"
+                >
+                  <div className="relative flex h-11 w-11 items-center justify-center">
+                    <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(232,121,249,0.8)_0%,rgba(99,102,241,0.35)_55%,transparent_75%)] blur-[2px]" />
+                    <img
+                      src="./assets/items/ars_nouveau/source_gem.png"
+                      alt="Source Gem"
+                      decoding="async"
+                      className="pixelated relative z-10 h-9 w-9 object-contain"
+                      draggable={false}
+                    />
+                  </div>
+                  <span className="mt-0.5 whitespace-nowrap rounded border border-gold-300 bg-[#14101a]/95 px-2 py-0.5 text-[10px] font-bold text-[#fde68a] shadow-lg">
+                    ✨ Source Gem
+                  </span>
+                </motion.div>
+              </div>
             )}
           </AnimatePresence>
         </div>
@@ -396,10 +419,10 @@ export function ImbuementChamberDiorama() {
           <AnimatePresence mode="wait">
             <motion.p
               key={`${boosted}-${activePhase.step}`}
-              initial={{ opacity: 0, y: 4 }}
+              initial={{ opacity: 0, y: 3 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18 }}
+              exit={{ opacity: 0, y: -3 }}
+              transition={{ duration: 0.14 }}
               className="text-sm font-bold text-[#f6d97c]"
             >
               {boosted ? activePhase.calloutBoosted : activePhase.calloutStandalone}

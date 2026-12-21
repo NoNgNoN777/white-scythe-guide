@@ -215,3 +215,27 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #c8a24a;
 }
+
+/* Lightweight GPU-composited dashed energy beam for Isometric 3D dioramas */
+@keyframes iso-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.iso-dash-line {
+  animation: iso-dash 1s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.iso-dash-line-fast {
+  animation: iso-dash 0.55s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-dash-line,
+  .iso-dash-line-fast {
+    animation: none;
+  }
+}

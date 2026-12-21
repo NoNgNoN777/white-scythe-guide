@@ -18,6 +18,8 @@ export function ItemIcon({ item, size = 36, className = '' }: ItemIconProps) {
         alt={item.nameTh}
         width={size}
         height={size}
+        loading="lazy"
+        decoding="async"
         className={`${item.smoothIcon ? '' : 'pixelated '}select-none object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] ${className}`}
         draggable={false}
       />

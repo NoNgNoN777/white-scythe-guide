@@ -1,9 +1,12 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpen, Sparkles } from 'lucide-react';
 import { getModBySlug } from './data/mods';
 import { HomePage } from './pages/HomePage';
-import { ModDetailPage } from './pages/ModDetailPage';
+
+const ModDetailPage = lazy(() =>
+  import('./pages/ModDetailPage').then((m) => ({ default: m.ModDetailPage }))
+);
 
 function parseHashSlug(): string | null {
   const hash = window.location.hash;
@@ -84,7 +87,16 @@ export function App() {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.24 }}
             >
-              <ModDetailPage mod={activeMod} onBack={navigateHome} />
+              <Suspense
+                fallback={
+                  <div className="rpg-panel flex min-h-[260px] items-center justify-center rounded-2xl text-sm text-gold-200">
+                    <Sparkles className="mr-2 h-4 w-4 animate-pulse" />
+                    กำลังเปิดคู่มือม็อด...
+                  </div>
+                }
+              >
+                <ModDetailPage mod={activeMod} onBack={navigateHome} />
+              </Suspense>
             </motion.div>
           ) : (
             <motion.div
