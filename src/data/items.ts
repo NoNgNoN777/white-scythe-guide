@@ -1,12 +1,13 @@
 import type { ItemDef } from '../types/guide';
 
 export const ITEMS: Record<string, ItemDef> = {
-  // --- Yggdrasil Basin (real IDs from D:\minecraft\YggdrasilBasinMod) ---
+  // --- Yggdrasil Basin (real IDs from D:\minecraft\YggdrasilBasinMod + real Minecraft 1.21.1 textures) ---
   'yggdrasil:yggdrasil_wood': {
     id: 'yggdrasil:yggdrasil_wood',
     nameTh: 'ไม้อิกดราซิล',
     nameEn: 'Yggdrasil Wood',
     modName: 'Yggdrasil Basin',
+    icon: './assets/items/minecraft/dark_oak_log.png',
     rarity: 'uncommon',
     loreTh: [
       'ไม้ศักดิ์สิทธิ์จากลำต้นต้นไม้โลก ทนไฟ',
@@ -18,6 +19,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'แผ่นไม้อิกดราซิล',
     nameEn: 'Yggdrasil Planks',
     modName: 'Yggdrasil Basin',
+    icon: './assets/items/minecraft/dark_oak_planks.png',
     rarity: 'common',
     loreTh: ['แผ่นไม้สีเข้มจากแก่นอิกดราซิล ใช้ก่อสร้างและคราฟต์บันได'],
   },
@@ -46,6 +48,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'แผนที่สู่อิกดราซิล',
     nameEn: 'Map to Yggdrasil',
     modName: 'Yggdrasil Basin',
+    icon: './assets/items/minecraft/filled_map.png',
     rarity: 'uncommon',
     loreTh: ['แลกได้จากนักทำแผนที่ (Journeyman Cartographer) เพื่อนำทางสู่แอ่งต้นไม้โลก'],
   },
@@ -54,6 +57,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'ขวานผ่าราก',
     nameEn: 'Root-Splitter',
     modName: 'Yggdrasil Basin',
+    icon: './assets/items/minecraft/diamond_axe.png',
     rarity: 'epic',
     loreTh: ['อาวุธประจำดันเจี้ยนแก่นไม้ พบได้ในขุมสมบัติของ Root Vault'],
   },
@@ -62,6 +66,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'รองเท้าคนเรือ',
     nameEn: "Boatman's Boots",
     modName: 'Yggdrasil Basin',
+    icon: './assets/items/minecraft/leather_boots.png',
     rarity: 'rare',
     loreTh: ['อุปกรณ์สำรวจจากเส้นทางเรือของสมาคม Rootbank'],
   },
@@ -70,6 +75,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'คันธนูยางไม้',
     nameEn: 'Sapwood Bow',
     modName: 'Yggdrasil Basin',
+    icon: './assets/items/minecraft/bow.png',
     rarity: 'rare',
     loreTh: ['คันธนูที่สร้างจากแก่นยางไม้อุ่นใต้ชั้นล่างของ Heartwood'],
   },

@@ -57,6 +57,111 @@ export const yggdrasilBasinGuide: ModGuide = {
       result: { itemId: 'yggdrasil:yggdrasil_stairs', count: 4 },
     },
   ],
+  progressionSteps: [
+    {
+      step: 1,
+      stage: 'early',
+      titleTh: 'ตามหาแอ่งอิกดราซิล & สะพาน Canopy Walk',
+      summaryTh:
+        'เริ่มต้นการผจญภัยด้วยการแลกแผนที่สู่อิกดราซิล (Map to Yggdrasil) จากนักทำแผนที่ระดับ Journeyman หรือออกสำรวจตามชายฝั่งเพื่อพบแอ่งต้นไม้โลก 1 ใน 28 รูปแบบ',
+      bulletsTh: [
+        'มองหาต้นไม้ยักษ์สูงตระหง่านเหนือหุบเขาและน้ำตกหน้าผากว้าง 40–96 บล็อก',
+        'ไต่สะพาน Canopy Walk ที่ประดับโคมไฟรอบลำต้นขึ้นไปจุดชมวิว 6×6 เพื่อส่องพิกัดเมืองท่า Rootbank',
+        'แอ่งอิกดราซิลเกิดเฉพาะโลก Overworld แบบปกติ (Noise-based) ที่มี Generate Structures เปิดไว้เท่านั้น',
+      ],
+      tipTh: 'หากทีมหลงทางหรืออยากทดสอบ แอดมินใช้คำสั่ง /yggdrasil locate เพื่อดูพิกัดต้นไม้โลกที่ใกล้ที่สุดได้ทันที',
+    },
+    {
+      step: 2,
+      stage: 'early',
+      titleTh: 'สำรวจเมืองท่า Rootbank & ตามรอยสมุดคนเรือ',
+      summaryTh:
+        'ริมลำน้ำใต้รากไม้มีเมืองท่า Rootbank (ตลาด, ช่างฝีมือ, ท่าเรือ) พร้อมสมุดคนเรือ (River Pilot’s Log) ที่ใบ้ทางพายเรือไปยังท่าเรือเก่าซึ่งซ่อนกุญแจรากไม้ไว้',
+      structureDiagram: 'rootbank-dock',
+      bulletsTh: [
+        'สังเกตธงสีเขียวคู่ของสมาคมเรือ Rootbank และโคมไฟสีอำพันริมตลิ่งเป็นจุดสังเกตทางแยก',
+        'ในหีบของเมืองท่าและหอจดหมายเหตุมีสมุดตำนานสองภาษา (ไทย/อังกฤษ) ให้เก็บรวบรวม',
+        'พายเรือตามคำใบ้ในสมุดคนเรือไปถึงท่าเรือเก่า (Old Landing) เพื่อชิง Root Key ดอกแรกก่อนเข้าดันเจี้ยน!',
+      ],
+      tipTh: 'แบ่งเพื่อนในปาร์ตี้ 2–6 คนช่วยกันอ่านคำใบ้และพายเรือสำรวจท่าเรือทั้ง 2 ฝั่งจะหาเจอไวขึ้นมาก',
+    },
+    {
+      step: 3,
+      stage: 'early',
+      titleTh: 'เก็บ & แปรรูปไม้อิกดราซิลทนไฟ',
+      summaryTh:
+        'ลำต้นของต้นไม้โลกสร้างจากบล็อกไม้อิกดราซิลซึ่งทนไฟและถูกแยกออกจากแท็ก #minecraft:logs เพื่อให้ม็อดตัดไม้ (Tree-felling) ไม่โค่นต้นไม้โลกทั้งต้นโดยไม่ได้ตั้งใจ',
+      bulletsTh: [
+        'นำกิ่งที่ร่วงหรือส่วนที่ไม่ใช่โครงสร้างหลักมาแปรรูปเป็นแผ่นไม้อิกดราซิลและบันไดทนไฟ',
+        'คำเตือนสำคัญ: ห้ามถอดม็อด Yggdrasil Basin ออกจากโลกที่สร้างแล้ว เพราะลำต้นต้นไม้โลกจะหายไปทันที',
+      ],
+      tipTh: 'ใช้แผ่นไม้อิกดราซิลตกแต่งฐานทีมร่วมกับแสงคริสตัลหรือโคมไฟจะได้บรรยากาศ Dark Fantasy สุดเข้ากัน',
+      recipeId: 'yggdrasil-planks',
+      extraRecipeId: 'yggdrasil-stairs',
+    },
+    {
+      step: 4,
+      stage: 'mid',
+      titleTh: 'เปิดประตูลับ 1×2 & บุกเขาวงกต Heartwood 10 ชั้น',
+      summaryTh:
+        'ภายในลำต้นยักษ์ซ่อนดันเจี้ยนวงปี 10 ชั้น (Heartwood) แบ่งเป็น 3 โซน ได้แก่ Dry, Sap และ Subroot มีห้องลับหลังม่านรากโกงกางอีก 3 ห้องรอให้ค้นหา',
+      structureDiagram: 'heartwood-door',
+      bulletsTh: [
+        'มองหาประตูลับลูกสูบเปลือกไม้ขนาด 1×2 ที่กลืนเนียนไปกับลำต้นเพื่อลงสู่โถงผู้เฝ้าราก',
+        'อ่านบันทึกผู้เฝ้าราก (Heartwood Warden’s Note) เพื่อรู้จำนวนกุญแจและตำแหน่งคร่าวๆ ของห้องลับ',
+        'ระวังผนังม่านรากโกงกาง (Mangrove Roots) — ทุบเข้าไปจะพบ 3 ห้องลับที่มีหีบ Dry / Sap / Subroot และ Root Key สำรอง',
+      ],
+      tipTh: 'หากใช้คาถา Projectile + Light ของ Ars Nouveau จะช่วยส่องสว่างทางเดินวงปี 10 ชั้นได้สบายมาก!',
+    },
+    {
+      step: 5,
+      stage: 'mid',
+      titleTh: 'สะสม Root Key, พิชิต Root Vault Co-op & ขึ้นลิฟต์ฟองอากาศ',
+      summaryTh:
+        'ห้องต่อสู้ Trial Spawner ทั้ง 8 ห้องจะมอบ Root Key ให้ผู้เล่นแต่ละคนที่ช่วยปราบศัตรู เพื่อนำไปเปิดตู้สมบัติ Root Vault ชั้นล่างสุดที่รองรับการเล่น Co-op อย่างยุติธรรม',
+      structureDiagram: 'root-vault',
+      bulletsTh: [
+        'Root Vault ใช้ระบบ Per-player loot — เพื่อนทุกคนในปาร์ตี้ 2–6 คนเปิดรับรางวัลของตัวเองได้คนละ 1 ครั้ง',
+        'หลังเก็บสมบัติเสร็จ ให้ขึ้นลิฟต์ฟองอากาศ (Bubble Root Lift) ข้างห้อง Vault เพื่อพุ่งกลับสู่โถงด้านบนทันที',
+        'หากต้นไม้โลกเกิดใกล้ Stronghold เกินไป ระบบจะหลบการเจาะ Heartwood ให้อัตโนมัติเพื่อไม่ให้ประตู End เสียหาย',
+      ],
+      tipTh: 'สายสนับสนุนในทีมควรพกคาถา Heal หรือ Potion ฟื้นฟูติดตัวก่อนลงห้อง Trial Spawner ชั้นลึก',
+    },
+    {
+      step: 6,
+      stage: 'mid',
+      titleTh: 'เช็กลิสต์เตรียมลุย & ขุมสมบัติประจำดันเจี้ยน',
+      summaryTh:
+        'เตรียมความพร้อมให้ครบทั้ง 4 ข้อก่อนพากันบุกลงชั้นล่างสุดของ Heartwood เพื่อคว้าอาวุธและอุปกรณ์เฉพาะทางจาก Root Vault',
+      checklistTh: [
+        { titleTh: '1. เตรียมคบเพลิงหรือคาถาแสง', detailTh: 'ทางเดินวงปีทั้ง 10 ชั้นมืดมาก แนะนำ Projectile + Light หรือ Torch หลายกอง' },
+        { titleTh: '2. สะสม Root Key คนละ 1+ ดอก', detailTh: 'เก็บได้จาก Old Landing, ห้องลับ 3 ห้อง และห้อง Trial Spawner 8 ห้อง' },
+        { titleTh: '3. เตรียมเรือและอาหารสำรอง', detailTh: 'ใช้ล่องคลอง Rootbank และฟื้นพลังหลังสู้เวฟ Trial Spawner' },
+        { titleTh: '4. เข้าทีมลุยพร้อมกัน', detailTh: 'Trial Spawner และ Root Vault ออกแบบให้ปาร์ตี้ 2–6 คนได้รางวัลครบทุกคน' },
+      ],
+      companionsTitleTh: 'ขุมสมบัติ & อุปกรณ์สำคัญของ Yggdrasil Basin',
+      companions: [
+        {
+          name: 'Root-Splitter',
+          roleTh: 'ขวานผ่ารากระดับ Epic',
+          itemId: 'yggdrasil:root_splitter',
+          descTh: 'อาวุธหนักประจำ Root Vault เหมาะสำหรับสายประชิดและปราบศัตรูในดันเจี้ยน',
+        },
+        {
+          name: 'Sapwood Bow',
+          roleTh: 'คันธนูยางไม้ระดับ Rare',
+          itemId: 'yggdrasil:sapwood_bow',
+          descTh: 'คันธนูจากแก่นยางไม้อุ่นชั้นล่างของ Heartwood เหมาะกับสายโจมตีระยะไกล',
+        },
+        {
+          name: "Boatman's Boots",
+          roleTh: 'รองเท้าคนเรือระดับ Rare',
+          itemId: 'yggdrasil:boatman_boots',
+          descTh: 'อุปกรณ์สายสำรวจจากสมาคมเรือ Rootbank ช่วยให้การเดินทางในแอ่งสะดวกยิ่งขึ้น',
+        },
+      ],
+    },
+  ],
   tierShowcases: [
     {
       id: 'heartwood-depth-tiers',
@@ -168,7 +273,7 @@ export const yggdrasilBasinGuide: ModGuide = {
         {
           id: 'hw-vault',
           step: 6,
-          x: 50,
+          x: 38,
           y: 84,
           titleTh: 'Root Vault & ลิฟต์ฟองอากาศ',
           descriptionTh:

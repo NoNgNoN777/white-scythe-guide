@@ -110,10 +110,18 @@ export interface ProgressionStep {
   bulletsTh?: string[];
   tipTh?: string;
   recipeId?: string;
+  extraRecipeId?: string;
   flow?: ProgressionFlowNode[];
-  structureDiagram?: 'imbuement-chamber' | 'source-network' | 'enchanting-apparatus';
+  structureDiagram?:
+    | 'imbuement-chamber'
+    | 'source-network'
+    | 'enchanting-apparatus'
+    | 'rootbank-dock'
+    | 'heartwood-door'
+    | 'root-vault';
   checklistTh?: { titleTh: string; detailTh: string }[];
   companions?: ProgressionCompanion[];
+  companionsTitleTh?: string;
 }
 
 export interface SpellComboGlyph {

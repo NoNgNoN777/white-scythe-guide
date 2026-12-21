@@ -17,6 +17,9 @@ import { AnimatedCraftingGrid } from '../crafting/AnimatedCraftingGrid';
 import { EnchantingApparatusAnimator } from './EnchantingApparatusAnimator';
 import { ImbuementChamberDiorama } from './ImbuementChamberDiorama';
 import { SourceNetworkDiorama } from './SourceNetworkDiorama';
+import { RootbankDockDiorama } from './RootbankDockDiorama';
+import { HeartwoodDoorDiorama } from './HeartwoodDoorDiorama';
+import { RootVaultDiorama } from './RootVaultDiorama';
 
 interface ProgressionRoadmapProps {
   steps: ProgressionStep[];
@@ -77,6 +80,7 @@ export function ProgressionRoadmap({ steps, recipes }: ProgressionRoadmapProps) 
         {visibleSteps.map((step) => {
           const isEarly = step.stage === 'early';
           const linkedRecipe = step.recipeId ? recipeMap.get(step.recipeId) : undefined;
+          const extraRecipe = step.extraRecipeId ? recipeMap.get(step.extraRecipeId) : undefined;
 
           return (
             <article
@@ -130,6 +134,15 @@ export function ProgressionRoadmap({ steps, recipes }: ProgressionRoadmapProps) 
               {step.structureDiagram === 'enchanting-apparatus' && (
                 <EnchantingApparatusAnimator />
               )}
+              {step.structureDiagram === 'rootbank-dock' && (
+                <RootbankDockDiorama />
+              )}
+              {step.structureDiagram === 'heartwood-door' && (
+                <HeartwoodDoorDiorama />
+              )}
+              {step.structureDiagram === 'root-vault' && (
+                <RootVaultDiorama />
+              )}
 
               {/* Bullets */}
               {step.bulletsTh && step.bulletsTh.length > 0 && (
@@ -173,7 +186,7 @@ export function ProgressionRoadmap({ steps, recipes }: ProgressionRoadmapProps) 
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-300">
                     <Users className="h-3.5 w-3.5" />
-                    คู่หูช่วยงานกลางเกม (เข้าธีม Tame ของแพ็ก)
+                    {step.companionsTitleTh ?? 'คู่หูช่วยงานกลางเกม (เข้าธีม Tame ของแพ็ก)'}
                   </div>
                   <div className="grid gap-3 md:grid-cols-3">
                     {step.companions.map((comp) => {
@@ -204,10 +217,11 @@ export function ProgressionRoadmap({ steps, recipes }: ProgressionRoadmapProps) 
                 </div>
               )}
 
-              {/* Embedded Static Stone-Brick Crafting Recipe */}
-              {linkedRecipe && (
-                <div className="border-t border-gold-500/20 pt-5">
-                  <AnimatedCraftingGrid recipe={linkedRecipe} />
+              {/* Embedded Static Stone-Brick Crafting Recipe(s) */}
+              {(linkedRecipe || extraRecipe) && (
+                <div className="space-y-8 border-t border-gold-500/20 pt-5">
+                  {linkedRecipe && <AnimatedCraftingGrid recipe={linkedRecipe} />}
+                  {extraRecipe && <AnimatedCraftingGrid recipe={extraRecipe} />}
                 </div>
               )}
 
