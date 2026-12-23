@@ -45,7 +45,7 @@ export function InteractiveTierPanel({ showcase }: InteractiveTierPanelProps) {
 
       {/* Stone-Brick Frame */}
       <div className="stone-brick-frame rounded-md p-5 sm:p-6">
-        <div className="grid gap-5 md:grid-cols-[auto_1fr] md:items-center">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-[auto_minmax(0,1fr)] md:items-center">
           {/* Left Preview: Main Item + 2 Sub Material Slots */}
           <div className="mx-auto flex flex-col items-center gap-2 rounded-sm border-2 border-[#161410] bg-[#1e1b16]/85 p-3 shadow-[0_8px_20px_rgba(0,0,0,0.65)]">
             <div className="mc-slot-result relative flex h-24 w-24 items-center justify-center rounded-sm">
@@ -115,14 +115,14 @@ export function InteractiveTierPanel({ showcase }: InteractiveTierPanelProps) {
 
                   <div className="min-w-0 flex-1">
                     <div
-                      className={`truncate text-sm font-bold sm:text-base ${
+                      className={`text-sm font-bold sm:truncate sm:text-base ${
                         isActive ? 'text-[#1c160c]' : 'text-parchment-100'
                       }`}
                     >
                       {row.titleTh}
                     </div>
                     <div
-                      className={`truncate text-xs sm:text-[13px] ${
+                      className={`text-xs sm:truncate sm:text-[13px] ${
                         isActive ? 'text-[#2e2412] font-medium' : 'text-parchment-300'
                       }`}
                     >
