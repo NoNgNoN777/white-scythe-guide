@@ -28,6 +28,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'บันไดไม้อิกดราซิล',
     nameEn: 'Yggdrasil Stairs',
     modName: 'Yggdrasil Basin',
+    icon: './assets/items/yggdrasil/yggdrasil_stairs.png',
     rarity: 'common',
     loreTh: ['บันไดไม้สีเข้มจากแก่นอิกดราซิล'],
   },
@@ -66,6 +67,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'รองเท้าคนเรือ',
     nameEn: "Boatman's Boots",
     modName: 'Yggdrasil Basin',
+    icon: './assets/items/minecraft/diamond_boots.png',
     rarity: 'rare',
     loreTh: ['รองเท้าเพชร Depth Strider III, Feather Falling IV สุ่มได้จาก Root Vault'],
   },
@@ -305,6 +307,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'บลูเบอร์รี',
     nameEn: "Blueberries",
     modName: "Oh The Biomes We've Gone",
+    icon: './assets/items/biomeswevegone/blueberries.png',
     rarity: 'common',
   },
   'biomeswevegone:blueberry_pie': {
@@ -312,6 +315,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'พายบลูเบอร์รี',
     nameEn: "Blueberry Pie",
     modName: "Oh The Biomes We've Gone",
+    icon: './assets/items/biomeswevegone/blueberry_pie.png',
     rarity: 'common',
   },
   'biomeswevegone:green_apple': {
@@ -319,6 +323,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'แอปเปิลเขียว',
     nameEn: "Green Apple",
     modName: "Oh The Biomes We've Gone",
+    icon: './assets/items/biomeswevegone/green_apple.png',
     rarity: 'common',
     loreTh: ['หาได้จากหุบเขาสกายริส (Skyris Vale)'],
   },
@@ -327,6 +332,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'พายแอปเปิลเขียว',
     nameEn: "Green Apple Pie",
     modName: "Oh The Biomes We've Gone",
+    icon: './assets/items/biomeswevegone/green_apple_pie.png',
     rarity: 'common',
   },
   'biomeswevegone:cooked_oddion_bulb': {
@@ -334,6 +340,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'หัวออดเดียนสุก',
     nameEn: "Cooked Oddion Bulb",
     modName: "Oh The Biomes We've Gone",
+    icon: './assets/items/biomeswevegone/cooked_oddion_bulb.png',
     rarity: 'common',
   },
   'biomeswevegone:allium_oddion_soup': {
@@ -341,6 +348,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'ซุปออดเดียน',
     nameEn: "Allium Oddion Soup",
     modName: "Oh The Biomes We've Gone",
+    icon: './assets/items/biomeswevegone/allium_oddion_soup.png',
     rarity: 'common',
   },
 
@@ -350,6 +358,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'ลูกพีชหนาม',
     nameEn: "Prickly Peach",
     modName: "YUNG's Cave Biomes",
+    icon: './assets/items/yungscavebiomes/prickly_peach.png',
     rarity: 'common',
     loreTh: ['ให้ Sand Snapper กินแล้วเป็นมิตร 3 นาที'],
   },
@@ -358,6 +367,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'หินทรายโบราณ',
     nameEn: "Ancient Sandstone",
     modName: "YUNG's Cave Biomes",
+    icon: './assets/items/yungscavebiomes/ancient_sandstone.png',
     rarity: 'common',
   },
   'yungscavebiomes:ancient_armor_trim_smithing_template': {
@@ -365,6 +375,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'แผ่นลายเกราะ Ancient',
     nameEn: "Ancient Armor Trim",
     modName: "YUNG's Cave Biomes",
+    icon: './assets/items/yungscavebiomes/ancient_armor_trim_smithing_template.png',
     rarity: 'rare',
     loreTh: ['Sand Snapper มีโอกาสขุดขึ้นมาให้'],
   },
@@ -383,6 +394,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'หิน',
     nameEn: "Stone",
     modName: "Minecraft",
+    icon: './assets/items/minecraft/stone.png',
     rarity: 'common',
   },
   'minecraft:quartz_block': {
@@ -390,6 +402,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'บล็อกควอตซ์',
     nameEn: "Block of Quartz",
     modName: "Minecraft",
+    icon: './assets/items/minecraft/quartz_block_side.png',
     rarity: 'common',
   },
   'minecraft:sugar': {
@@ -397,6 +410,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'น้ำตาล',
     nameEn: "Sugar",
     modName: "Minecraft",
+    icon: './assets/items/minecraft/sugar.png',
     rarity: 'common',
   },
   'minecraft:egg': {
@@ -404,6 +418,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'ไข่',
     nameEn: "Egg",
     modName: "Minecraft",
+    icon: './assets/items/minecraft/egg.png',
     rarity: 'common',
   },
   'minecraft:bowl': {
@@ -411,6 +426,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'ชาม',
     nameEn: "Bowl",
     modName: "Minecraft",
+    icon: './assets/items/minecraft/bowl.png',
     rarity: 'common',
   },
   'minecraft:ender_pearl': {
@@ -418,6 +434,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'ไข่มุกเอนเดอร์',
     nameEn: "Ender Pearl",
     modName: "Minecraft",
+    icon: './assets/items/minecraft/ender_pearl.png',
     rarity: 'uncommon',
   },
   'minecraft:nether_star': {
@@ -425,6 +442,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'ดาวเนเธอร์',
     nameEn: "Nether Star",
     modName: "Minecraft",
+    icon: './assets/items/minecraft/nether_star.png',
     rarity: 'epic',
   },
   'minecraft:totem_of_undying': {
@@ -432,6 +450,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'โทเทมคืนชีพ',
     nameEn: "Totem of Undying",
     modName: "Minecraft",
+    icon: './assets/items/minecraft/totem_of_undying.png',
     rarity: 'epic',
   },
   'minecraft:lapis_lazuli': {
