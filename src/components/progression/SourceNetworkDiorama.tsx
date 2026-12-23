@@ -13,8 +13,8 @@ const PHASES: PhaseDef[] = [
   {
     step: 1,
     labelTh: 'ผลิต Source',
-    calloutTh: 'ขั้นที่ 1: วาง Agronomic Sourcelink ข้างแปลงผัก/ต้นไม้ เพื่อผลิต Source ฟรีตลอดเวลา',
-    subTh: 'หรือใช้ Volcanic Sourcelink เผาไม้/ถ่านเวลาอยากเร่งผลิตก้อนใหญ่',
+    calloutTh: 'ขั้นที่ 1: วาง Agronomic Sourcelink ใกล้แปลงผัก ได้ Source เมื่อพืชโตเอง (ระยะ 15 บล็อก)',
+    subTh: 'Volcanic Sourcelink เผาไม้หรือถ่านได้ แต่ทำให้หินรอบๆ กลายเป็นแมกมาและลาวา อย่าวางในบ้าน',
   },
   {
     step: 2,
@@ -24,8 +24,8 @@ const PHASES: PhaseDef[] = [
   },
   {
     step: 3,
-    labelTh: 'ส่งข้ามระยะด้วย Relay',
-    calloutTh: 'ขั้นที่ 3: ถ้าต้องการส่งไกลกว่า 5 บล็อก ใช้ Dominion Wand คลิกเชื่อม Relay → Jar ปลายทาง',
+    labelTh: 'ใช้ Relay',
+    calloutTh: 'ขั้นที่ 3: ถ้าต้องการส่งไกลกว่า 5 บล็อก ใช้ Dominion Wand คลิกเชื่อม Relay → Jar ปลายทาง (Relay ส่งได้ไกลสุด 30 บล็อก)',
     subTh: 'คลิกที่ตัวส่ง (ต้นทาง) แล้วคลิกที่ปลายทางเพื่อสร้างเส้นทางพลังงานข้ามฐาน',
   },
 ];

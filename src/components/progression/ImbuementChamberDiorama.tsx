@@ -14,13 +14,13 @@ const PHASES: PhaseDef[] = [
     step: 1,
     labelTh: 'ใส่วัตถุดิบ',
     calloutStandalone: 'ขั้นที่ 1: คลิกขวาใส่ Lapis Lazuli หรือ Amethyst Shard ลงใน Imbuement Chamber',
-    calloutBoosted: 'ขั้นที่ 1: ใส่ Lapis/Amethyst ลงเครื่อง โดยมี Source Jar วางข้างๆ รอส่งพลัง',
+    calloutBoosted: 'ขั้นที่ 1: ใส่ Lapis/Amethyst ลงเครื่อง โดยมี Source Jar ห่างไม่เกิน 2 บล็อก',
   },
   {
     step: 2,
     labelTh: 'กลั่นพลังเวท',
     calloutStandalone: 'ขั้นที่ 2: เครื่องจะดูดพลังรอบตัวเพื่อกลั่นเองอัตโนมัติ (ช้าหน่อยแต่ฟรี 100%)',
-    calloutBoosted: 'ขั้นที่ 2: ดูดพลังงานจาก Source Jar เข้ามาเร่งความเร็ว — กลั่นเสร็จไวขึ้นมาก!',
+    calloutBoosted: 'ขั้นที่ 2: ดูดพลังงานจาก Source Jar เข้ามาเร่งความเร็ว — กลั่นเสร็จไวขึ้นมาก! (ใช้ 500 Source ต่อเม็ด)',
   },
   {
     step: 3,

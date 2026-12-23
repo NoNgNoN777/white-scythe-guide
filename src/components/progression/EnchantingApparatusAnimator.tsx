@@ -19,19 +19,19 @@ const PHASES: PhaseDef[] = [
   {
     step: 2,
     labelTh: 'วางล้อมรอบ 4 ทิศ',
-    calloutTh: 'ขั้นที่ 2: วาง Arcane Pedestal ล้อมรอบ 4–8 ทิศ (≤3 บล็อก) และวาง Source Jar ใกล้ๆ',
-    subTh: 'มุมมอง 3 มิติจริง — แท่นหลัง/หน้าวางบนตารางบล็อก 5×5 รอบแท่นกลาง',
+    calloutTh: 'ขั้นที่ 2: วาง Arcane Pedestal รอบแท่นห่างไม่เกิน 3 บล็อก เท่าจำนวนวัตถุดิบ',
+    subTh: 'สูตรที่ใช้ Source ต้องมี Source Jar ในระยะ 10 บล็อก',
   },
   {
     step: 3,
     labelTh: 'ใส่ของบนทุกแท่น',
-    calloutTh: 'ขั้นที่ 3: คลิกขวาวางวัตถุดิบบน Pedestal รอบทิศ และใส่ของหลักตรงกลาง Apparatus',
-    subTh: 'ตัวอย่าง: อัปเกรด Novice Spell Book → Apprentice Spell Book',
+    calloutTh: 'ขั้นที่ 3: วาง Source Gem ×2 และทองแท่ง ×1 บนแท่นรอบ แล้วใส่ไม้แท่งที่แท่นกลาง',
+    subTh: 'ตัวอย่าง: ทำ Dominion Wand (สูตรนี้ไม่ใช้ Source)',
   },
   {
     step: 4,
-    labelTh: 'ดูดพลัง & หลอมรวม!',
-    calloutTh: 'ขั้นที่ 4: วัตถุดิบทั้ง 4 ทิศ + พลัง Source พุ่งเข้ากลาง → ได้ Apprentice Spell Book!',
+    labelTh: 'หลอมรวม!',
+    calloutTh: 'ขั้นที่ 4: วัตถุดิบหลอมรวมเข้าตรงกลาง → ได้ Dominion Wand!',
     subTh: 'กดพักหรือคลิกเลข 1–4 ด้านบนเพื่อดูแต่ละขั้นตอนช้าๆ ได้ตลอด',
   },
 ];
@@ -69,9 +69,10 @@ interface PedestalDef {
   gy: number;
   zClass: string;
   delay: number;
-  ingredient: string;
-  ingredientName: string;
-  glowColor: string;
+  /** ไม่ใส่ = แท่นว่าง */
+  ingredient?: string;
+  ingredientName?: string;
+  glowColor?: string;
 }
 
 const PEDESTALS: PedestalDef[] = [
@@ -81,9 +82,9 @@ const PEDESTALS: PedestalDef[] = [
     gy: 0,
     zClass: 'z-10',
     delay: 0.04,
-    ingredient: './assets/items/minecraft/obsidian.png',
-    ingredientName: 'Obsidian',
-    glowColor: 'rgba(168,85,247,0.75)',
+    ingredient: './assets/items/ars_nouveau/source_gem.png',
+    ingredientName: 'Source Gem',
+    glowColor: 'rgba(192,132,252,0.8)',
   },
   {
     id: 'back-right',
@@ -101,9 +102,9 @@ const PEDESTALS: PedestalDef[] = [
     gy: 2,
     zClass: 'z-30',
     delay: 0.2,
-    ingredient: './assets/items/minecraft/emerald.png',
-    ingredientName: 'Emerald',
-    glowColor: 'rgba(52,211,153,0.75)',
+    ingredient: './assets/items/minecraft/gold_ingot.png',
+    ingredientName: 'Gold Ingot',
+    glowColor: 'rgba(250,204,21,0.8)',
   },
   {
     id: 'front-right',
@@ -111,11 +112,10 @@ const PEDESTALS: PedestalDef[] = [
     gy: 0,
     zClass: 'z-30',
     delay: 0.28,
-    ingredient: './assets/items/minecraft/diamond.png',
-    ingredientName: 'Diamond',
-    glowColor: 'rgba(56,189,248,0.8)',
   },
 ];
+
+const FILLED_PEDESTALS = PEDESTALS.filter((p) => p.ingredient);
 
 const SOURCE_JAR_POS = { gx: 2, gy: -2 };
 const CENTER_TILE = iso(0, 0);
@@ -305,7 +305,7 @@ export function EnchantingApparatusAnimator() {
 
             {showPedestals && (
               <g>
-                {PEDESTALS.map((p) => {
+                {FILLED_PEDESTALS.map((p) => {
                   const pt = iso(p.gx, p.gy);
                   return (
                     <line
@@ -322,14 +322,16 @@ export function EnchantingApparatusAnimator() {
                     />
                   );
                 })}
-                <path
-                  d={`M ${JAR_TILE.x} ${JAR_TILE.y - 36} Q ${(JAR_TILE.x + CENTER_TILE.x) / 2 + 24} ${CENTER_TILE.y - 122} ${CENTER_TILE.x + 12} ${CENTER_TILE.y - 74}`}
-                  fill="none"
-                  stroke="#e879f9"
-                  strokeWidth="2.6"
-                  strokeDasharray="6 6"
-                  className={inView ? 'iso-dash-line' : undefined}
-                />
+                {phase === 2 && (
+                  <path
+                    d={`M ${JAR_TILE.x} ${JAR_TILE.y - 36} Q ${(JAR_TILE.x + CENTER_TILE.x) / 2 + 24} ${CENTER_TILE.y - 122} ${CENTER_TILE.x + 12} ${CENTER_TILE.y - 74}`}
+                    fill="none"
+                    stroke="#e879f9"
+                    strokeWidth="2.6"
+                    strokeDasharray="6 6"
+                    className={inView ? 'iso-dash-line' : undefined}
+                  />
+                )}
               </g>
             )}
           </svg>
@@ -447,7 +449,7 @@ export function EnchantingApparatusAnimator() {
           {/* 4 FLOATING INGREDIENTS (motion wrapper animates left/top; inner div handles centering!) */}
           <AnimatePresence>
             {(showIngredients || isCrafting) &&
-              PEDESTALS.map((p, idx) => {
+              FILLED_PEDESTALS.map((p, idx) => {
                 const pt = iso(p.gx, p.gy);
                 const startX = pctX(pt.x);
                 const startY = pctY(pt.y - 44);
@@ -495,26 +497,7 @@ export function EnchantingApparatusAnimator() {
               })}
           </AnimatePresence>
 
-          {/* Flying Purple Source Orb from Source Jar -> Center (Phase 4) */}
-          <AnimatePresence>
-            {isCrafting && inView && (
-              <motion.div
-                key="source-orb"
-                initial={{ left: pctX(JAR_TILE.x), top: pctY(JAR_TILE.y - 38), opacity: 1 }}
-                animate={{
-                  left: [pctX(JAR_TILE.x), pctX((JAR_TILE.x + CENTER_TILE.x) / 2 + 12), pctX(CENTER_TILE.x)],
-                  top: [pctY(JAR_TILE.y - 38), pctY(CENTER_TILE.y - 116), pctY(CENTER_TILE.y - 82)],
-                  opacity: [1, 1, 0],
-                }}
-                transition={{ duration: 0.95, ease: 'easeInOut' }}
-                className="pointer-events-none absolute z-[35]"
-              >
-                <div className="h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-400 shadow-[0_0_18px_rgba(232,121,249,0.95)]" />
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Center Catalyst: Novice Spell Book (Phase 3) */}
+          {/* Center Catalyst: Stick (Phase 3) */}
           <AnimatePresence>
             {showIngredients && (
               <div
@@ -531,10 +514,10 @@ export function EnchantingApparatusAnimator() {
                   }}
                 >
                   <img
-                    src="./assets/items/ars_nouveau/novice_spell_book.png"
-                    alt="Novice Spell Book"
+                    src="./assets/items/minecraft/stick.png"
+                    alt="Stick"
                     decoding="async"
-                    className="block h-auto w-full object-contain drop-shadow-[0_0_14px_rgba(192,132,252,0.85)]"
+                    className="pixelated block h-auto w-full object-contain drop-shadow-[0_0_14px_rgba(192,132,252,0.85)]"
                     draggable={false}
                   />
                 </motion.div>
@@ -542,7 +525,7 @@ export function EnchantingApparatusAnimator() {
             )}
           </AnimatePresence>
 
-          {/* RESULT: Apprentice Spell Book (Tier 2) rises glowing above center */}
+          {/* RESULT: Dominion Wand rises glowing above center */}
           <AnimatePresence>
             {isCrafting && (
               <div
@@ -563,15 +546,15 @@ export function EnchantingApparatusAnimator() {
                   <div className="relative flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14">
                     <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(250,204,21,0.82)_0%,rgba(244,63,94,0.38)_55%,transparent_75%)] blur-[2px]" />
                     <img
-                      src="./assets/items/ars_nouveau/apprentice_spell_book.png"
-                      alt="Apprentice Spell Book"
+                      src="./assets/items/ars_nouveau/dominion_wand.png"
+                      alt="Dominion Wand"
                       decoding="async"
-                      className="relative z-10 h-11 w-11 object-contain drop-shadow-[0_0_16px_rgba(250,204,21,0.92)] sm:h-13 sm:w-13"
+                      className="pixelated relative z-10 h-11 w-11 object-contain drop-shadow-[0_0_16px_rgba(250,204,21,0.92)] sm:h-13 sm:w-13"
                       draggable={false}
                     />
                   </div>
                   <span className="mt-0.5 whitespace-nowrap rounded border border-gold-300 bg-[#14101a]/95 px-2 py-0.5 text-[10px] font-bold text-[#fde68a] shadow-lg">
-                    ✨ Apprentice Spell Book
+                    ✨ Dominion Wand
                   </span>
                 </motion.div>
               </div>
@@ -591,7 +574,7 @@ export function EnchantingApparatusAnimator() {
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm border border-fuchsia-400 bg-[#3d1c4d]" />
-            Source Jar (มุมขวา)
+            Source Jar (สูตรที่ใช้ Source)
           </span>
         </div>
       </div>

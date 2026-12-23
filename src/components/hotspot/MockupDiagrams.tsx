@@ -448,7 +448,7 @@ export function ArsSpellbookRealGui() {
           />
           <div className="relative z-10 flex w-full items-center justify-between px-2.5 text-[8px] sm:text-[10px] font-bold text-[#3b2818]">
             <span className="truncate">Bolt Tier 1</span>
-            <span className="shrink-0 font-mono text-[#6b21a8]">48/120 MP</span>
+            <span className="shrink-0 font-mono text-[#6b21a8]">48/100 MP</span>
           </div>
         </div>
 
