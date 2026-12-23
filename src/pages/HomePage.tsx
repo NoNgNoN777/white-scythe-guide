@@ -294,7 +294,7 @@ export function HomePage({ onSelectMod }: HomePageProps) {
 
                   {/* Bottom Meta & CTA */}
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gold-500/20 pt-4">
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-parchment-300">
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-parchment-300 empty:hidden">
                       {(mod.places?.length ?? 0) > 0 && (
                         <span>{mod.places!.length} สถานที่</span>
                       )}
