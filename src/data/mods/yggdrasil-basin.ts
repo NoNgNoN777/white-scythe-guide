@@ -265,7 +265,7 @@ export const yggdrasilBasinGuide: ModGuide = {
         {
           id: 'hw-secret',
           step: 5,
-          x: 56,
+          x: 62,
           y: 51,
           titleTh: 'ห้องลับหลังม่านราก (Secret Rooms ×3)',
           descriptionTh:
@@ -275,7 +275,7 @@ export const yggdrasilBasinGuide: ModGuide = {
         {
           id: 'hw-vault',
           step: 6,
-          x: 38,
+          x: 62,
           y: 84,
           titleTh: 'Root Vault (ชั้น 10) & ลิฟต์ฟองอากาศ',
           descriptionTh:

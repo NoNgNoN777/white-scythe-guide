@@ -151,17 +151,17 @@ export function HeartwoodCrossSectionSvg() {
       {/* Heartwood 10-Floor Cross Section Cutaway */}
       <rect
         x="398"
-        y="246"
+        y="220"
         width="164"
-        height="148"
+        height="124"
         rx="6"
         fill="#140f12"
         stroke="#c8a24a"
         strokeWidth="2"
       />
-      {/* 10 Ring Floors */}
-      {Array.from({ length: 10 }).map((_, idx) => {
-        const y = 258 + idx * 13;
+      {/* ชั้น 1-9 (ชั้น 10 คือห้อง Vault ด้านล่าง) ชั้น 7 เป็นโถงราก ไม่มีห้องต่อสู้ */}
+      {Array.from({ length: 9 }).map((_, idx) => {
+        const y = 232 + idx * 13;
         return (
           <g key={idx}>
             <line
@@ -173,9 +173,9 @@ export function HeartwoodCrossSectionSvg() {
               strokeWidth="2"
             />
             {/* Trial Spawner room nodes */}
-            {idx > 0 && idx < 9 && (
+            {idx !== 6 && (
               <rect
-                x={idx % 2 === 0 ? 416 : 510}
+                x={440}
                 y={y - 9}
                 width="26"
                 height="7"
@@ -190,22 +190,26 @@ export function HeartwoodCrossSectionSvg() {
         );
       })}
       {/* Label */}
-      <text x="480" y="236" fill="#f0dfa8" fontSize="11" fontWeight="600" textAnchor="middle" fontFamily="Noto Sans Thai">
+      <text x="480" y="212" fill="#f0dfa8" fontSize="11" fontWeight="600" textAnchor="middle" fontFamily="Noto Sans Thai">
         Heartwood 10 ชั้น
       </text>
 
-      {/* Hidden 1x2 Bark Piston Door */}
-      <rect x="380" y="242" width="16" height="24" rx="2" fill="#f59e0b" fillOpacity="0.28" stroke="#fbbf24" strokeWidth="1.5" />
-      <text x="342" y="238" fill="#fde68a" fontSize="10" textAnchor="end" fontFamily="Noto Sans Thai">
-        ประตูลับ 1×2
+      {/* Hidden 1x2 Bark Piston Door (โคนต้น ชั้น 7) */}
+      <line x1="350" y1="310" x2="398" y2="310" stroke="#fbbf24" strokeWidth="2" strokeDasharray="4 3" />
+      <rect x="334" y="288" width="16" height="24" rx="2" fill="#f59e0b" fillOpacity="0.28" stroke="#fbbf24" strokeWidth="1.5" />
+      <text x="316" y="304" fill="#fde68a" fontSize="10" textAnchor="end" fontFamily="Noto Sans Thai">
+        ประตูลับ 1×2 (ชั้น 7)
       </text>
 
       {/* 3 Secret Rooms behind Mangrove Roots */}
       <g>
-        <rect x="526" y="302" width="28" height="14" rx="2" fill="#065f46" stroke="#34d399" strokeWidth="1.2" />
-        <rect x="526" y="328" width="28" height="14" rx="2" fill="#78350f" stroke="#fbbf24" strokeWidth="1.2" />
-        <rect x="526" y="354" width="28" height="14" rx="2" fill="#312e81" stroke="#a5b4fc" strokeWidth="1.2" />
+        <rect x="526" y="234" width="28" height="10" rx="2" fill="#065f46" stroke="#34d399" strokeWidth="1.2" />
+        <rect x="526" y="273" width="28" height="10" rx="2" fill="#78350f" stroke="#fbbf24" strokeWidth="1.2" />
+        <rect x="526" y="325" width="28" height="10" rx="2" fill="#312e81" stroke="#a5b4fc" strokeWidth="1.2" />
       </g>
+
+      {/* ทางลงจากชั้น 9 สู่ห้อง Vault */}
+      <line x1="480" y1="344" x2="480" y2="418" stroke="#c8a24a" strokeWidth="2" strokeDasharray="4 4" />
 
       {/* Underground Root Vault Hall */}
       <ellipse cx="480" cy="452" rx="115" ry="44" fill="url(#vaultGlow)" />
@@ -223,17 +227,17 @@ export function HeartwoodCrossSectionSvg() {
       <rect x="462" y="446" width="36" height="24" rx="3" fill="#2c3e3c" stroke="#6ee7b7" strokeWidth="1.8" />
       <circle cx="480" cy="458" r="5" fill="#fde047" />
       <text x="480" y="438" fill="#a7f3d0" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="Noto Sans Thai">
-        Root Vault (Per-Player Co-op)
+        ชั้น 10: Root Vault (คนละ 1 ครั้ง)
       </text>
 
       {/* Bubble Root Lift */}
-      <rect x="406" y="256" width="10" height="176" fill="#0ea5e9" fillOpacity="0.24" stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 3" />
+      <rect x="406" y="304" width="10" height="128" fill="#0ea5e9" fillOpacity="0.24" stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 3" />
       <g fill="#bae6fd" opacity="0.8">
-        <circle cx="411" cy="410" r="2" />
-        <circle cx="410" cy="382" r="2.2" />
-        <circle cx="412" cy="346" r="1.8" />
-        <circle cx="411" cy="304" r="2.1" />
-        <circle cx="411" cy="274" r="2" />
+        <circle cx="411" cy="420" r="2" />
+        <circle cx="410" cy="392" r="2.2" />
+        <circle cx="412" cy="364" r="1.8" />
+        <circle cx="411" cy="336" r="2.1" />
+        <circle cx="411" cy="316" r="2" />
       </g>
       <text x="380" y="458" fill="#7dd3fc" fontSize="10" textAnchor="end" fontFamily="Noto Sans Thai">
         ลิฟต์ฟองอากาศ
@@ -249,7 +253,7 @@ export function HeartwoodCrossSectionSvg() {
         <circle cx="566" cy="515" r="5" fill="#fde047" />
         <text x="577" y="519">Root Vault (เปิดได้คนละ 1 ครั้ง)</text>
         <rect x="765" y="510" width="10" height="10" rx="2" fill="#0ea5e9" fillOpacity="0.4" stroke="#38bdf8" />
-        <text x="781" y="519">ลิฟต์ฟองอากาศทางออก</text>
+        <text x="781" y="519">ลิฟต์กลับชั้น 7</text>
       </g>
     </svg>
   );

@@ -13,20 +13,20 @@ const PHASES: PhaseDef[] = [
   {
     step: 1,
     labelTh: 'เปลือกไม้ภายนอก',
-    calloutTh: 'ขั้นที่ 1: เดินสำรวจโคนลำต้นอิกดราซิล — ประตูลับ 1×2 ซ่อนเรียบเนียนไปกับเปลือกไม้',
-    subTh: 'ลำต้นสร้างจาก Yggdrasil Wood ทนไฟและไม่โดนม็อดตัดไม้โค่น',
+    calloutTh: 'ขั้นที่ 1: หาปุ่มไม้ลับที่โคนต้น (เฉพาะต้นที่ไม่มีสะพาน Canopy Walk)',
+    subTh: 'ต้นที่มีสะพานให้เข้าจากจุดชมวิวด้านบนแทน',
   },
   {
     step: 2,
     labelTh: 'เปิดประตูลับ 1×2',
-    calloutTh: 'ขั้นที่ 2: ประตูลูกสูบเปลือกไม้เปิดออก → เข้าสู่โถงผู้เฝ้ารากและวงปี 10 ชั้น',
-    subTh: 'แบ่งเป็น 3 โซนลึก: Dry → Sap → Subroot พร้อมบันทึกคำใบ้',
+    calloutTh: 'ขั้นที่ 2: ประตูลูกสูบ 1×2 เปิดเข้าโถงราก (ชั้น 7) → ขึ้นลิฟต์กลางลำต้นไปเริ่มที่ชั้นบน',
+    subTh: 'ไล่ลงผ่านโซน Dry → Sap → Subroot จนถึงห้องสมบัติชั้น 10',
   },
   {
     step: 3,
     labelTh: 'หลังม่านรากโกงกาง',
-    calloutTh: 'ขั้นที่ 3: ทุบม่านรากโกงกาง (Mangrove Roots) → พบ 3 ห้องลับและหีบ Root Key!',
-    subTh: 'ทุกห้องลับมีหน้าบันทึกของผู้เฝ้ารากคนละตอนให้เก็บสะสม',
+    calloutTh: 'ขั้นที่ 3: ทุบม่านรากโกงกาง (Mangrove Roots) → พบห้องลับ มีหนังสือเอนแชนต์ มรกต และบันทึก!',
+    subTh: 'มีโซนละ 1 ห้อง รวม 3 ห้อง ห้องลับไม่มี Root Key',
   },
 ];
 
@@ -309,7 +309,7 @@ export function HeartwoodDoorDiorama() {
             </motion.div>
           </div>
 
-          {/* Phase 3: Glowing Root Key revealed behind Mangrove Roots */}
+          {/* Phase 3: Warden's Journal revealed behind Mangrove Roots */}
           <AnimatePresence>
             {showSecret && (
               <div
@@ -330,8 +330,8 @@ export function HeartwoodDoorDiorama() {
                   <div className="relative flex h-11 w-11 items-center justify-center">
                     <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(52,211,153,0.82)_0%,rgba(250,204,21,0.35)_55%,transparent_75%)] blur-[2px]" />
                     <img
-                      src="./assets/items/yggdrasil/root_key.png"
-                      alt="Secret Root Key"
+                      src="./assets/items/minecraft/book.png"
+                      alt="บันทึกผู้เฝ้าราก"
                       decoding="async"
                       className="pixelated relative z-10 h-9 w-9 object-contain"
                       draggable={false}

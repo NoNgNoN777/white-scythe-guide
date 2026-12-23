@@ -19,14 +19,14 @@ const PHASES: PhaseDef[] = [
   {
     step: 2,
     labelTh: 'ใช้ Root Key เปิด Vault',
-    calloutTh: 'ขั้นที่ 2: นำ Root Key ไปปลดล็อกตู้สมบัติ Root Vault ชั้นล่างสุด',
+    calloutTh: 'ขั้นที่ 2: ใช้ Root Key 1 ดอกเปิดตู้สมบัติ Root Vault ที่ชั้น 10',
     subTh: 'ระบบ Per-player Co-op — เพื่อนทั้ง 2–6 คนเปิดรับรางวัลได้คนละ 1 ครั้ง!',
   },
   {
     step: 3,
     labelTh: 'รับของ & ขึ้นลิฟต์กลับ',
-    calloutTh: 'ขั้นที่ 3: รับ Root-Splitter / Sapwood Bow / Diamond → ขึ้นลิฟต์ฟองอากาศกลับด้านบน!',
-    subTh: 'ไม่ต้องขุดทางออกเอง — ลิฟต์รากส่งกลับโถงทางเข้าทันที',
+    calloutTh: 'ขั้นที่ 3: รับเพชร มรกต ธง และของหายาก 1 อย่าง → ขึ้นลิฟต์ฟองอากาศกลับ!',
+    subTh: 'ของหายากสุ่มจากขวานผ่าราก, รองเท้าคนเรือ, คันธนูยางไม้ หรือหนังสือ Mending • ลิฟต์ส่งกลับโถงราก ชั้น 7',
   },
 ];
 
@@ -363,13 +363,6 @@ export function RootVaultDiorama() {
                     <img
                       src="./assets/items/minecraft/diamond_axe.png"
                       alt="Root-Splitter"
-                      decoding="async"
-                      className="pixelated h-7 w-7 sm:h-8 sm:w-8 object-contain"
-                      draggable={false}
-                    />
-                    <img
-                      src="./assets/items/minecraft/bow.png"
-                      alt="Sapwood Bow"
                       decoding="async"
                       className="pixelated h-7 w-7 sm:h-8 sm:w-8 object-contain"
                       draggable={false}
