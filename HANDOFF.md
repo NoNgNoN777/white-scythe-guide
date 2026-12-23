@@ -1,4 +1,25 @@
-# White Scythe Magic — Handoff Summary (2026-12-21)
+# White Scythe Magic — Handoff Summary (2026-12-23)
+
+## สิ่งที่เปลี่ยนในรุ่น 2 (สาขา `feat/guide-v2` ยังไม่ push)
+
+- **หน้าใหม่ 5 หน้า:** Terralith, Oh The Biomes We've Gone, YUNG's Cave Biomes, Tectonic, Geophilic
+- **แท็บ "สถานที่น่าไป":** การ์ดไบโอม/สิ่งก่อสร้าง 70 จุด คัดลอกคำสั่ง `/locate` ได้ และค้นจากหน้าแรกได้
+- **ป้ายสถานะม็อด:** `installed` / `planned` (Ars Nouveau เป็น `planned` เพราะยังไม่อยู่ในแพ็ก)
+- **แก้ Yggdrasil Basin:** ห้องลับไม่มี Root Key, ประตูลับอยู่โคนต้นชั้น 7, ของหายากใน Root Vault, ไม้ไม่กันไฟ
+- **แก้ Ars Nouveau:** สูตรผิด 3 สูตร, เพิ่ม 7 สูตร, สมุด Tier 2 ทำบนโต๊ะคราฟต์, ฉาก Apparatus ใช้ตัวอย่าง Dominion Wand, คำสั่ง `/ars-light`
+- **จุดที่แพ็กปรับ config 6 จุด:** Tectonic 3, BWG 2 (รวม TerraBlender), YUNG's 1
+- **`npm run sync:check`:** ตรวจรุ่นม็อดและค่า config ล้มเมื่อไม่ตรง (ใช้ในเครื่องเท่านั้น)
+
+## ยังค้าง
+
+- เหตุผลที่แพ็กปรับ config (การ์ดแสดงเฉพาะผล)
+- ภาพในเกมของไบโอมและสถานที่ (ของ BWG, YUNG's, Geophilic ห้ามดึงจาก jar)
+- คำแนะนำปิด Use Fog Occlusion เพื่อเห็นพายุทราย รอทดสอบในเกม
+- เมื่อเพิ่ม Ars Nouveau เข้าแพ็ก: ใส่ `packwizFile`, `version`, เปลี่ยน `status` และตรวจสูตรกับรุ่นจริง
+
+---
+
+# บันทึกเดิม (2026-12-21)
 
 สรุปงานทั้งหมดที่ทำเสร็จในวันที่ **21 ธ.ค. 2026** สำหรับเปิดอ่านและทำต่อจากเครื่องที่บ้านครับ
 
