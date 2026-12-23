@@ -5,6 +5,7 @@ import {
   Compass,
   Filter,
   Hammer,
+  MapPin,
   Search,
   Sparkles,
   Target,
@@ -16,6 +17,7 @@ import { CATEGORIES, CATEGORY_MAP } from '../data/categories';
 import { getItem } from '../data/items';
 import type { ModCategory } from '../types/guide';
 import { OverrideBadge } from '../components/badges/OverrideBadge';
+import { StatusBadge } from '../components/badges/StatusBadge';
 import { ItemIcon } from '../components/icons/ItemIcon';
 
 interface HomePageProps {
@@ -59,6 +61,9 @@ export function HomePage({ onSelectMod }: HomePageProps) {
         CATEGORY_MAP[mod.category].labelTh,
         ...mod.highlightsTh,
         itemNames,
+        ...(mod.places ?? []).map(
+          (p) => `${p.nameTh} ${p.nameEn} ${p.id} ${p.whereTh ?? ''}`
+        ),
       ]
         .join(' ')
         .toLowerCase();
@@ -70,6 +75,9 @@ export function HomePage({ onSelectMod }: HomePageProps) {
   const totalRecipes = ALL_MODS.reduce((acc, m) => acc + m.recipes.length, 0);
   const totalOverrides = ALL_MODS.reduce((acc, m) => acc + m.overrides.length, 0);
   const totalHotspots = ALL_MODS.reduce((acc, m) => acc + m.interactiveGuides.length, 0);
+  const totalPlaces = ALL_MODS.reduce((acc, m) => acc + (m.places?.length ?? 0), 0);
+  const installedCount = ALL_MODS.filter((m) => m.status === 'installed').length;
+  const plannedCount = ALL_MODS.length - installedCount;
 
   return (
     <div className="space-y-8">
@@ -96,24 +104,20 @@ export function HomePage({ onSelectMod }: HomePageProps) {
           </h1>
 
           <p className="text-base leading-relaxed text-parchment-200 sm:text-lg">
-            คู่มือม็อดแบบ Interactive สำหรับทีมเล่นเซิร์ฟเวอร์ — รวม
-            <strong className="font-semibold text-gold-200"> ตารางคราฟต์ภาพจริงสไตล์ RPG</strong>,
-            การ์ดระดับ/กลไก, แผนภาพชี้จุด <strong className="font-semibold text-arcane-300">Hotspot</strong> และป้ายไฮไลต์ทุกจุดที่ทีมปรับแต่งผ่าน{' '}
-            <code className="rounded bg-obsidian-950/80 px-1.5 py-0.5 font-mono text-sm text-amber-300 border border-amber-500/30">
-              KubeJS
-            </code>{' '}
-            หรือ{' '}
-            <code className="rounded bg-obsidian-950/80 px-1.5 py-0.5 font-mono text-sm text-arcane-300 border border-arcane-500/30">
-              config/
-            </code>
+            คู่มือม็อดภาษาไทยสำหรับทีมเล่นเซิร์ฟเวอร์ มีสถานที่น่าไป ตารางคราฟต์
+            แผนภาพชี้จุด และจุดที่แพ็กนี้ปรับต่างจากต้นฉบับ
           </p>
 
           {/* Quick Stats */}
           <div className="flex flex-wrap gap-3 pt-2">
-            <StatPill icon={Compass} label={`${ALL_MODS.length} ม็อดหลัก (MVP)`} />
+            <StatPill icon={Compass} label={`${installedCount} ม็อดหลักในแพ็ก`} />
+            {plannedCount > 0 && (
+              <StatPill icon={Sparkles} label={`${plannedCount} กำลังวางแผน`} />
+            )}
+            <StatPill icon={MapPin} label={`${totalPlaces} สถานที่น่าไป`} />
             <StatPill icon={Hammer} label={`${totalRecipes} ตารางคราฟต์`} />
             <StatPill icon={Target} label={`${totalHotspots} แผนภาพ Hotspot`} />
-            <StatPill icon={Wrench} label={`${totalOverrides} จุด Override`} />
+            <StatPill icon={Wrench} label={`${totalOverrides} จุดที่แพ็กปรับ`} />
           </div>
         </div>
       </section>
@@ -128,7 +132,7 @@ export function HomePage({ onSelectMod }: HomePageProps) {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="ค้นหาชื่อม็อด, ชื่อไอเทมไทย/อังกฤษ, หรือระบบที่อยากรู้..."
+              placeholder="ค้นหาม็อด ไอเทม ไบโอม หรือสิ่งก่อสร้าง..."
               className="w-full rounded-xl border border-obsidian-700 bg-obsidian-950/85 py-2.5 pr-9 pl-10 text-sm text-parchment-100 placeholder:text-parchment-400 focus:border-gold-400/70 focus:outline-none focus:ring-2 focus:ring-gold-500/20"
             />
             {query && (
@@ -154,7 +158,7 @@ export function HomePage({ onSelectMod }: HomePageProps) {
             }`}
           >
             <Filter className="h-3.5 w-3.5" />
-            <span>เฉพาะม็อดที่ปรับ Config/สูตร</span>
+            <span>เฉพาะม็อดที่แพ็กปรับค่า</span>
           </button>
         </div>
 
@@ -172,7 +176,7 @@ export function HomePage({ onSelectMod }: HomePageProps) {
             ทั้งหมด ({ALL_MODS.length})
           </button>
 
-          {CATEGORIES.map((cat) => {
+          {CATEGORIES.filter((cat) => ALL_MODS.some((m) => m.category === cat.id)).map((cat) => {
             const count = ALL_MODS.filter((m) => m.category === cat.id).length;
             const isActive = activeCategory === cat.id;
             return (
@@ -183,9 +187,7 @@ export function HomePage({ onSelectMod }: HomePageProps) {
                 className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all ${
                   isActive
                     ? cat.accentClass + ' ring-1 ring-current/30'
-                    : count > 0
-                      ? 'border-obsidian-700 bg-obsidian-900/70 text-parchment-300 hover:border-gold-500/35 hover:text-parchment-100'
-                      : 'border-obsidian-800 bg-obsidian-950/40 text-parchment-400/60 hover:text-parchment-300'
+                    : 'border-obsidian-700 bg-obsidian-900/70 text-parchment-300 hover:border-gold-500/35 hover:text-parchment-100'
                 }`}
               >
                 <span>{cat.emoji}</span>
@@ -205,7 +207,7 @@ export function HomePage({ onSelectMod }: HomePageProps) {
               ไม่พบม็อดที่ตรงกับเงื่อนไขการค้นหา
             </p>
             <p className="mt-1 text-sm text-parchment-400">
-              ลองเปลี่ยนหมวดหมู่หรือปิดตัวกรอง &quot;เฉพาะม็อดที่ปรับ Config/สูตร&quot; (หน้า MVP นี้มีตัวอย่าง 2 ม็อดหลัก)
+              ลองเปลี่ยนหมวดหมู่หรือปิดตัวกรอง
             </p>
             <button
               type="button"
@@ -259,14 +261,13 @@ export function HomePage({ onSelectMod }: HomePageProps) {
                     </p>
                   </div>
 
-                  {/* Override Badges */}
-                  {mod.badges.length > 0 && (
-                    <div className="mt-3.5 flex flex-wrap gap-2">
+                  {/* Status & Override Badges */}
+                  <div className="mt-3.5 flex flex-wrap gap-2">
+                      <StatusBadge status={mod.status} compact />
                       {mod.badges.map((b) => (
                         <OverrideBadge key={b} type={b} compact />
                       ))}
-                    </div>
-                  )}
+                  </div>
 
                   {/* Summary */}
                   <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-parchment-200">
@@ -294,16 +295,19 @@ export function HomePage({ onSelectMod }: HomePageProps) {
                   {/* Bottom Meta & CTA */}
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gold-500/20 pt-4">
                     <div className="flex flex-wrap items-center gap-3 text-xs text-parchment-300">
-                      <span>{mod.recipes.length} ตารางคราฟต์</span>
-                      <span className="text-obsidian-700">•</span>
-                      <span>{mod.interactiveGuides.length} Hotspot</span>
+                      {(mod.places?.length ?? 0) > 0 && (
+                        <span>{mod.places!.length} สถานที่</span>
+                      )}
+                      {mod.recipes.length > 0 && (
+                        <span>{mod.recipes.length} ตารางคราฟต์</span>
+                      )}
+                      {mod.interactiveGuides.length > 0 && (
+                        <span>{mod.interactiveGuides.length} แผนภาพ</span>
+                      )}
                       {mod.overrides.length > 0 && (
-                        <>
-                          <span className="text-obsidian-700">•</span>
-                          <span className="text-amber-300">
-                            {mod.overrides.length} Override
-                          </span>
-                        </>
+                        <span className="text-amber-300">
+                          {mod.overrides.length} จุดที่แพ็กปรับ
+                        </span>
                       )}
                     </div>
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-gold-300 transition-transform group-hover:translate-x-1">

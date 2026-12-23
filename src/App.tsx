@@ -120,7 +120,7 @@ export function App() {
       <footer className="border-t border-gold-500/15 bg-obsidian-950/90 py-6 text-center text-xs text-parchment-400">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
           <span>
-            White Scythe Magic Guide (MVP) • Data-Driven Modpack Wiki
+            White Scythe Magic Guide
           </span>
           <span className="font-mono text-[11px] text-parchment-400/80">
             MC 1.21.1 • NeoForge 21.1.268 • packwiz + KubeJS
