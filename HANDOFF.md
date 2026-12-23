@@ -1,6 +1,6 @@
 # White Scythe Magic — Handoff Summary (2026-12-23)
 
-## สิ่งที่เปลี่ยนในรุ่น 2 (สาขา `feat/guide-v2` ยังไม่ push)
+## สิ่งที่เปลี่ยนในรุ่น 2 (รวมเข้า `main` เมื่อ 2026-12-23)
 
 - **หน้าใหม่ 5 หน้า:** Terralith, Oh The Biomes We've Gone, YUNG's Cave Biomes, Tectonic, Geophilic
 - **แท็บ "สถานที่น่าไป":** การ์ดไบโอม/สิ่งก่อสร้าง 70 จุด คัดลอกคำสั่ง `/locate` ได้ และค้นจากหน้าแรกได้
