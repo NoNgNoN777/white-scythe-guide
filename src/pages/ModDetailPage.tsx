@@ -3,11 +3,11 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  Check,
-  Copy,
+  Clock,
   FileCode2,
   Layers,
   Map,
+  MapPin,
   Sparkles,
   Target,
   Terminal,
@@ -19,6 +19,9 @@ import type { ModGuide } from '../types/guide';
 import { CATEGORY_MAP } from '../data/categories';
 import { getItem } from '../data/items';
 import { OverrideBadge } from '../components/badges/OverrideBadge';
+import { StatusBadge } from '../components/badges/StatusBadge';
+import { CopyButton } from '../components/common/CopyButton';
+import { PlaceGuideGrid } from '../components/places/PlaceGuideGrid';
 import { AnimatedCraftingGrid } from '../components/crafting/AnimatedCraftingGrid';
 import { InteractiveHotspotViewer } from '../components/hotspot/InteractiveHotspotViewer';
 import { OverrideDiffCard } from '../components/overrides/OverrideDiffCard';
@@ -27,7 +30,7 @@ import { ProgressionRoadmap } from '../components/progression/ProgressionRoadmap
 import { SpellComboGrid } from '../components/spells/SpellComboGrid';
 import { ItemIcon } from '../components/icons/ItemIcon';
 
-type DetailTabId = 'overview' | 'progression' | 'spells' | 'gui';
+type DetailTabId = 'overview' | 'places' | 'progression' | 'spells' | 'gui';
 
 interface ModDetailPageProps {
   mod: ModGuide;
@@ -37,11 +40,11 @@ interface ModDetailPageProps {
 export function ModDetailPage({ mod, onBack }: ModDetailPageProps) {
   const category = CATEGORY_MAP[mod.category];
   const [activeTab, setActiveTab] = useState<DetailTabId>('overview');
-  const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
 
   const hasProgression = Boolean(mod.progressionSteps?.length);
   const hasRecipes = mod.recipes.length > 0;
   const hasSpells = Boolean(mod.spellCombos?.length);
+  const hasPlaces = Boolean(mod.places?.length);
   const hasGuiOrTiers =
     mod.interactiveGuides.length > 0 || Boolean(mod.tierShowcases?.length);
 
@@ -53,16 +56,27 @@ export function ModDetailPage({ mod, onBack }: ModDetailPageProps) {
   }[] = [
     {
       id: 'overview',
-      labelTh: 'ภาพรวม & จุดปรับแต่ง',
+      labelTh: mod.overrides.length > 0 ? 'ภาพรวม & จุดปรับแต่ง' : 'ภาพรวม',
       Icon: BookOpen,
       count: mod.overrides.length || undefined,
     },
   ];
 
+  if (hasPlaces) {
+    tabs.push({
+      id: 'places',
+      labelTh: 'สถานที่น่าไป',
+      Icon: MapPin,
+      count: mod.places!.length,
+    });
+  }
+
   if (hasProgression || hasRecipes) {
     tabs.push({
       id: 'progression',
-      labelTh: hasProgression ? 'เส้นทางเล่น (ต้น → กลางเกม)' : 'ตารางคราฟต์',
+      labelTh:
+        mod.tabLabelsTh?.progression ??
+        (hasProgression ? 'เส้นทางเล่น (ต้น → กลางเกม)' : 'ตารางคราฟต์'),
       Icon: Map,
       count: hasProgression ? mod.progressionSteps!.length : mod.recipes.length,
     });
@@ -80,22 +94,12 @@ export function ModDetailPage({ mod, onBack }: ModDetailPageProps) {
   if (hasGuiOrTiers) {
     tabs.push({
       id: 'gui',
-      labelTh: 'GUI & ระดับอุปกรณ์',
+      labelTh: mod.tabLabelsTh?.gui ?? 'GUI & ระดับอุปกรณ์',
       Icon: Target,
       count:
         mod.interactiveGuides.length + (mod.tierShowcases?.length ?? 0),
     });
   }
-
-  const handleCopyCommand = async (cmd: string) => {
-    try {
-      await navigator.clipboard.writeText(cmd);
-      setCopiedCmd(cmd);
-      setTimeout(() => setCopiedCmd(null), 1600);
-    } catch {
-      // Clipboard API may be blocked in restricted contexts
-    }
-  };
 
   return (
     <div className="space-y-6">
@@ -112,6 +116,7 @@ export function ModDetailPage({ mod, onBack }: ModDetailPageProps) {
       {/* Compact Mod Header Banner */}
       <section className="rpg-panel rpg-panel-gold rpg-corners overflow-hidden rounded-3xl p-6 sm:p-7">
         <div className="flex flex-wrap items-center gap-2">
+          <StatusBadge status={mod.status} />
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${category.accentClass}`}
           >
@@ -171,6 +176,19 @@ export function ModDetailPage({ mod, onBack }: ModDetailPageProps) {
         </div>
       </section>
 
+      {mod.status === 'planned' && (
+        <div
+          role="note"
+          className="flex items-start gap-3 rounded-2xl border border-amber-400/50 bg-amber-950/30 px-5 py-4 text-sm leading-relaxed text-amber-100"
+        >
+          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+          <p>
+            ม็อดนี้ยังไม่อยู่ในแพ็ก เปิดเกมตอนนี้จะยังไม่เจอ
+            ข้อมูลเป็นของม็อดต้นฉบับและอาจเปลี่ยนเมื่อทีมเพิ่มเข้าแพ็ก
+          </p>
+        </div>
+      )}
+
       {/* TAB 1: Overview & Pack Overrides */}
       {activeTab === 'overview' && (
         <div className="space-y-6">
@@ -225,8 +243,20 @@ export function ModDetailPage({ mod, onBack }: ModDetailPageProps) {
             )}
 
             {/* Quick CTA to jump to Progression */}
-            {(hasProgression || hasRecipes) && (
+            {(hasPlaces || hasProgression || hasRecipes) && (
               <div className="flex flex-wrap gap-3 pt-1">
+                {hasPlaces && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('places')}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-4 py-2.5 text-sm font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/25"
+                  >
+                    <MapPin className="h-4 w-4" />
+                    ดูสถานที่น่าไป
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                )}
+                {(hasProgression || hasRecipes) && (
                 <button
                   type="button"
                   onClick={() => setActiveTab('progression')}
@@ -238,6 +268,7 @@ export function ModDetailPage({ mod, onBack }: ModDetailPageProps) {
                     : 'ดูตารางคราฟต์ทั้งหมด'}
                   <ArrowRight className="h-4 w-4" />
                 </button>
+                )}
                 {hasSpells && (
                   <button
                     type="button"
@@ -270,7 +301,7 @@ export function ModDetailPage({ mod, onBack }: ModDetailPageProps) {
           )}
 
           {/* Commands & Co-op Tips */}
-          {(mod.commands?.length || mod.coopTipsTh?.length) && (
+          {Boolean(mod.commands?.length || mod.coopTipsTh?.length) && (
             <section className="grid gap-5 lg:grid-cols-2">
               {mod.commands && mod.commands.length > 0 && (
                 <div className="rpg-panel rounded-2xl p-5 sm:p-6">
@@ -290,21 +321,7 @@ export function ModDetailPage({ mod, onBack }: ModDetailPageProps) {
                           <code className="break-all font-mono text-xs font-semibold text-emerald-300">
                             {item.command}
                           </code>
-                          <button
-                            type="button"
-                            onClick={() => handleCopyCommand(item.command)}
-                            className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-obsidian-700 bg-obsidian-900 px-2 py-1 text-[11px] text-parchment-200 hover:border-gold-400/50 hover:text-gold-200"
-                          >
-                            {copiedCmd === item.command ? (
-                              <>
-                                <Check className="h-3 w-3 text-emerald-400" /> คัดลอกแล้ว
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="h-3 w-3" /> Copy
-                              </>
-                            )}
-                          </button>
+                          <CopyButton text={item.command} />
                         </div>
                         <p className="mt-1.5 text-xs leading-relaxed text-parchment-300">
                           {item.descriptionTh}
@@ -341,6 +358,12 @@ export function ModDetailPage({ mod, onBack }: ModDetailPageProps) {
             </section>
           )}
         </div>
+      )}
+
+      {activeTab === 'places' && hasPlaces && (
+        <section>
+          <PlaceGuideGrid places={mod.places!} />
+        </section>
       )}
 
       {/* TAB 2: Progression Guide (or Standalone Recipes) */}

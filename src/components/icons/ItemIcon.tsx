@@ -26,6 +26,8 @@ export function ItemIcon({ item, size = 36, className = '' }: ItemIconProps) {
     );
   }
 
+  const pixels = renderPixelSvg(item.id);
+
   return (
     <svg
       width={size}
@@ -34,11 +36,30 @@ export function ItemIcon({ item, size = 36, className = '' }: ItemIconProps) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={`select-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] ${className}`}
-      shapeRendering="crispEdges"
-      aria-hidden="true"
+      shapeRendering={pixels ? 'crispEdges' : 'auto'}
+      aria-hidden={pixels ? true : undefined}
+      role={pixels ? undefined : 'img'}
     >
-      {renderPixelSvg(item.id)}
+      {pixels ?? renderInitials(item)}
     </svg>
+  );
+}
+
+/** ตัวแทนของไอเทมที่ไม่มีภาพ: อักษรย่อ 2 ตัวจากชื่ออังกฤษ */
+function renderInitials(item: ItemDef) {
+  const words = item.nameEn.split(/\s+/).filter((w) => w && w !== 'of');
+  const initials = (
+    words.length > 1 ? words[0][0] + words[words.length - 1][0] : words[0].slice(0, 2)
+  ).toUpperCase();
+
+  return (
+    <>
+      <title>{item.nameTh}</title>
+      <rect x="1" y="1" width="14" height="14" rx="3" fill="#171c2e" stroke="#c8a24a" />
+      <text x="8" y="10.5" textAnchor="middle" fontSize="7" fontWeight="700" fill="#f0dfa8">
+        {initials}
+      </text>
+    </>
   );
 }
 
@@ -345,12 +366,6 @@ function renderPixelSvg(id: string) {
         </>
       );
     default:
-      return (
-        <>
-          <rect x="3" y="3" width="10" height="10" fill="#6366f1" />
-          <rect x="5" y="5" width="6" height="6" fill="#a5b4fc" />
-          <rect x="7" y="7" width="2" height="2" fill="#ffffff" />
-        </>
-      );
+      return null;
   }
 }

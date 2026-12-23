@@ -64,8 +64,14 @@ export function OverrideDiffCard({ override }: OverrideDiffCardProps) {
       </div>
 
       <p className="mt-3 rounded-lg border border-gold-500/20 bg-obsidian-950/60 px-3.5 py-2.5 text-sm text-parchment-200">
-        <span className="font-semibold text-gold-300">เหตุผลที่ปรับ: </span>
-        {override.reasonTh}
+        <span className="font-semibold text-gold-300">ผลที่ได้: </span>
+        {override.effectTh}
+        {override.reasonTh && (
+          <span className="mt-1 block">
+            <span className="font-semibold text-gold-300">เหตุผลที่ปรับ: </span>
+            {override.reasonTh}
+          </span>
+        )}
       </p>
     </div>
   );

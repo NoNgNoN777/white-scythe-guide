@@ -13,13 +13,18 @@ const RARITY_TITLE_CLASS: Record<ItemRarity, string> = {
 
 interface AnimatedCraftingGridProps {
   recipe: CraftingRecipeGuide;
+  /** ใช้เมื่อวางหลายตารางเคียงกัน: ย้ายกล่องคำอธิบายไอเทมลงใต้ตาราง */
+  compact?: boolean;
 }
 
 /**
  * Clean, static stone-brick pixel RPG crafting grid matching the reference video style.
  * Shows all ingredients and result immediately — no playback animation.
  */
-export function AnimatedCraftingGrid({ recipe }: AnimatedCraftingGridProps) {
+export function AnimatedCraftingGrid({
+  recipe,
+  compact = false,
+}: AnimatedCraftingGridProps) {
   const [viewOriginal, setViewOriginal] = useState(false);
   const [hoveredItem, setHoveredItem] = useState<{
     item: ItemDef;
@@ -99,7 +104,11 @@ export function AnimatedCraftingGrid({ recipe }: AnimatedCraftingGridProps) {
 
       {/* Stone-Brick Pixel RPG Crafting Frame */}
       <div className="stone-brick-frame rounded-md p-5 sm:p-6">
-        <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div
+          className={`flex flex-col items-center gap-6 lg:flex-row lg:items-center lg:justify-between ${
+            compact ? 'xl:flex-col' : ''
+          }`}
+        >
           {/* 3x3 Grid -> Ornate Pixel Arrow -> Result Slot */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             {/* 3x3 Grid */}
@@ -200,7 +209,7 @@ export function AnimatedCraftingGrid({ recipe }: AnimatedCraftingGridProps) {
           </div>
 
           {/* Minecraft Tooltip Box */}
-          <div className="w-full lg:w-72">
+          <div className={`w-full lg:w-72 ${compact ? 'xl:w-full' : ''}`}>
             <div className="mc-tooltip min-h-[126px] rounded-md p-3.5">
               {hoveredItem ? (
                 <div className="space-y-1">

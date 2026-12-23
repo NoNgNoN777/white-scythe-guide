@@ -1,7 +1,7 @@
 import type { ItemDef } from '../types/guide';
 
 export const ITEMS: Record<string, ItemDef> = {
-  // --- Yggdrasil Basin (real IDs from D:\minecraft\YggdrasilBasinMod + real Minecraft 1.21.1 textures) ---
+  // --- Yggdrasil Basin (real IDs) ---
   'yggdrasil:yggdrasil_wood': {
     id: 'yggdrasil:yggdrasil_wood',
     nameTh: 'ไม้อิกดราซิล',
@@ -10,8 +10,8 @@ export const ITEMS: Record<string, ItemDef> = {
     icon: './assets/items/minecraft/dark_oak_log.png',
     rarity: 'uncommon',
     loreTh: [
-      'ไม้ศักดิ์สิทธิ์จากลำต้นต้นไม้โลก ทนไฟ',
-      'ไม่ถูกจัดอยู่ใน #minecraft:logs เพื่อให้ม็อดตัดไม้ไม่โค่นต้นไม้โลกทั้งต้น',
+      'ไม้จากลำต้นต้นไม้โลก ติดไฟช้าและลามยาก แต่ไม่กันไฟ',
+      'ม็อดตัดไม้ทั้งต้นจะไม่โค่นต้นไม้โลก',
     ],
   },
   'yggdrasil:yggdrasil_planks': {
@@ -29,7 +29,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameEn: 'Yggdrasil Stairs',
     modName: 'Yggdrasil Basin',
     rarity: 'common',
-    loreTh: ['บันไดไม้ทนไฟสไตล์วิหารใต้ราก'],
+    loreTh: ['บันไดไม้สีเข้มจากแก่นอิกดราซิล'],
   },
   'yggdrasil:root_key': {
     id: 'yggdrasil:root_key',
@@ -39,7 +39,7 @@ export const ITEMS: Record<string, ItemDef> = {
     icon: './assets/items/yggdrasil/root_key.png',
     rarity: 'rare',
     loreTh: [
-      'ซ่อนอยู่ใน 3 ห้องลับของเขาวงกตแก่นไม้ และดรอปจากห้อง Trial Spawner',
+      'ได้จากหีบกุญแจ 3 ใบ ห้อง Trial Spawner 8 ห้อง และหีบที่ Old Landing',
       'ใช้เปิดตู้สมบัติ Root Vault ที่ชั้นล่างสุด (ทุกคนเปิดได้คนละ 1 ครั้ง)',
     ],
   },
@@ -59,16 +59,15 @@ export const ITEMS: Record<string, ItemDef> = {
     modName: 'Yggdrasil Basin',
     icon: './assets/items/minecraft/diamond_axe.png',
     rarity: 'epic',
-    loreTh: ['อาวุธประจำดันเจี้ยนแก่นไม้ พบได้ในขุมสมบัติของ Root Vault'],
+    loreTh: ['ขวานเพชร Efficiency V, Unbreaking III สุ่มได้จาก Root Vault'],
   },
   'yggdrasil:boatman_boots': {
     id: 'yggdrasil:boatman_boots',
     nameTh: 'รองเท้าคนเรือ',
     nameEn: "Boatman's Boots",
     modName: 'Yggdrasil Basin',
-    icon: './assets/items/minecraft/leather_boots.png',
     rarity: 'rare',
-    loreTh: ['อุปกรณ์สำรวจจากเส้นทางเรือของสมาคม Rootbank'],
+    loreTh: ['รองเท้าเพชร Depth Strider III, Feather Falling IV สุ่มได้จาก Root Vault'],
   },
   'yggdrasil:sapwood_bow': {
     id: 'yggdrasil:sapwood_bow',
@@ -77,7 +76,7 @@ export const ITEMS: Record<string, ItemDef> = {
     modName: 'Yggdrasil Basin',
     icon: './assets/items/minecraft/bow.png',
     rarity: 'rare',
-    loreTh: ['คันธนูที่สร้างจากแก่นยางไม้อุ่นใต้ชั้นล่างของ Heartwood'],
+    loreTh: ['คันธนู Power IV, Flame I สุ่มได้จาก Root Vault'],
   },
 
   // --- Ars Nouveau (real in-game textures) ---
@@ -90,8 +89,7 @@ export const ITEMS: Record<string, ItemDef> = {
     smoothIcon: true,
     rarity: 'uncommon',
     loreTh: [
-      'สื่อเวทมนตร์เริ่มต้นสำหรับสร้างและร่ายคาถา Tier 1',
-      '🔧 ใน White Scythe Magic ปรับสูตรให้ต้องใช้ Source Gem และ Amethyst Shard',
+      'สมุดเล่มแรก ใช้ร่ายคาถา Tier 1',
     ],
   },
   'ars_nouveau:apprentice_spell_book': {
@@ -103,8 +101,8 @@ export const ITEMS: Record<string, ItemDef> = {
     smoothIcon: true,
     rarity: 'rare',
     loreTh: [
-      'ปลดล็อก Glyph ระดับ Tier 2 และเพิ่ม Max Mana + การฟื้นฟู',
-      'เหมาะสำหรับลงดันเจี้ยน Heartwood ชั้นกลางและแก้ Puzzle',
+      'ใช้ Glyph Tier 2 ได้ และเพิ่ม Max Mana 50',
+      'อัปเกรดจากสมุด Novice บนโต๊ะคราฟต์ (ในเกมชื่อ Mage’s Spell Book)',
     ],
   },
   'ars_nouveau:archmage_spell_book': {
@@ -127,7 +125,7 @@ export const ITEMS: Record<string, ItemDef> = {
     modName: 'Ars Nouveau',
     icon: './assets/items/ars_nouveau/source_gem.png',
     rarity: 'uncommon',
-    loreTh: ['ผลึกพลังงานเวทจากการกลั่น Amethyst Shard ใน Imbuement Chamber'],
+    loreTh: ['กลั่นจาก Lapis Lazuli หรือ Amethyst Shard ใน Imbuement Chamber'],
   },
   'ars_nouveau:scribes_table': {
     id: 'ars_nouveau:scribes_table',
@@ -137,7 +135,7 @@ export const ITEMS: Record<string, ItemDef> = {
     icon: './assets/items/ars_nouveau/scribes_table.png',
     smoothIcon: true,
     rarity: 'uncommon',
-    loreTh: ['ใช้เรียนรู้ Glyph ใหม่เข้าหนังสือเวท และคัดลอกคาถาให้เพื่อนในทีม'],
+    loreTh: ['ใช้ทำ Glyph ใหม่สำหรับเรียนคาถา'],
   },
   'ars_nouveau:archwood_planks': {
     id: 'ars_nouveau:archwood_planks',
@@ -169,7 +167,7 @@ export const ITEMS: Record<string, ItemDef> = {
     rarity: 'uncommon',
     loreTh: [
       'ใส่ Lapis Lazuli หรือ Amethyst Shard เพื่อเปลี่ยนเป็น Source Gem',
-      'ทำงานได้เองแม้ไม่มีพลังงาน Source (วางข้าง Source Jar จะเร็วขึ้นมาก)',
+      'ทำงานได้เองแม้ไม่มีพลังงาน Source (มี Source Jar ในระยะ 2 บล็อกจะเร็วขึ้น)',
     ],
   },
   'ars_nouveau:source_jar': {
@@ -190,7 +188,7 @@ export const ITEMS: Record<string, ItemDef> = {
     icon: './assets/items/ars_nouveau/enchanting_apparatus.png',
     smoothIcon: true,
     rarity: 'rare',
-    loreTh: ['วางซ้อนบน Arcane Core เพื่อคราฟต์ของกลางเกมและอัปเกรดหนังสือ Tier 2–3'],
+    loreTh: ['วางซ้อนบน Arcane Core ใช้ทำ Dominion Wand เครื่องราง และแหวนเวท'],
   },
   'ars_nouveau:arcane_core': {
     id: 'ars_nouveau:arcane_core',
@@ -220,7 +218,7 @@ export const ITEMS: Record<string, ItemDef> = {
     icon: './assets/items/ars_nouveau/agronomic_sourcelink.png',
     smoothIcon: true,
     rarity: 'uncommon',
-    loreTh: ['วางใกล้แปลงผักหรือต้นไม้ จะสร้างพลังงาน Source ให้ Source Jar อัตโนมัติ'],
+    loreTh: ['ได้ Source เมื่อพืชในระยะ 15 บล็อกโตเอง'],
   },
   'ars_nouveau:dominion_wand': {
     id: 'ars_nouveau:dominion_wand',
@@ -258,8 +256,184 @@ export const ITEMS: Record<string, ItemDef> = {
     rarity: 'rare',
     loreTh: ['เรียกภูตดินช่วยผลิตดรอปจากมอนสเตอร์ใกล้เคียงโดยไม่ต้องฆ่า'],
   },
+  'ars_nouveau:archwood_log': {
+    id: 'ars_nouveau:archwood_log',
+    nameTh: 'ท่อนไม้อาร์ชวูด',
+    nameEn: "Archwood Log",
+    modName: "Ars Nouveau",
+    icon: './assets/items/ars_nouveau/archwood_log.png',
+    rarity: 'common',
+    loreTh: ['ใช้สีใดก็ได้'],
+  },
+  'ars_nouveau:sourcestone': {
+    id: 'ars_nouveau:sourcestone',
+    nameTh: 'หินซอร์ส',
+    nameEn: "Sourcestone",
+    modName: "Ars Nouveau",
+    icon: './assets/items/ars_nouveau/sourcestone.png',
+    rarity: 'common',
+  },
+  'ars_nouveau:source_gem_block': {
+    id: 'ars_nouveau:source_gem_block',
+    nameTh: 'บล็อก Source Gem',
+    nameEn: "Block of Source Gem",
+    modName: "Ars Nouveau",
+    icon: './assets/items/ars_nouveau/source_gem_block.png',
+    rarity: 'uncommon',
+  },
+  'ars_nouveau:relay': {
+    id: 'ars_nouveau:relay',
+    nameTh: 'ตัวส่งต่อซอร์ส',
+    nameEn: "Source Relay",
+    modName: "Ars Nouveau",
+    icon: './assets/items/ars_nouveau/relay.png',
+    rarity: 'uncommon',
+    loreTh: ['ส่ง Source ได้ไกลสุด 30 บล็อก'],
+  },
+  'ars_nouveau:wilden_tribute': {
+    id: 'ars_nouveau:wilden_tribute',
+    nameTh: 'เครื่องบรรณาการ Wilden',
+    nameEn: "Wilden Tribute",
+    modName: "Ars Nouveau",
+    icon: './assets/items/ars_nouveau/wilden_tribute.png',
+    rarity: 'epic',
+  },
+
+  // --- Oh The Biomes We've Gone (สงวนลิขสิทธิ์ภาพ ห้ามใส่ icon จากม็อด) ---
+  'biomeswevegone:blueberries': {
+    id: 'biomeswevegone:blueberries',
+    nameTh: 'บลูเบอร์รี',
+    nameEn: "Blueberries",
+    modName: "Oh The Biomes We've Gone",
+    rarity: 'common',
+  },
+  'biomeswevegone:blueberry_pie': {
+    id: 'biomeswevegone:blueberry_pie',
+    nameTh: 'พายบลูเบอร์รี',
+    nameEn: "Blueberry Pie",
+    modName: "Oh The Biomes We've Gone",
+    rarity: 'common',
+  },
+  'biomeswevegone:green_apple': {
+    id: 'biomeswevegone:green_apple',
+    nameTh: 'แอปเปิลเขียว',
+    nameEn: "Green Apple",
+    modName: "Oh The Biomes We've Gone",
+    rarity: 'common',
+    loreTh: ['หาได้จากหุบเขาสกายริส (Skyris Vale)'],
+  },
+  'biomeswevegone:green_apple_pie': {
+    id: 'biomeswevegone:green_apple_pie',
+    nameTh: 'พายแอปเปิลเขียว',
+    nameEn: "Green Apple Pie",
+    modName: "Oh The Biomes We've Gone",
+    rarity: 'common',
+  },
+  'biomeswevegone:cooked_oddion_bulb': {
+    id: 'biomeswevegone:cooked_oddion_bulb',
+    nameTh: 'หัวออดเดียนสุก',
+    nameEn: "Cooked Oddion Bulb",
+    modName: "Oh The Biomes We've Gone",
+    rarity: 'common',
+  },
+  'biomeswevegone:allium_oddion_soup': {
+    id: 'biomeswevegone:allium_oddion_soup',
+    nameTh: 'ซุปออดเดียน',
+    nameEn: "Allium Oddion Soup",
+    modName: "Oh The Biomes We've Gone",
+    rarity: 'common',
+  },
+
+  // --- YUNG's Cave Biomes (สงวนลิขสิทธิ์ภาพ ห้ามใส่ icon จากม็อด) ---
+  'yungscavebiomes:prickly_peach': {
+    id: 'yungscavebiomes:prickly_peach',
+    nameTh: 'ลูกพีชหนาม',
+    nameEn: "Prickly Peach",
+    modName: "YUNG's Cave Biomes",
+    rarity: 'common',
+    loreTh: ['ให้ Sand Snapper กินแล้วเป็นมิตร 3 นาที'],
+  },
+  'yungscavebiomes:ancient_sandstone': {
+    id: 'yungscavebiomes:ancient_sandstone',
+    nameTh: 'หินทรายโบราณ',
+    nameEn: "Ancient Sandstone",
+    modName: "YUNG's Cave Biomes",
+    rarity: 'common',
+  },
+  'yungscavebiomes:ancient_armor_trim_smithing_template': {
+    id: 'yungscavebiomes:ancient_armor_trim_smithing_template',
+    nameTh: 'แผ่นลายเกราะ Ancient',
+    nameEn: "Ancient Armor Trim",
+    modName: "YUNG's Cave Biomes",
+    rarity: 'rare',
+    loreTh: ['Sand Snapper มีโอกาสขุดขึ้นมาให้'],
+  },
 
   // --- Vanilla Minecraft 1.21.1 (real textures) ---
+  'minecraft:wheat': {
+    id: 'minecraft:wheat',
+    nameTh: 'ข้าวสาลี',
+    nameEn: "Wheat",
+    modName: "Minecraft",
+    icon: './assets/items/minecraft/wheat.png',
+    rarity: 'common',
+  },
+  'minecraft:stone': {
+    id: 'minecraft:stone',
+    nameTh: 'หิน',
+    nameEn: "Stone",
+    modName: "Minecraft",
+    rarity: 'common',
+  },
+  'minecraft:quartz_block': {
+    id: 'minecraft:quartz_block',
+    nameTh: 'บล็อกควอตซ์',
+    nameEn: "Block of Quartz",
+    modName: "Minecraft",
+    rarity: 'common',
+  },
+  'minecraft:sugar': {
+    id: 'minecraft:sugar',
+    nameTh: 'น้ำตาล',
+    nameEn: "Sugar",
+    modName: "Minecraft",
+    rarity: 'common',
+  },
+  'minecraft:egg': {
+    id: 'minecraft:egg',
+    nameTh: 'ไข่',
+    nameEn: "Egg",
+    modName: "Minecraft",
+    rarity: 'common',
+  },
+  'minecraft:bowl': {
+    id: 'minecraft:bowl',
+    nameTh: 'ชาม',
+    nameEn: "Bowl",
+    modName: "Minecraft",
+    rarity: 'common',
+  },
+  'minecraft:ender_pearl': {
+    id: 'minecraft:ender_pearl',
+    nameTh: 'ไข่มุกเอนเดอร์',
+    nameEn: "Ender Pearl",
+    modName: "Minecraft",
+    rarity: 'uncommon',
+  },
+  'minecraft:nether_star': {
+    id: 'minecraft:nether_star',
+    nameTh: 'ดาวเนเธอร์',
+    nameEn: "Nether Star",
+    modName: "Minecraft",
+    rarity: 'epic',
+  },
+  'minecraft:totem_of_undying': {
+    id: 'minecraft:totem_of_undying',
+    nameTh: 'โทเทมคืนชีพ',
+    nameEn: "Totem of Undying",
+    modName: "Minecraft",
+    rarity: 'epic',
+  },
   'minecraft:lapis_lazuli': {
     id: 'minecraft:lapis_lazuli',
     nameTh: 'แร่ลาพิส',
@@ -267,7 +441,7 @@ export const ITEMS: Record<string, ItemDef> = {
     modName: 'Minecraft',
     icon: './assets/items/minecraft/lapis_lazuli.png',
     rarity: 'common',
-    loreTh: ['ใส่ใน Imbuement Chamber เพื่อเปลี่ยนเป็น Source Gem ได้ทันที'],
+    loreTh: ['ใส่ใน Imbuement Chamber เพื่อกลั่นเป็น Source Gem'],
   },
   'minecraft:gold_ingot': {
     id: 'minecraft:gold_ingot',

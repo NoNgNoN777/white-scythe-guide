@@ -84,9 +84,9 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
               />
             ) : guide.mockupId === 'heartwood-cross-section' ? (
               <HeartwoodCrossSectionSvg />
-            ) : (
+            ) : guide.mockupId === 'ars-spellbook-gui' ? (
               <ArsSpellbookRealGui />
-            )}
+            ) : null}
 
             {/* Animated highlight box matching activeSpot.highlightArea */}
             {activeSpot?.highlightArea && (

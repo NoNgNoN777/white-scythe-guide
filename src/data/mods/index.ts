@@ -1,9 +1,19 @@
 import type { ModGuide } from '../../types/guide';
 import { yggdrasilBasinGuide } from './yggdrasil-basin';
+import { terralithGuide } from './terralith';
+import { ohTheBiomesWeveGoneGuide } from './oh-the-biomes-weve-gone';
+import { yungsCaveBiomesGuide } from './yungs-cave-biomes';
+import { tectonicGuide } from './tectonic';
+import { geophilicGuide } from './geophilic';
 import { arsNouveauGuide } from './ars-nouveau';
 
 export const ALL_MODS: ModGuide[] = [
   yggdrasilBasinGuide,
+  terralithGuide,
+  ohTheBiomesWeveGoneGuide,
+  yungsCaveBiomesGuide,
+  tectonicGuide,
+  geophilicGuide,
   arsNouveauGuide,
 ];
 

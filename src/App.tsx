@@ -95,7 +95,11 @@ export function App() {
                   </div>
                 }
               >
-                <ModDetailPage mod={activeMod} onBack={navigateHome} />
+                <ModDetailPage
+                  key={activeMod.slug}
+                  mod={activeMod}
+                  onBack={navigateHome}
+                />
               </Suspense>
             </motion.div>
           ) : (

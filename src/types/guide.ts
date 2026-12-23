@@ -5,6 +5,9 @@ export type ModCategory =
   | 'taming-companions'
   | 'qol';
 
+/** installed = อยู่ในแพ็กแล้ว, planned = ยังไม่อยู่ในแพ็ก */
+export type ModStatus = 'installed' | 'planned';
+
 export type OverrideBadgeType =
   | 'custom-mod'
   | 'kubejs-recipe'
@@ -109,8 +112,7 @@ export interface ProgressionStep {
   summaryTh: string;
   bulletsTh?: string[];
   tipTh?: string;
-  recipeId?: string;
-  extraRecipeId?: string;
+  recipeIds?: string[];
   flow?: ProgressionFlowNode[];
   structureDiagram?:
     | 'imbuement-chamber'
@@ -146,7 +148,21 @@ export interface PackOverrideDiff {
   titleTh: string;
   beforeTh: string;
   afterTh: string;
-  reasonTh: string;
+  /** ผลที่ผู้เล่นจะเจอ */
+  effectTh: string;
+  /** ใส่เฉพาะเมื่อทีมยืนยันเหตุผลแล้ว */
+  reasonTh?: string;
+}
+
+export interface PlaceGuide {
+  /** รหัสที่ใช้กับ /locate เช่น terralith:mage_tower */
+  id: string;
+  kind: 'biome' | 'structure';
+  nameTh: string;
+  nameEn: string;
+  groupTh: string;
+  whereTh?: string;
+  descriptionTh?: string;
 }
 
 export interface ModCommandTip {
@@ -156,6 +172,7 @@ export interface ModCommandTip {
 
 export interface ModGuide {
   slug: string;
+  status: ModStatus;
   packwizFile?: string;
   version?: string;
   name: string;
@@ -171,6 +188,8 @@ export interface ModGuide {
   spellCombos?: SpellCombo[];
   tierShowcases?: InteractiveTierShowcase[];
   interactiveGuides: InteractiveHotspotGuide[];
+  places?: PlaceGuide[];
+  tabLabelsTh?: { progression?: string; gui?: string };
   commands?: ModCommandTip[];
   coopTipsTh?: string[];
 }
