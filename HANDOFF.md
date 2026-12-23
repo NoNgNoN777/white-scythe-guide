@@ -13,7 +13,8 @@
 ## ยังค้าง
 
 - เหตุผลที่แพ็กปรับ config (การ์ดแสดงเฉพาะผล)
-- ภาพในเกมของไบโอมและสถานที่ (ของ BWG, YUNG's, Geophilic ห้ามดึงจาก jar)
+- ภาพสถานที่มีแล้ว 25 จาก 70 จุด (Terralith จากวิกิ CC BY-SA 4.0, BWG/YUNG's ดึงแสดงจากแกลเลอรี Modrinth) ที่เหลือรอภาพถ่ายในเกม
+- ไอคอนไอเทมของ BWG และ YUNG's มาจากไฟล์ม็อดซึ่งสงวนลิขสิทธิ์ ถ้าเจ้าของขอให้ถอด ลบ `public/assets/items/biomeswevegone` กับ `yungscavebiomes` แล้วลบบรรทัด `icon` ใน `src/data/items.ts`
 - คำแนะนำปิด Use Fog Occlusion เพื่อเห็นพายุทราย รอทดสอบในเกม
 - เมื่อเพิ่ม Ars Nouveau เข้าแพ็ก: ใส่ `packwizFile`, `version`, เปลี่ยน `status` และตรวจสูตรกับรุ่นจริง
 

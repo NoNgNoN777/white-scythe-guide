@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Search } from 'lucide-react';
 import type { PlaceGuide } from '../../types/guide';
+import { PLACE_IMAGES } from '../../data/placeImages';
 import { CopyButton } from '../common/CopyButton';
 
 type KindFilter = 'all' | PlaceGuide['kind'];
@@ -31,6 +32,9 @@ export function PlaceGuideGrid({ places }: { places: PlaceGuide[] }) {
       <div className="rounded-xl border border-amber-400/30 bg-amber-950/20 px-4 py-3 text-xs leading-relaxed text-amber-100">
         <p>คำสั่ง /locate ใช้ได้เมื่อเป็นแอดมินหรือเปิดสูตรโกง</p>
         <p>พื้นที่ที่สำรวจไปแล้วจะไม่เปลี่ยนตามม็อดที่เพิ่มทีหลัง</p>
+        {places.some((place) => PLACE_IMAGES[place.id]) && (
+          <p>ภาพตัวอย่างมาจากผู้สร้างม็อด อาจใช้เชดเดอร์หรือต่างรุ่นจากที่เห็นในแพ็ก</p>
+        )}
       </div>
 
       {showFilters && (
@@ -85,11 +89,39 @@ export function PlaceGuideGrid({ places }: { places: PlaceGuide[] }) {
               .filter((place) => place.groupTh === group)
               .map((place) => {
                 const command = `/locate ${place.kind} ${place.id}`;
+                const image = PLACE_IMAGES[place.id];
                 return (
                   <article
                     key={command}
                     className="rpg-panel flex min-w-0 flex-col gap-2 rounded-xl p-4"
                   >
+                    {image && (
+                      <figure className="space-y-1">
+                        <img
+                          src={image.src}
+                          alt={`ภาพตัวอย่าง ${place.nameTh}`}
+                          width={640}
+                          height={360}
+                          loading="lazy"
+                          onError={(e) => {
+                            const figure = e.currentTarget.closest('figure');
+                            if (figure) figure.hidden = true;
+                          }}
+                          decoding="async"
+                          className="aspect-video w-full rounded-lg border border-obsidian-700 object-cover"
+                        />
+                        <figcaption className="truncate text-right text-[10px] text-parchment-400">
+                          <a
+                            href={image.creditUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="hover:text-gold-200 hover:underline"
+                          >
+                            ภาพ: {image.creditTh}
+                          </a>
+                        </figcaption>
+                      </figure>
+                    )}
                     <div>
                       <h4 className="text-sm font-bold text-parchment-50">
                         {place.nameTh}
