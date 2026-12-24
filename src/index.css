@@ -255,3 +255,10 @@
     animation: none;
   }
 }
+
+/* หน้าที่มีสารบัญแบบแถบ (จอเล็ก) ต้องเผื่อที่ให้หัวเว็บกับแถบ */
+@media (max-width: 1023px) {
+  .has-toc section[id] {
+    scroll-margin-top: 8.25rem;
+  }
+}

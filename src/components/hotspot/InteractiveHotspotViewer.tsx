@@ -29,7 +29,7 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
   };
 
   return (
-    <div className="rpg-panel rpg-corners rounded-2xl p-5 md:p-6">
+    <div className="rounded-lg border border-obsidian-700 bg-obsidian-950 p-4 md:p-5">
       {/* Header */}
       <div className="flex flex-col gap-3 border-b border-gold-500/20 pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div>

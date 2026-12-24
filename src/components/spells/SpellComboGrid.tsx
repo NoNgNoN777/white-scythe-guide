@@ -54,7 +54,7 @@ export function SpellComboGrid({ combos }: SpellComboGridProps) {
         {visible.map((combo) => (
           <div
             key={combo.id}
-            className="rpg-panel rpg-corners flex flex-col gap-4 rounded-2xl p-5"
+            className="flex flex-col gap-4 rounded-lg border border-obsidian-700 bg-obsidian-950 p-4 sm:p-5"
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <h3 className="text-base font-bold text-parchment-50">
