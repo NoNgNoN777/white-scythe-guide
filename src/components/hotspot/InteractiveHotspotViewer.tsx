@@ -105,7 +105,7 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
                     type="button"
                     onClick={() => handleSelect(idx)}
                     style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-                    className="group absolute z-30 -translate-x-1/2 -translate-y-1/2 cursor-pointer focus:outline-none"
+                    className="group absolute z-30 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center focus:outline-none"
                     aria-label={`จุดที่ ${spot.step}: ${spot.titleTh}`}
                   >
                     {isActive && (
@@ -113,14 +113,14 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
                         initial={{ scale: 0.9, opacity: 0.85 }}
                         animate={{ scale: 2.1, opacity: 0 }}
                         transition={{ repeat: Infinity, duration: 1.6, ease: 'easeOut' }}
-                        className="pointer-events-none absolute inset-0 rounded-full bg-gold-300"
+                        className="pointer-events-none absolute inset-1 rounded-full bg-gold-300 sm:inset-0"
                       />
                     )}
                     <span
-                      className={`relative flex h-8 w-8 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-all ${
+                      className={`relative flex h-6 w-6 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-all sm:h-8 sm:w-8 ${
                         isActive
                           ? 'scale-110 border-parchment-50 bg-gold-500 text-obsidian-950 shadow-[0_0_18px_rgba(226,200,120,0.85)]'
-                          : 'border-gold-300/80 bg-obsidian-950/90 text-gold-200 hover:scale-110 hover:bg-gold-500/85 hover:text-obsidian-950'
+                          : 'border-gold-300/80 bg-obsidian-950 text-gold-200 hover:scale-110 hover:bg-gold-500 hover:text-obsidian-950'
                       }`}
                     >
                       {spot.step}
