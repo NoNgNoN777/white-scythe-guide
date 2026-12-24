@@ -236,6 +236,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'โทเคน Starbuncle',
     nameEn: "Starbuncle Token",
     modName: "Ars Nouveau",
+    icon: './assets/items/ars_nouveau/starbuncle_shards.png',
     rarity: 'common',
   },
   'ars_nouveau:starbuncle_charm': {
@@ -347,6 +348,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'หัวออดเดียนดิบ',
     nameEn: "Oddion Bulb",
     modName: "Oh The Biomes We've Gone",
+    icon: './assets/items/biomeswevegone/oddion_bulb.png',
     rarity: 'common',
   },
   'biomeswevegone:cooked_oddion_bulb': {
@@ -381,6 +383,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameTh: 'ทรายโบราณ',
     nameEn: "Ancient Sand",
     modName: "YUNG's Cave Biomes",
+    icon: './assets/items/yungscavebiomes/ancient_sand.png',
     rarity: 'common',
   },
   'yungscavebiomes:ancient_sandstone': {
