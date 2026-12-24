@@ -26,7 +26,7 @@ import { AnimatedCraftingGrid } from '../components/crafting/AnimatedCraftingGri
 import { InteractiveHotspotViewer } from '../components/hotspot/InteractiveHotspotViewer';
 import { OverrideDiffCard } from '../components/overrides/OverrideDiffCard';
 import { InteractiveTierPanel } from '../components/showcase/InteractiveTierPanel';
-import { ProgressionRoadmap } from '../components/progression/ProgressionRoadmap';
+import { StepExplorer } from '../components/progression/StepExplorer';
 import { SpellComboGrid } from '../components/spells/SpellComboGrid';
 import { ItemIcon } from '../components/icons/ItemIcon';
 import type { Route } from '../lib/routes';
@@ -45,7 +45,9 @@ export function ModDetailPage({ mod, route }: ModDetailPageProps) {
     window.location.hash = '#/';
   };
   const category = CATEGORY_MAP[mod.category];
-  const [activeTab, setActiveTab] = useState<DetailTabId>('overview');
+  const [activeTab, setActiveTab] = useState<DetailTabId>(
+    route.page === 'mod' && route.section === 'steps' ? 'progression' : 'overview'
+  );
 
   const hasProgression = Boolean(mod.progressionSteps?.length);
   const hasRecipes = mod.recipes.length > 0;
@@ -376,10 +378,7 @@ export function ModDetailPage({ mod, route }: ModDetailPageProps) {
       {activeTab === 'progression' && (
         <section className="space-y-6">
           {hasProgression ? (
-            <ProgressionRoadmap
-              steps={mod.progressionSteps!}
-              recipes={mod.recipes}
-            />
+            <StepExplorer mod={mod} route={route} />
           ) : (
             <div className="space-y-8">
               {mod.recipes.map((recipe) => (
