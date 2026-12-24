@@ -21,11 +21,6 @@ export const yungsCaveBiomesGuide: ModGuide = {
     'Sand Snapper ไม่ใช่ศัตรู ให้ผล Prickly Peach แล้วมันเป็นมิตร 3 นาทีและขุดของมาให้ได้',
     'ของที่ Sand Snapper ขุดได้คือ Hourglass Sherd, Clock Sherd, แผ่นลายเกราะ Ancient, มรกต, อิฐ หรือไม้แท่ง',
   ],
-  featuredItems: [
-    'yungscavebiomes:prickly_peach',
-    'yungscavebiomes:ancient_armor_trim_smithing_template',
-    'yungscavebiomes:ancient_sandstone',
-  ],
   overrides: [
     {
       type: 'config',

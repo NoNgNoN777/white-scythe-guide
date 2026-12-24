@@ -4,7 +4,6 @@ import { yggdrasilBasinItemGuides, yggdrasilBasinProcesses } from '../item-guide
 export const yggdrasilBasinGuide: ModGuide = {
   slug: 'yggdrasil-basin',
   status: 'installed',
-  tabLabelsTh: { gui: 'แผนที่ดันเจี้ยน & ระดับชั้น' },
   packwizFile: 'mods/yggdrasil-basin.pw.toml',
   version: '1.2.0',
   name: 'Yggdrasil Basin',
@@ -14,20 +13,13 @@ export const yggdrasilBasinGuide: ModGuide = {
   category: 'worldgen-temples',
   badges: ['custom-mod'],
   summaryTh:
-    'ม็อด Worldgen ของทีมผู้สร้างแพ็กเองที่แกะสลักแอ่งหุบเขาขนาดใหญ่ใต้ต้นไม้โลกอิกดราซิล พร้อมรากไม้เรืองแสง น้ำตกหน้าผา เมืองท่าแม่น้ำ Rootbank และดันเจี้ยนเขาวงกตแก่นไม้ (Heartwood) 10 ชั้นที่ซ่อนอยู่ภายในลำต้นยักษ์',
+    'ม็อดที่ทีมทำเอง สร้างแอ่งหุบเขาขนาดใหญ่ใต้ต้นไม้โลกอิกดราซิล พร้อมรากไม้เรืองแสง น้ำตกหน้าผา เมืองท่าแม่น้ำ Rootbank และดันเจี้ยนเขาวงกตแก่นไม้ (Heartwood) 10 ชั้นที่ซ่อนอยู่ภายในลำต้นยักษ์',
   highlightsTh: [
     'แอ่งต้นไม้โลก 28 รูปแบบ พร้อมเรือนยอด 3 สไตล์ น้ำตกริมผากว้างสุด 40–96 บล็อก และสะพาน Canopy Walk ขึ้นไปจุดชมวิว 6×6',
     'ดันเจี้ยน Heartwood 10 ชั้นในลำต้น: ทางเดินวงปี, หีบกุญแจ 3 ใบ, ห้องต่อสู้ Trial Spawner 8 ห้อง และห้องลับหลังม่านรากโกงกาง 3 ห้อง',
-    'ออกแบบเพื่อการเล่น Co-op 2–6 คน: ตู้สมบัติ Root Vault ชั้นล่างสุดเปิดได้คนละ 1 ครั้ง (Per-player loot) เพื่อนที่มาทีหลังไม่เสียสิทธิ์',
+    'ออกแบบเพื่อการเล่น Co-op 2–6 คน: ตู้สมบัติ Root Vault ชั้นล่างสุดเปิดได้คนละ 1 ครั้ง เพื่อนที่มาทีหลังไม่เสียสิทธิ์',
     'เมืองท่า Rootbank ริมลำธาร พร้อมธงสมาคมเรือ โกดัง/หอจดหมายเหตุ และสมุดตำนานสองภาษา (ไทย/อังกฤษ) เช่น สมุดคนเรือ และบันทึกผู้เฝ้าราก',
     'ไม้อิกดราซิลติดไฟช้าและลามยาก (แต่ไม่กันไฟ) และม็อดตัดไม้ทั้งต้นจะไม่โค่นต้นไม้โลก',
-  ],
-  featuredItems: [
-    'yggdrasil:root_key',
-    'yggdrasil:root_splitter',
-    'yggdrasil:sapwood_bow',
-    'yggdrasil:boatman_boots',
-    'yggdrasil:expedition_map',
   ],
   overrides: [],
   itemGuides: yggdrasilBasinItemGuides,
@@ -235,7 +227,7 @@ export const yggdrasilBasinGuide: ModGuide = {
     {
       id: 'heartwood-exploration',
       titleTh: 'โครงสร้างผ่าตัดขวาง: แอ่งอิกดราซิล & เขาวงกต Heartwood 10 ชั้น',
-      subtitleTh: 'คลิกที่จุด Hotspot หรือกดเล่นทีละขั้นเพื่อดูเส้นทางสำรวจตั้งแต่เมืองท่าจนถึง Root Vault',
+      subtitleTh: 'กดที่ตัวเลข หรือกดเล่นทีละขั้นเพื่อดูเส้นทางสำรวจตั้งแต่เมืองท่าจนถึง Root Vault',
       mockupId: 'heartwood-cross-section',
       aspectRatio: '16/9',
       hotspots: [

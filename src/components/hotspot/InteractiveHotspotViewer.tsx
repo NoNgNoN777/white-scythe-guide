@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Pause, Play, Target } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import type { InteractiveHotspotGuide } from '../../types/guide';
 import { ArsSpellbookRealGui, HeartwoodCrossSectionSvg } from './MockupDiagrams';
 
@@ -33,12 +33,6 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
       {/* Header */}
       <div className="flex flex-col gap-3 border-b border-gold-500/20 pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <div className="flex items-center gap-2 text-gold-300">
-            <Target className="h-4 w-4" />
-            <span className="text-xs font-semibold uppercase tracking-wider">
-              Interactive Hotspot Guide
-            </span>
-          </div>
           <h3 className="mt-1 text-lg font-bold text-parchment-50">
             {guide.titleTh}
           </h3>
@@ -50,7 +44,7 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
         <button
           type="button"
           onClick={() => setAutoPlay((p) => !p)}
-          className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+          className={`inline-flex shrink-0 cursor-pointer items-center min-h-10 gap-1.5 rounded-lg border px-3 text-sm font-semibold transition-colors ${
             autoPlay
               ? 'border-arcane-400/60 bg-arcane-500/20 text-arcane-200'
               : 'border-gold-400/45 bg-gold-500/15 text-gold-200 hover:bg-gold-500/25'
@@ -124,7 +118,7 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
                     />
                   )}
                   <span
-                    className={`relative flex h-7 w-7 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-all sm:h-8 sm:w-8 ${
+                    className={`relative flex h-8 w-8 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-all ${
                       isActive
                         ? 'scale-110 border-parchment-50 bg-gold-500 text-obsidian-950 shadow-[0_0_18px_rgba(226,200,120,0.85)]'
                         : 'border-gold-300/80 bg-obsidian-950/90 text-gold-200 hover:scale-110 hover:bg-gold-500/85 hover:text-obsidian-950'
@@ -154,7 +148,7 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
                 >
                   <div className="flex items-center justify-between text-xs font-mono text-gold-300">
                     <span>
-                      STEP {activeSpot.step} / {sorted.length}
+                      จุดที่ {activeSpot.step} / {sorted.length}
                     </span>
                     <div className="flex items-center gap-1">
                       <button
@@ -162,18 +156,18 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
                         onClick={() =>
                           handleSelect((activeIndex - 1 + sorted.length) % sorted.length)
                         }
-                        className="cursor-pointer rounded border border-obsidian-700 p-1 text-parchment-200 hover:border-gold-400/50 hover:text-gold-200"
+                        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded border border-obsidian-700 text-parchment-200 hover:border-gold-400/50 hover:text-gold-200"
                         aria-label="จุดก่อนหน้า"
                       >
-                        <ChevronLeft className="h-3.5 w-3.5" />
+                        <ChevronLeft className="h-4 w-4" />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleSelect((activeIndex + 1) % sorted.length)}
-                        className="cursor-pointer rounded border border-obsidian-700 p-1 text-parchment-200 hover:border-gold-400/50 hover:text-gold-200"
+                        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded border border-obsidian-700 text-parchment-200 hover:border-gold-400/50 hover:text-gold-200"
                         aria-label="จุดถัดไป"
                       >
-                        <ChevronRight className="h-3.5 w-3.5" />
+                        <ChevronRight className="h-4 w-4" />
                       </button>
                     </div>
                   </div>
@@ -197,14 +191,14 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
                   key={spot.id}
                   type="button"
                   onClick={() => handleSelect(idx)}
-                  className={`flex w-full cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 text-left text-xs transition-all ${
+                  className={`flex min-h-10 w-full cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm transition-all ${
                     isActive
                       ? 'border-gold-400/60 bg-gold-500/15 text-parchment-50'
                       : 'border-obsidian-700/80 bg-obsidian-900/60 text-parchment-300 hover:border-gold-500/35 hover:text-parchment-100'
                   }`}
                 >
                   <span
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold ${
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
                       isActive
                         ? 'bg-gold-400 text-obsidian-950'
                         : 'bg-obsidian-800 text-gold-300'
@@ -212,7 +206,7 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
                   >
                     {spot.step}
                   </span>
-                  <span className="line-clamp-1 font-medium">{spot.titleTh}</span>
+                  <span className="font-medium">{spot.titleTh}</span>
                 </button>
               );
             })}

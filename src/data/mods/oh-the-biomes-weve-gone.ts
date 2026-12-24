@@ -21,11 +21,6 @@ export const ohTheBiomesWeveGoneGuide: ModGuide = {
     'มีสิ่งมีชีวิตใหม่ Man O’ War, Oddion และ Pumpkin Warden กับอาชีพชาวบ้าน Forager',
     'ระวังทรายดูด (Quicksand) มองดูพื้นก่อนเดินในพื้นที่ทราย',
   ],
-  featuredItems: [
-    'biomeswevegone:blueberry_pie',
-    'biomeswevegone:green_apple_pie',
-    'biomeswevegone:allium_oddion_soup',
-  ],
   overrides: [
     {
       type: 'config',

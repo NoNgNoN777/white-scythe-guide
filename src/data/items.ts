@@ -308,7 +308,7 @@ export const ITEMS: Record<string, ItemDef> = {
     rarity: 'epic',
   },
 
-  // --- Oh The Biomes We've Gone (สงวนลิขสิทธิ์ภาพ ห้ามใส่ icon จากม็อด) ---
+  // --- Oh The Biomes We've Gone (จะเพิ่มภาพใหม่ต้องถามเจ้าของเว็บก่อน) ---
   'biomeswevegone:blueberries': {
     id: 'biomeswevegone:blueberries',
     nameTh: 'บลูเบอร์รี',
@@ -366,7 +366,7 @@ export const ITEMS: Record<string, ItemDef> = {
     rarity: 'common',
   },
 
-  // --- YUNG's Cave Biomes (สงวนลิขสิทธิ์ภาพ ห้ามใส่ icon จากม็อด) ---
+  // --- YUNG's Cave Biomes (จะเพิ่มภาพใหม่ต้องถามเจ้าของเว็บก่อน) ---
   'yungscavebiomes:prickly_peach': {
     id: 'yungscavebiomes:prickly_peach',
     nameTh: 'ลูกพีชหนาม',

@@ -18,13 +18,6 @@ export const arsNouveauGuide: ModGuide = {
     'มีสูตรคาถาแนะนำครบทั้งสายขุดแร่ สำรวจวิหาร ต่อสู้ และฮีลช่วยเพื่อนในทีม Co-op 2–6 คน',
     'สมุดเวทแต่ละระดับอัปเกรดบนโต๊ะคราฟต์ธรรมดา ส่วนแท่น Enchanting Apparatus ใช้ทำอุปกรณ์และเครื่องราง',
   ],
-  featuredItems: [
-    'ars_nouveau:novice_spell_book',
-    'ars_nouveau:apprentice_spell_book',
-    'ars_nouveau:archmage_spell_book',
-    'ars_nouveau:source_gem',
-    'ars_nouveau:dominion_wand',
-  ],
   overrides: [],
   itemGuides: arsNouveauItemGuides,
   processes: arsNouveauProcesses,

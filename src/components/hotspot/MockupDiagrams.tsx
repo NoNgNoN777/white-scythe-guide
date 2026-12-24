@@ -288,7 +288,8 @@ export function ArsSpellbookRealGui() {
   ];
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#120e1c] select-none">
+    // ภาพจำลองหน้าต่างในเกม ตัวหนังสือในภาพย่อตามภาพ จึงนับเป็นฉากแบบเดียวกับภาพเคลื่อนไหว
+    <div data-scene className="relative h-full w-full overflow-hidden bg-[#120e1c] select-none">
       {/* Subtle dark ambient glow */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(99,102,241,0.18),transparent_70%)]" />
 

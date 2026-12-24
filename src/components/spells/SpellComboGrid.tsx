@@ -37,7 +37,7 @@ export function SpellComboGrid({ combos }: SpellComboGridProps) {
               key={cat.id}
               type="button"
               onClick={() => setFilter(cat.id)}
-              className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`min-h-10 cursor-pointer rounded-lg border px-3.5 text-sm font-semibold transition-colors ${
                 isActive
                   ? 'border-gold-400/70 bg-gold-500/20 text-gold-200'
                   : 'border-obsidian-700 bg-obsidian-900/70 text-parchment-300 hover:border-gold-500/40'
@@ -60,7 +60,7 @@ export function SpellComboGrid({ combos }: SpellComboGridProps) {
               <h3 className="text-base font-bold text-parchment-50">
                 {combo.nameTh}
               </h3>
-              <span className="rounded-full border border-gold-400/45 bg-gold-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-gold-200">
+              <span className="rounded-full border border-gold-400/45 bg-gold-500/15 px-2.5 py-0.5 text-xs font-semibold text-gold-200">
                 {combo.tierLabel}
               </span>
             </div>
@@ -85,11 +85,11 @@ export function SpellComboGrid({ combos }: SpellComboGridProps) {
                           draggable={false}
                         />
                       </div>
-                      <span className="font-mono text-[11px] font-bold text-parchment-100">
+                      <span className="font-mono text-xs font-bold text-parchment-100">
                         {glyph.name}
                       </span>
                       <span
-                        className={`rounded-full border px-1.5 py-0.2 text-[9px] font-semibold ${ROLE_STYLES[glyph.role]}`}
+                        className={`rounded-full border px-1.5 py-0.2 text-xs font-semibold ${ROLE_STYLES[glyph.role]}`}
                       >
                         {glyph.role}
                       </span>

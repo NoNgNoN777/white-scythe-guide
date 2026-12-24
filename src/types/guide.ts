@@ -245,7 +245,6 @@ export interface ModGuide {
   badges: OverrideBadgeType[];
   summaryTh: string;
   highlightsTh: string[];
-  featuredItems?: string[];
   overrides: PackOverrideDiff[];
   recipes: CraftingRecipeGuide[];
   processes?: ProcessRecipe[];
@@ -255,7 +254,6 @@ export interface ModGuide {
   tierShowcases?: InteractiveTierShowcase[];
   interactiveGuides: InteractiveHotspotGuide[];
   places?: PlaceGuide[];
-  tabLabelsTh?: { progression?: string; gui?: string };
   commands?: ModCommandTip[];
   coopTipsTh?: string[];
 }

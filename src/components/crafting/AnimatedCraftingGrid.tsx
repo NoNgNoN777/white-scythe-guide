@@ -67,7 +67,7 @@ export function AnimatedCraftingGrid({
             {recipe.isKubeJsModified && (
               <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-200">
                 <Wrench className="h-3 w-3" />
-                ปรับสูตรในแพ็กนี้ (KubeJS)
+                ปรับสูตรในแพ็กนี้
               </span>
             )}
           </div>
@@ -88,7 +88,7 @@ export function AnimatedCraftingGrid({
                   : 'text-parchment-300 hover:text-parchment-100'
               }`}
             >
-              สูตรแพ็กนี้ (KubeJS)
+              สูตรแพ็กนี้
             </button>
             <button
               type="button"
@@ -153,7 +153,7 @@ export function AnimatedCraftingGrid({
                           title={
                             viewOriginal
                               ? 'ช่องนี้ถูกเปลี่ยนในแพ็กนี้'
-                              : 'ช่องที่ปรับโดย KubeJS'
+                              : 'ช่องที่แพ็กนี้ปรับ'
                           }
                         />
                       )}
@@ -211,7 +211,7 @@ export function AnimatedCraftingGrid({
             </div>
           </div>
 
-          {/* Minecraft Tooltip Box */}
+          {/* กล่องรายละเอียดไอเทม */}
           <div className={`w-full lg:w-72 ${compact ? 'xl:w-full' : ''}`}>
             <div className="mc-tooltip min-h-[126px] rounded-md p-3.5">
               {hoveredItem ? (
@@ -223,14 +223,14 @@ export function AnimatedCraftingGrid({
                   >
                     {hoveredItem.item.nameTh}
                   </div>
-                  <div className="font-mono text-[11px] text-parchment-300">
+                  <div className="font-mono text-xs text-parchment-300">
                     {hoveredItem.item.nameEn}
                   </div>
                   {hoveredItem.changed && (
-                    <div className="pt-0.5 text-[11px] font-medium text-amber-300">
+                    <div className="pt-0.5 text-xs font-medium text-amber-300">
                       {viewOriginal
                         ? '• ช่องนี้ถูกปรับเปลี่ยนในแพ็ก White Scythe Magic'
-                        : '• วัตถุดิบที่ปรับเพิ่มเติมโดย KubeJS'}
+                        : '• วัตถุดิบที่แพ็กนี้เพิ่ม'}
                     </div>
                   )}
                   {hoveredItem.item.loreTh && (
@@ -247,7 +247,7 @@ export function AnimatedCraftingGrid({
               ) : (
                 <div className="flex h-full min-h-[96px] flex-col justify-center space-y-1 text-xs text-parchment-300">
                   <div className="font-semibold text-gold-300">
-                    Minecraft Tooltip
+                    รายละเอียดไอเทม
                   </div>
                   <p>ชี้เมาส์หรือแตะที่ไอเทมในตารางคราฟต์เพื่อดูชื่อไทย/อังกฤษและรายละเอียด</p>
                   {recipe.originalGrid && (

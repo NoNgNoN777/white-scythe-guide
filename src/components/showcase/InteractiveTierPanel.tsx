@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Layers } from 'lucide-react';
 import type { InteractiveTierShowcase } from '../../types/guide';
 import { getItem } from '../../data/items';
 import { ItemIcon } from '../icons/ItemIcon';
@@ -27,12 +26,6 @@ export function InteractiveTierPanel({ showcase }: InteractiveTierPanelProps) {
     <div className="space-y-4">
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2 text-gold-300">
-          <Layers className="h-4 w-4" />
-          <span className="text-xs font-semibold uppercase tracking-wider">
-            Tier &amp; Progression Showcase
-          </span>
-        </div>
         <h3 className="mt-1 text-lg font-bold text-parchment-50">
           {showcase.titleTh}
         </h3>
@@ -73,7 +66,7 @@ export function InteractiveTierPanel({ showcase }: InteractiveTierPanelProps) {
                   >
                     <ItemIcon item={ingItem} size={32} />
                     {(ing.count ?? 1) > 1 && (
-                      <span className="absolute right-1 bottom-0.5 font-mono text-[11px] font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">
+                      <span className="absolute right-1 bottom-0.5 font-mono text-xs font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">
                         {ing.count}
                       </span>
                     )}
@@ -82,7 +75,7 @@ export function InteractiveTierPanel({ showcase }: InteractiveTierPanelProps) {
               })}
             </div>
 
-            <span className="max-w-[112px] truncate text-center text-[11px] font-semibold text-gold-200">
+            <span className="max-w-[112px] text-center text-xs leading-snug font-semibold text-gold-200">
               {mainItem.nameTh}
             </span>
           </div>
