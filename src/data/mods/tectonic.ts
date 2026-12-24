@@ -7,6 +7,8 @@ export const tectonicGuide: ModGuide = {
   version: '3.0.28',
   name: 'Tectonic',
   thaiSubtitle: 'ภูเขาสูงใหญ่ • แม่น้ำใต้ดินพายเรือผ่านได้ • อุโมงค์ลาวา',
+  taglineTh: 'ภูเขาสูงขึ้น แม่น้ำลอดใต้ภูเขา',
+  iconItemId: 'minecraft:stone',
   category: 'worldgen-temples',
   badges: ['config-changed'],
   summaryTh:

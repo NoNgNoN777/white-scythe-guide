@@ -1,4 +1,5 @@
 import type { ModGuide } from '../../types/guide';
+import { yungsCaveBiomesItemGuides, yungsCaveBiomesProcesses } from '../item-guides/yungs-cave-biomes';
 
 export const yungsCaveBiomesGuide: ModGuide = {
   slug: 'yungs-cave-biomes',
@@ -7,6 +8,9 @@ export const yungsCaveBiomesGuide: ModGuide = {
   version: '3.1.1',
   name: "YUNG's Cave Biomes",
   thaiSubtitle: 'ถ้ำน้ำแข็ง • ถ้ำทะเลทรายโบราณ • พายุทรายใต้ดิน',
+  taglineTh: 'ถ้ำน้ำแข็งกับถ้ำทะเลทรายโบราณ',
+  iconItemId: 'yungscavebiomes:prickly_peach',
+  coverPlaceId: 'yungscavebiomes:frosted_caves',
   category: 'worldgen-temples',
   badges: ['config-changed'],
   summaryTh:
@@ -32,6 +36,8 @@ export const yungsCaveBiomesGuide: ModGuide = {
       effectTh: 'พายุทรายวาดอนุภาคน้อยลง ส่วนระยะเวลาและผลต่อผู้เล่นเท่าเดิม',
     },
   ],
+  itemGuides: yungsCaveBiomesItemGuides,
+  processes: yungsCaveBiomesProcesses,
   recipes: [
     {
       id: 'ancient-armor-trim',
@@ -45,6 +51,19 @@ export const yungsCaveBiomesGuide: ModGuide = {
         'minecraft:diamond', 'minecraft:diamond', 'minecraft:diamond',
       ],
       result: { itemId: 'yungscavebiomes:ancient_armor_trim_smithing_template', count: 2 },
+    },
+    {
+      id: 'ancient-sandstone',
+      titleTh: 'หินทรายโบราณ (Ancient Sandstone)',
+      station: 'crafting_3x3',
+      stationLabelTh: 'โต๊ะคราฟต์ / ช่องคราฟต์ 2×2',
+      calloutTh: 'ทรายโบราณ ×4 → ได้ 1 ก้อน',
+      grid: [
+        'yungscavebiomes:ancient_sand', 'yungscavebiomes:ancient_sand', null,
+        'yungscavebiomes:ancient_sand', 'yungscavebiomes:ancient_sand', null,
+        null, null, null,
+      ],
+      result: { itemId: 'yungscavebiomes:ancient_sandstone', count: 1 },
     },
   ],
   interactiveGuides: [],

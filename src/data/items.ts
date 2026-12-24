@@ -231,6 +231,13 @@ export const ITEMS: Record<string, ItemDef> = {
     rarity: 'uncommon',
     loreTh: ['ใช้เชื่อม Source Relay ↔ Source Jar และกำหนดเส้นทางขนของให้ Starbuncle'],
   },
+  'ars_nouveau:starbuncle_shards': {
+    id: 'ars_nouveau:starbuncle_shards',
+    nameTh: 'โทเคน Starbuncle',
+    nameEn: "Starbuncle Token",
+    modName: "Ars Nouveau",
+    rarity: 'common',
+  },
   'ars_nouveau:starbuncle_charm': {
     id: 'ars_nouveau:starbuncle_charm',
     nameTh: 'เครื่องราง Starbuncle',
@@ -335,6 +342,13 @@ export const ITEMS: Record<string, ItemDef> = {
     icon: './assets/items/biomeswevegone/green_apple_pie.png',
     rarity: 'common',
   },
+  'biomeswevegone:oddion_bulb': {
+    id: 'biomeswevegone:oddion_bulb',
+    nameTh: 'หัวออดเดียนดิบ',
+    nameEn: "Oddion Bulb",
+    modName: "Oh The Biomes We've Gone",
+    rarity: 'common',
+  },
   'biomeswevegone:cooked_oddion_bulb': {
     id: 'biomeswevegone:cooked_oddion_bulb',
     nameTh: 'หัวออดเดียนสุก',
@@ -361,6 +375,13 @@ export const ITEMS: Record<string, ItemDef> = {
     icon: './assets/items/yungscavebiomes/prickly_peach.png',
     rarity: 'common',
     loreTh: ['ให้ Sand Snapper กินแล้วเป็นมิตร 3 นาที'],
+  },
+  'yungscavebiomes:ancient_sand': {
+    id: 'yungscavebiomes:ancient_sand',
+    nameTh: 'ทรายโบราณ',
+    nameEn: "Ancient Sand",
+    modName: "YUNG's Cave Biomes",
+    rarity: 'common',
   },
   'yungscavebiomes:ancient_sandstone': {
     id: 'yungscavebiomes:ancient_sandstone',

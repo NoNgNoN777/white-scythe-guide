@@ -105,22 +105,28 @@ export interface ProgressionCompanion {
   descTh: string;
 }
 
+/** ฉากเคลื่อนไหวที่มีอยู่ ใช้ได้ทั้งในขั้นของเส้นทางเล่นและในหน้าไอเทม */
+export type SceneId =
+  | 'imbuement-chamber'
+  | 'source-network'
+  | 'enchanting-apparatus'
+  | 'rootbank-dock'
+  | 'heartwood-door'
+  | 'root-vault';
+
 export interface ProgressionStep {
   step: number;
   stage: 'early' | 'mid';
+  /** ชื่อสั้นบนปุ่มเลือกขั้น ไม่เกิน 20 ตัวอักษร */
+  shortTh: string;
+  iconItemId: string;
   titleTh: string;
   summaryTh: string;
   bulletsTh?: string[];
   tipTh?: string;
   recipeIds?: string[];
   flow?: ProgressionFlowNode[];
-  structureDiagram?:
-    | 'imbuement-chamber'
-    | 'source-network'
-    | 'enchanting-apparatus'
-    | 'rootbank-dock'
-    | 'heartwood-door'
-    | 'root-vault';
+  structureDiagram?: SceneId;
   checklistTh?: { titleTh: string; detailTh: string }[];
   companions?: ProgressionCompanion[];
   companionsTitleTh?: string;
@@ -165,6 +171,58 @@ export interface PlaceGuide {
   descriptionTh?: string;
 }
 
+/** วิธีทำที่ไม่ใช่ตารางคราฟต์ 3×3 เช่น เตาเผา หรือแท่นของม็อด */
+export interface ProcessRecipe {
+  id: string;
+  /** ชื่อเครื่องหรือวิธีที่ผู้เล่นเห็น */
+  stationTh: string;
+  /** ไอเทมของเครื่องนั้น ถ้ามีในทะเบียน */
+  stationItemId?: string;
+  /** ของที่ใส่ทั้งหมด ชิ้นแรกคือชิ้นหลัก */
+  inputs: { itemId: string; count: number }[];
+  /** ใช้แทนชิ้นแรกได้ */
+  altInputIds?: string[];
+  noteTh?: string;
+  result: { itemId: string; count?: number };
+}
+
+export type ObtainMethod = 'craft' | 'process' | 'loot' | 'trade' | 'mob' | 'gather';
+
+export interface ItemObtain {
+  method: ObtainMethod;
+  /** ประโยคเดียว บอกว่าได้มาจากไหน */
+  textTh: string;
+  /** ต้องมีเมื่อ method เป็น craft */
+  recipeId?: string;
+  /** ต้องมีเมื่อ method เป็น process */
+  processId?: string;
+}
+
+/** เนื้อหาหน้าไอเทม 1 ชิ้น */
+export interface ItemGuide {
+  itemId: string;
+  groupTh: string;
+  /** ประโยคเดียว ตอบว่า "ชิ้นนี้เอาไว้ทำอะไร" */
+  whatTh: string;
+  obtain: ItemObtain[];
+  /** วิธีใช้ทีละข้อ */
+  usageTh?: string[];
+  sceneId?: SceneId;
+  /** ขั้นในเส้นทางเล่นของม็อดเดียวกันที่พูดถึงของชิ้นนี้ */
+  step?: number;
+}
+
+/** บทในเส้นทางเล่นของทั้งแพ็ก (หน้าแรก) */
+export interface PackChapter {
+  id: string;
+  titleTh: string;
+  iconItemId: string;
+  introTh: string;
+  /** ใส่เมื่อบทนี้พูดถึงม็อดที่ยังไม่อยู่ในแพ็ก */
+  planned?: boolean;
+  tasks: { labelTh: string; to: string }[];
+}
+
 export interface ModCommandTip {
   command: string;
   descriptionTh: string;
@@ -177,6 +235,12 @@ export interface ModGuide {
   version?: string;
   name: string;
   thaiSubtitle: string;
+  /** บรรทัดเดียวใต้ชื่อบนการ์ด ไม่เกิน 50 ตัวอักษร */
+  taglineTh: string;
+  /** ไอคอนของม็อดบนการ์ดและหัวหน้า */
+  iconItemId: string;
+  /** รหัสสถานที่ใน PLACE_IMAGES ที่ใช้เป็นภาพหัว ถ้ามี */
+  coverPlaceId?: string;
   category: ModCategory;
   badges: OverrideBadgeType[];
   summaryTh: string;
@@ -184,6 +248,8 @@ export interface ModGuide {
   featuredItems?: string[];
   overrides: PackOverrideDiff[];
   recipes: CraftingRecipeGuide[];
+  processes?: ProcessRecipe[];
+  itemGuides?: ItemGuide[];
   progressionSteps?: ProgressionStep[];
   spellCombos?: SpellCombo[];
   tierShowcases?: InteractiveTierShowcase[];

@@ -7,6 +7,9 @@ export const terralithGuide: ModGuide = {
   version: '2.6.2',
   name: 'Terralith',
   thaiSubtitle: 'ไบโอมใหม่ 95 แบบ • เกาะลอยฟ้า 4 ฤดู • หอคอยจอมเวท',
+  taglineTh: 'ไบโอมใหม่ 95 แบบ กับหอคอยจอมเวท',
+  iconItemId: 'minecraft:stone',
+  coverPlaceId: 'terralith:moonlight_grove',
   category: 'worldgen-temples',
   badges: [],
   summaryTh:

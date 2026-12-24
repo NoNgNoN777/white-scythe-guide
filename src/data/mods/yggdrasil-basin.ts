@@ -1,4 +1,5 @@
 import type { ModGuide } from '../../types/guide';
+import { yggdrasilBasinItemGuides, yggdrasilBasinProcesses } from '../item-guides/yggdrasil-basin';
 
 export const yggdrasilBasinGuide: ModGuide = {
   slug: 'yggdrasil-basin',
@@ -8,6 +9,8 @@ export const yggdrasilBasinGuide: ModGuide = {
   version: '1.2.0',
   name: 'Yggdrasil Basin',
   thaiSubtitle: 'แอ่งต้นไม้โลก • เขาวงกตแก่นไม้ 10 ชั้น • เมืองท่า Rootbank',
+  taglineTh: 'ต้นไม้โลกยักษ์ มีเมืองท่าและดันเจี้ยนในลำต้น',
+  iconItemId: 'yggdrasil:root_key',
   category: 'worldgen-temples',
   badges: ['custom-mod'],
   summaryTh:
@@ -27,6 +30,8 @@ export const yggdrasilBasinGuide: ModGuide = {
     'yggdrasil:expedition_map',
   ],
   overrides: [],
+  itemGuides: yggdrasilBasinItemGuides,
+  processes: yggdrasilBasinProcesses,
   recipes: [
     {
       id: 'yggdrasil-planks',
@@ -58,6 +63,8 @@ export const yggdrasilBasinGuide: ModGuide = {
   progressionSteps: [
     {
       step: 1,
+      shortTh: 'หาแอ่งต้นไม้โลก',
+      iconItemId: 'yggdrasil:expedition_map',
       stage: 'early',
       titleTh: 'ตามหาแอ่งอิกดราซิล & สะพาน Canopy Walk',
       summaryTh:
@@ -71,6 +78,8 @@ export const yggdrasilBasinGuide: ModGuide = {
     },
     {
       step: 2,
+      shortTh: 'เมืองท่า Rootbank',
+      iconItemId: 'minecraft:book',
       stage: 'early',
       titleTh: 'สำรวจเมืองท่า Rootbank & ตามรอยสมุดคนเรือ',
       summaryTh:
@@ -85,6 +94,8 @@ export const yggdrasilBasinGuide: ModGuide = {
     },
     {
       step: 3,
+      shortTh: 'ไม้อิกดราซิล',
+      iconItemId: 'yggdrasil:yggdrasil_wood',
       stage: 'early',
       titleTh: 'เก็บ & แปรรูปไม้อิกดราซิล',
       summaryTh:
@@ -98,6 +109,8 @@ export const yggdrasilBasinGuide: ModGuide = {
     },
     {
       step: 4,
+      shortTh: 'เข้า Heartwood',
+      iconItemId: 'yggdrasil:yggdrasil_stairs',
       stage: 'mid',
       titleTh: 'หาทางเข้า & บุกเขาวงกต Heartwood 10 ชั้น',
       summaryTh:
@@ -113,6 +126,8 @@ export const yggdrasilBasinGuide: ModGuide = {
     },
     {
       step: 5,
+      shortTh: 'เปิด Root Vault',
+      iconItemId: 'yggdrasil:root_key',
       stage: 'mid',
       titleTh: 'สะสม Root Key, พิชิต Root Vault Co-op & ขึ้นลิฟต์ฟองอากาศ',
       summaryTh:
@@ -128,6 +143,8 @@ export const yggdrasilBasinGuide: ModGuide = {
     },
     {
       step: 6,
+      shortTh: 'เตรียมลุย',
+      iconItemId: 'yggdrasil:root_splitter',
       stage: 'mid',
       titleTh: 'เช็กลิสต์เตรียมลุย & ขุมสมบัติประจำดันเจี้ยน',
       summaryTh:

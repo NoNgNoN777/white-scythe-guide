@@ -1,0 +1,73 @@
+import type { ItemGuide, ProcessRecipe } from '../../types/guide';
+
+export const yggdrasilBasinProcesses: ProcessRecipe[] = [];
+
+const FROM_VAULT = 'สุ่มได้จาก Root Vault ชั้น 10 ของ Heartwood';
+
+export const yggdrasilBasinItemGuides: ItemGuide[] = [
+  {
+    itemId: 'yggdrasil:root_key',
+    groupTh: 'ของสำคัญ',
+    whatTh: 'กุญแจเปิดตู้สมบัติ Root Vault ใช้ 1 ดอกต่อคน',
+    obtain: [
+      { method: 'loot', textTh: 'หีบกุญแจ 3 ใบใน Heartwood โซนละ 1 ใบ' },
+      { method: 'mob', textTh: 'ชนะห้อง Trial Spawner ได้คนละ 1 ดอกต่อห้อง มี 8 ห้อง' },
+      { method: 'loot', textTh: 'หีบที่ท่าเรือเก่า (Old Landing)' },
+    ],
+    usageTh: ['ลงไปชั้น 10 ของ Heartwood', 'ใช้กุญแจกับ Root Vault เปิดได้คนละ 1 ครั้ง'],
+    sceneId: 'root-vault',
+    step: 5,
+  },
+  {
+    itemId: 'yggdrasil:expedition_map',
+    groupTh: 'ของสำคัญ',
+    whatTh: 'แผนที่พาไปหาต้นไม้โลก',
+    obtain: [{ method: 'trade', textTh: 'มีโอกาสแลกได้จากนักทำแผนที่ระดับ Journeyman' }],
+    step: 1,
+  },
+  {
+    itemId: 'yggdrasil:root_splitter',
+    groupTh: 'ของหายาก',
+    whatTh: 'ขวานเพชร Efficiency V และ Unbreaking III',
+    obtain: [{ method: 'loot', textTh: FROM_VAULT }],
+    sceneId: 'root-vault',
+    step: 6,
+  },
+  {
+    itemId: 'yggdrasil:sapwood_bow',
+    groupTh: 'ของหายาก',
+    whatTh: 'คันธนู Power IV และ Flame I',
+    obtain: [{ method: 'loot', textTh: FROM_VAULT }],
+    sceneId: 'root-vault',
+    step: 6,
+  },
+  {
+    itemId: 'yggdrasil:boatman_boots',
+    groupTh: 'ของหายาก',
+    whatTh: 'รองเท้าเพชร Depth Strider III และ Feather Falling IV',
+    obtain: [{ method: 'loot', textTh: FROM_VAULT }],
+    sceneId: 'root-vault',
+    step: 6,
+  },
+  {
+    itemId: 'yggdrasil:yggdrasil_wood',
+    groupTh: 'ไม้อิกดราซิล',
+    whatTh: 'ไม้จากต้นไม้โลก ติดไฟช้าแต่ไม่กันไฟ ใช้ทำแผ่นไม้ เชื้อเพลิง หรือเผาเป็นถ่าน',
+    obtain: [{ method: 'gather', textTh: 'ตัดจากลำต้นของต้นไม้โลก' }],
+    step: 3,
+  },
+  {
+    itemId: 'yggdrasil:yggdrasil_planks',
+    groupTh: 'ไม้อิกดราซิล',
+    whatTh: 'แผ่นไม้สีเข้มสำหรับก่อสร้าง',
+    obtain: [{ method: 'craft', textTh: 'ไม้อิกดราซิล 1 ท่อน ได้ 4 แผ่น', recipeId: 'yggdrasil-planks' }],
+    step: 3,
+  },
+  {
+    itemId: 'yggdrasil:yggdrasil_stairs',
+    groupTh: 'ไม้อิกดราซิล',
+    whatTh: 'บันไดเข้าชุดกับแผ่นไม้',
+    obtain: [{ method: 'craft', textTh: 'แผ่นไม้อิกดราซิล 6 แผ่น ได้ 4 ชิ้น', recipeId: 'yggdrasil-stairs' }],
+    step: 3,
+  },
+];

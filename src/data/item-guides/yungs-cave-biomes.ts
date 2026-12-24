@@ -1,0 +1,33 @@
+import type { ItemGuide, ProcessRecipe } from '../../types/guide';
+
+export const yungsCaveBiomesProcesses: ProcessRecipe[] = [];
+
+export const yungsCaveBiomesItemGuides: ItemGuide[] = [
+  {
+    itemId: 'yungscavebiomes:prickly_peach',
+    groupTh: 'ของจากถ้ำโบราณ',
+    whatTh: 'ให้ Sand Snapper กิน แล้วมันจะเป็นมิตร 3 นาทีและขุดของมาให้ได้',
+    obtain: [{ method: 'gather', textTh: 'เก็บจากกระบองเพชร Prickly Peach ในถ้ำโบราณ (Lost Caves)' }],
+  },
+  {
+    itemId: 'yungscavebiomes:ancient_sand',
+    groupTh: 'ของจากถ้ำโบราณ',
+    whatTh: 'ใช้ทำหินทรายโบราณ',
+    obtain: [{ method: 'gather', textTh: 'ขุดจากพื้นในถ้ำโบราณ (Lost Caves)' }],
+  },
+  {
+    itemId: 'yungscavebiomes:ancient_sandstone',
+    groupTh: 'ของจากถ้ำโบราณ',
+    whatTh: 'ใช้คัดลอกแผ่นลายเกราะ Ancient',
+    obtain: [{ method: 'craft', textTh: 'ทรายโบราณ 4 ก้อน', recipeId: 'ancient-sandstone' }],
+  },
+  {
+    itemId: 'yungscavebiomes:ancient_armor_trim_smithing_template',
+    groupTh: 'ของจากถ้ำโบราณ',
+    whatTh: 'ใส่ลาย Ancient บนเกราะที่โต๊ะตีเหล็ก',
+    obtain: [
+      { method: 'mob', textTh: 'Sand Snapper ที่เป็นมิตรมีโอกาสขุดมาให้' },
+      { method: 'craft', textTh: 'มีแผ่นแรกแล้วคัดลอกเพิ่มได้ ใช้เพชร 7 เม็ด', recipeId: 'ancient-armor-trim' },
+    ],
+  },
+];

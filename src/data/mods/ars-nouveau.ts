@@ -1,10 +1,13 @@
 import type { ModGuide } from '../../types/guide';
+import { arsNouveauItemGuides, arsNouveauProcesses } from '../item-guides/ars-nouveau';
 
 export const arsNouveauGuide: ModGuide = {
   slug: 'ars-nouveau',
   status: 'planned',
   name: 'Ars Nouveau',
   thaiSubtitle: 'คู่มือต้นเกม → กลางเกม • สร้างคาถาเอง • ระบบพลังงาน Source',
+  taglineTh: 'ประกอบคาถาเองและใช้พลังงานเวท',
+  iconItemId: 'ars_nouveau:novice_spell_book',
   category: 'magic',
   badges: [],
   summaryTh:
@@ -23,6 +26,8 @@ export const arsNouveauGuide: ModGuide = {
     'ars_nouveau:dominion_wand',
   ],
   overrides: [],
+  itemGuides: arsNouveauItemGuides,
+  processes: arsNouveauProcesses,
   recipes: [
     {
       id: 'novice-spell-book',
@@ -167,10 +172,64 @@ export const arsNouveauGuide: ModGuide = {
       ],
       result: { itemId: 'ars_nouveau:apprentice_spell_book', count: 1 },
     },
+    {
+      id: 'archwood-planks',
+      titleTh: 'แผ่นไม้อาร์ชวูด (Archwood Planks)',
+      station: 'crafting_3x3',
+      stationLabelTh: 'โต๊ะคราฟต์ / ช่องคราฟต์ 2×2 (วางตรงไหนก็ได้)',
+      calloutTh: 'ท่อนไม้ Archwood ×1 สีใดก็ได้ → ได้ 4 แผ่น',
+      grid: [
+        null, null, null,
+        null, 'ars_nouveau:archwood_log', null,
+        null, null, null,
+      ],
+      result: { itemId: 'ars_nouveau:archwood_planks', count: 4 },
+    },
+    {
+      id: 'archwood-slab',
+      titleTh: 'แผ่นครึ่งไม้อาร์ชวูด (Archwood Slab)',
+      station: 'crafting_3x3',
+      stationLabelTh: 'โต๊ะคราฟต์ 3×3',
+      calloutTh: 'แผ่นไม้ Archwood ×3 เรียงแถวเดียว → ได้ 6 ชิ้น',
+      grid: [
+        null, null, null,
+        'ars_nouveau:archwood_planks', 'ars_nouveau:archwood_planks', 'ars_nouveau:archwood_planks',
+        null, null, null,
+      ],
+      result: { itemId: 'ars_nouveau:archwood_slab', count: 6 },
+    },
+    {
+      id: 'source-gem-block',
+      titleTh: 'บล็อก Source Gem (Block of Source Gem)',
+      station: 'crafting_3x3',
+      stationLabelTh: 'โต๊ะคราฟต์ / ช่องคราฟต์ 2×2',
+      calloutTh: 'Source Gem ×4 → ได้ 1 บล็อก',
+      grid: [
+        'ars_nouveau:source_gem', 'ars_nouveau:source_gem', null,
+        'ars_nouveau:source_gem', 'ars_nouveau:source_gem', null,
+        null, null, null,
+      ],
+      result: { itemId: 'ars_nouveau:source_gem_block', count: 1 },
+    },
+    {
+      id: 'archmage-spell-book',
+      titleTh: 'หนังสือเวท Tier 3 (Archmage Spell Book)',
+      station: 'crafting_3x3',
+      stationLabelTh: 'โต๊ะคราฟต์ 3×3 (วางตรงไหนก็ได้)',
+      calloutTh: 'สมุด Tier 2 + Ender Pearl ×3 + มรกต ×2 + Totem of Undying + Nether Star + Wilden Tribute',
+      grid: [
+        'minecraft:ender_pearl', 'minecraft:totem_of_undying', 'minecraft:ender_pearl',
+        'minecraft:emerald', 'ars_nouveau:apprentice_spell_book', 'minecraft:emerald',
+        'ars_nouveau:wilden_tribute', 'minecraft:ender_pearl', 'minecraft:nether_star',
+      ],
+      result: { itemId: 'ars_nouveau:archmage_spell_book', count: 1 },
+    },
   ],
   progressionSteps: [
     {
       step: 1,
+      shortTh: 'ทำสมุดเล่มแรก',
+      iconItemId: 'ars_nouveau:novice_spell_book',
       stage: 'early',
       titleTh: 'คราฟต์ Novice Spell Book (เริ่มร่ายเวทครั้งแรก)',
       summaryTh:
@@ -185,6 +244,8 @@ export const arsNouveauGuide: ModGuide = {
     },
     {
       step: 2,
+      shortTh: 'กลั่น Source Gem',
+      iconItemId: 'ars_nouveau:source_gem',
       stage: 'early',
       titleTh: 'กลั่น Source Gem ด้วย Imbuement Chamber',
       summaryTh:
@@ -195,10 +256,12 @@ export const arsNouveauGuide: ModGuide = {
         'ถ้ามี Source Jar ที่มีพลังงานอยู่ห่างไม่เกิน 2 บล็อก เครื่องจะดึงมาใช้และกลั่นไวขึ้น (เม็ดละ 500 Source)',
       ],
       tipTh: 'แนะนำให้ทำ Amethyst Farm หรือจำพิกัด Geode ใกล้ฐานไว้ เพราะต้องใช้ Source Gem จำนวนมากตลอดทั้งม็อด',
-      recipeIds: ['imbuement-chamber'],
+      recipeIds: ['archwood-planks', 'imbuement-chamber'],
     },
     {
       step: 3,
+      shortTh: 'เรียนคาถาเพิ่ม',
+      iconItemId: 'ars_nouveau:scribes_table',
       stage: 'early',
       titleTh: "หาเวทมนตร์เพิ่ม (Glyphs) ด้วย Scribes' Table",
       summaryTh:
@@ -215,10 +278,12 @@ export const arsNouveauGuide: ModGuide = {
         'Heal, Slowfall, AOE, Fortune และ Extend Time เป็น Glyph Tier 2 ต้องอัปเกรดสมุดก่อน',
       ],
       tipTh: "แนะนำให้ตั้ง Scribes' Table ไว้กลางฐานทีม 1 โต๊ะเพื่อให้เพื่อนทุกคนมาเรียน Glyph ด้วยกัน",
-      recipeIds: ['scribes-table'],
+      recipeIds: ['archwood-slab', 'scribes-table'],
     },
     {
       step: 4,
+      shortTh: 'ตั้งแท่นประดิษฐ์',
+      iconItemId: 'ars_nouveau:enchanting_apparatus',
       stage: 'mid',
       titleTh: 'ประกอบแท่น Enchanting Apparatus',
       summaryTh:
@@ -234,6 +299,8 @@ export const arsNouveauGuide: ModGuide = {
     },
     {
       step: 5,
+      shortTh: 'เก็บพลังงาน',
+      iconItemId: 'ars_nouveau:source_jar',
       stage: 'mid',
       titleTh: 'ตั้งระบบผลิต & เก็บพลังงาน Source',
       summaryTh:
@@ -245,10 +312,12 @@ export const arsNouveauGuide: ModGuide = {
         'ถ้าต้องส่งไกลกว่านั้น ใช้ Source Relay (ไกลสุด 30 บล็อก) แล้วคลิกเชื่อมด้วย Dominion Wand',
         'ระวัง Volcanic Sourcelink: ความร้อนเปลี่ยนหินรอบๆ เป็นแมกมาและลาวาได้ อย่าวางในบ้าน',
       ],
-      recipeIds: ['source-jar', 'agronomic-sourcelink', 'source-relay'],
+      recipeIds: ['source-jar', 'agronomic-sourcelink', 'source-gem-block', 'source-relay'],
     },
     {
       step: 6,
+      shortTh: 'อัปเกรดสมุด',
+      iconItemId: 'ars_nouveau:apprentice_spell_book',
       stage: 'mid',
       titleTh: 'อัปเกรดสมุด เพิ่ม Max Mana & เรียกคู่หู',
       summaryTh:

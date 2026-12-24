@@ -7,6 +7,8 @@ export const geophilicGuide: ModGuide = {
   version: '3.7',
   name: 'Geophilic',
   thaiSubtitle: 'แต่งไบโอมเดิมของเกม 29 แบบให้มีรายละเอียดขึ้น',
+  taglineTh: 'แต่งไบโอมเดิมของเกมให้สวยขึ้น',
+  iconItemId: 'minecraft:wheat',
   category: 'worldgen-temples',
   badges: [],
   summaryTh:

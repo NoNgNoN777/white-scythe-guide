@@ -1,4 +1,5 @@
 import type { ModGuide } from '../../types/guide';
+import { ohTheBiomesWeveGoneItemGuides, ohTheBiomesWeveGoneProcesses } from '../item-guides/oh-the-biomes-weve-gone';
 
 export const ohTheBiomesWeveGoneGuide: ModGuide = {
   slug: 'oh-the-biomes-weve-gone',
@@ -7,6 +8,9 @@ export const ohTheBiomesWeveGoneGuide: ModGuide = {
   version: '2.6.4',
   name: "Oh The Biomes We've Gone",
   thaiSubtitle: 'ไบโอมใหม่ 54 แบบ • หมู่บ้าน 6 สไตล์ • พืชและอาหารใหม่',
+  taglineTh: 'ไบโอมใหม่ 54 แบบ พร้อมหมู่บ้านและอาหาร',
+  iconItemId: 'biomeswevegone:blueberries',
+  coverPlaceId: 'biomeswevegone:skyris_vale',
   category: 'worldgen-temples',
   badges: ['config-changed'],
   summaryTh:
@@ -40,6 +44,8 @@ export const ohTheBiomesWeveGoneGuide: ModGuide = {
       effectTh: 'แต่ละเขตเล็กลง เดินไม่ไกลก็เปลี่ยนเข้าเขตไบโอมของอีกแหล่งหนึ่ง',
     },
   ],
+  itemGuides: ohTheBiomesWeveGoneItemGuides,
+  processes: ohTheBiomesWeveGoneProcesses,
   recipes: [
     {
       id: 'blueberry-pie',
