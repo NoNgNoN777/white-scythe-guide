@@ -15,6 +15,8 @@ interface AnimatedCraftingGridProps {
   recipe: CraftingRecipeGuide;
   /** ใช้เมื่อวางหลายตารางเคียงกัน: ย้ายกล่องคำอธิบายไอเทมลงใต้ตาราง */
   compact?: boolean;
+  /** ปิดกล่องสรุปวัตถุดิบใต้ตาราง เมื่อหน้านั้นบอกไว้แล้ว */
+  showCallout?: boolean;
 }
 
 /**
@@ -24,6 +26,7 @@ interface AnimatedCraftingGridProps {
 export function AnimatedCraftingGrid({
   recipe,
   compact = false,
+  showCallout = true,
 }: AnimatedCraftingGridProps) {
   const [viewOriginal, setViewOriginal] = useState(false);
   const [hoveredItem, setHoveredItem] = useState<{
@@ -260,7 +263,7 @@ export function AnimatedCraftingGrid({
       </div>
 
       {/* Signature Callout Pill below frame (matches reference video) */}
-      {(recipe.calloutTh || recipe.overrideNoteTh) && (
+      {showCallout && (recipe.calloutTh || recipe.overrideNoteTh) && (
         <div className="flex justify-center">
           <div className="callout-pill-neutral inline-flex max-w-2xl items-center gap-2 rounded-xl px-5 py-2.5 text-center text-sm font-semibold text-parchment-50">
             {recipe.isKubeJsModified && (
