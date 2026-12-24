@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { scrollIfSameHash } from '../../lib/jump';
 import type { ModSection } from '../../lib/routes';
 
 export interface ContentsEntry {
@@ -40,13 +41,6 @@ export function PageContents({ slug, entries }: { slug: string; entries: Content
     if (list && link) list.scrollLeft = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;
   }, [active]);
 
-  // ลิงก์เดิมซ้ำไม่ทำให้ที่อยู่เปลี่ยน จึงต้องเลื่อนเอง
-  const jump = (event: MouseEvent, id: string) => {
-    if (window.location.hash !== `#/mod/${slug}/${id}`) return;
-    event.preventDefault();
-    document.getElementById(id)?.scrollIntoView();
-  };
-
   return (
     <nav
       aria-label="ในหน้านี้"
@@ -60,7 +54,7 @@ export function PageContents({ slug, entries }: { slug: string; entries: Content
             <li key={entry.id} className="shrink-0">
               <a
                 href={`#/mod/${slug}/${entry.id}`}
-                onClick={(event) => jump(event, entry.id)}
+                onClick={(event) => scrollIfSameHash(event, entry.id)}
                 aria-current={current ? 'location' : undefined}
                 className={`flex min-h-10 items-center justify-between gap-2 rounded-md border px-3 text-[15px] whitespace-nowrap lg:border-transparent lg:px-2 ${
                   current
