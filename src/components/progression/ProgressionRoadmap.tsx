@@ -14,12 +14,7 @@ import type {
 import { getItem } from '../../data/items';
 import { ItemIcon } from '../icons/ItemIcon';
 import { AnimatedCraftingGrid } from '../crafting/AnimatedCraftingGrid';
-import { EnchantingApparatusAnimator } from './EnchantingApparatusAnimator';
-import { ImbuementChamberDiorama } from './ImbuementChamberDiorama';
-import { SourceNetworkDiorama } from './SourceNetworkDiorama';
-import { RootbankDockDiorama } from './RootbankDockDiorama';
-import { HeartwoodDoorDiorama } from './HeartwoodDoorDiorama';
-import { RootVaultDiorama } from './RootVaultDiorama';
+import { SceneView } from './SceneView';
 
 interface ProgressionRoadmapProps {
   steps: ProgressionStep[];
@@ -127,24 +122,7 @@ export function ProgressionRoadmap({ steps, recipes }: ProgressionRoadmapProps) 
               )}
 
               {/* Isometric 3D Structure Diagrams */}
-              {step.structureDiagram === 'imbuement-chamber' && (
-                <ImbuementChamberDiorama />
-              )}
-              {step.structureDiagram === 'source-network' && (
-                <SourceNetworkDiorama />
-              )}
-              {step.structureDiagram === 'enchanting-apparatus' && (
-                <EnchantingApparatusAnimator />
-              )}
-              {step.structureDiagram === 'rootbank-dock' && (
-                <RootbankDockDiorama />
-              )}
-              {step.structureDiagram === 'heartwood-door' && (
-                <HeartwoodDoorDiorama />
-              )}
-              {step.structureDiagram === 'root-vault' && (
-                <RootVaultDiorama />
-              )}
+              {step.structureDiagram && <SceneView sceneId={step.structureDiagram} />}
 
               {/* Bullets */}
               {step.bulletsTh && step.bulletsTh.length > 0 && (

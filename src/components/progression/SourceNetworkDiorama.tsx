@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
-import { Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
+import { Pause, Play, RotateCcw } from 'lucide-react';
 
 interface PhaseDef {
   step: number;
@@ -105,13 +105,7 @@ export function SourceNetworkDiorama() {
       {/* Header & Playback */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center gap-2 text-fuchsia-300">
-            <Sparkles className="h-4 w-4" />
-            <span className="text-xs font-semibold uppercase tracking-wider">
-              Isometric 3D Source Network
-            </span>
-          </div>
-          <div className="mt-0.5 text-sm font-bold text-gold-200">
+          <div className="text-sm font-bold text-gold-200">
             ระบบผลิต เก็บ และส่งพลังงาน Source (มุมมอง 3 มิติ)
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
-import { Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
+import { Pause, Play, RotateCcw } from 'lucide-react';
 
 interface PhaseDef {
   step: number;
@@ -20,7 +20,7 @@ const PHASES: PhaseDef[] = [
     step: 2,
     labelTh: 'ใช้ Root Key เปิด Vault',
     calloutTh: 'ขั้นที่ 2: ใช้ Root Key 1 ดอกเปิดตู้สมบัติ Root Vault ที่ชั้น 10',
-    subTh: 'ระบบ Per-player Co-op — เพื่อนทั้ง 2–6 คนเปิดรับรางวัลได้คนละ 1 ครั้ง!',
+    subTh: 'แยกของแต่ละคน — เพื่อนทั้ง 2–6 คนเปิดรับรางวัลได้คนละ 1 ครั้ง!',
   },
   {
     step: 3,
@@ -99,13 +99,7 @@ export function RootVaultDiorama() {
       {/* Header & Controls */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center gap-2 text-cyan-300">
-            <Sparkles className="h-4 w-4" />
-            <span className="text-xs font-semibold uppercase tracking-wider">
-              Isometric 3D Root Vault Finale
-            </span>
-          </div>
-          <div className="mt-0.5 text-sm font-bold text-gold-200">
+          <div className="text-sm font-bold text-gold-200">
             ห้องสมบัติ Root Vault (Co-op Per-Player) &amp; ลิฟต์ฟองอากาศ
           </div>
         </div>
@@ -179,7 +173,7 @@ export function RootVaultDiorama() {
           style={{ aspectRatio: `${W} / ${H}` }}
         >
           <div className="pointer-events-none absolute top-2.5 left-3 z-40 rounded border border-cyan-400/35 bg-[#0f1722]/85 px-2.5 py-1 text-[10px] sm:text-xs font-semibold text-cyan-200">
-            Per-player Loot • ทุกคนเปิด Vault ได้คนละ 1 ครั้ง
+            แยกของแต่ละคน • ทุกคนเปิด Vault ได้คนละ 1 ครั้ง
           </div>
 
           <svg viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 z-0 h-full w-full">
