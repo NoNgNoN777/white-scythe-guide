@@ -18,7 +18,7 @@ export function CopyButton({ text }: { text: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-obsidian-700 bg-obsidian-900 px-2 py-1 text-[11px] text-parchment-200 hover:border-gold-400/50 hover:text-gold-200"
+      className="inline-flex shrink-0 cursor-pointer items-center gap-1 min-h-10 rounded-md border border-obsidian-700 bg-obsidian-900 px-3 text-xs text-parchment-200 hover:border-gold-400/50 hover:text-gold-200"
       aria-label={`คัดลอก ${text}`}
     >
       {copied ? (
