@@ -4,6 +4,7 @@ import { getModBySlug } from './data/mods';
 import { useRoute } from './lib/useRoute';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { SearchBox } from './components/search/SearchBox';
 
 const ModDetailPage = lazy(() =>
   import('./pages/ModDetailPage').then((m) => ({ default: m.ModDetailPage }))
@@ -34,6 +35,7 @@ export function App() {
               WHITE SCYTHE MAGIC
             </span>
           </a>
+          <SearchBox />
         </div>
       </header>
 
