@@ -183,7 +183,7 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
           </div>
 
           {/* Clickable Step List */}
-          <div className="space-y-1.5 max-h-[260px] overflow-y-auto pr-1">
+          <div className="space-y-1.5">
             {sorted.map((spot, idx) => {
               const isActive = idx === activeIndex;
               return (
