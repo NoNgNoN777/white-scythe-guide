@@ -29,15 +29,21 @@ import { InteractiveTierPanel } from '../components/showcase/InteractiveTierPane
 import { ProgressionRoadmap } from '../components/progression/ProgressionRoadmap';
 import { SpellComboGrid } from '../components/spells/SpellComboGrid';
 import { ItemIcon } from '../components/icons/ItemIcon';
+import type { Route } from '../lib/routes';
+import { usePage } from '../lib/usePage';
 
 type DetailTabId = 'overview' | 'places' | 'progression' | 'spells' | 'gui';
 
 interface ModDetailPageProps {
   mod: ModGuide;
-  onBack: () => void;
+  route: Route;
 }
 
-export function ModDetailPage({ mod, onBack }: ModDetailPageProps) {
+export function ModDetailPage({ mod, route }: ModDetailPageProps) {
+  usePage(route, mod.name);
+  const onBack = () => {
+    window.location.hash = '#/';
+  };
   const category = CATEGORY_MAP[mod.category];
   const [activeTab, setActiveTab] = useState<DetailTabId>('overview');
 

@@ -46,6 +46,22 @@
     background-attachment: fixed;
     min-height: 100vh;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-400);
+    outline-offset: 2px;
+  }
+}
+
+/* หน้าใหม่ค่อยๆ ปรากฏ ไม่ใช้ transform เพราะจะทำให้ส่วนที่ติดจอเพี้ยน */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.2s ease-out;
 }
 
 /* Dark Fantasy RPG beveled stone panel with antique gold hairline */

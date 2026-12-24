@@ -19,12 +19,18 @@ import type { ModCategory } from '../types/guide';
 import { OverrideBadge } from '../components/badges/OverrideBadge';
 import { StatusBadge } from '../components/badges/StatusBadge';
 import { ItemIcon } from '../components/icons/ItemIcon';
+import type { Route } from '../lib/routes';
+import { usePage } from '../lib/usePage';
 
 interface HomePageProps {
-  onSelectMod: (slug: string) => void;
+  route: Route;
 }
 
-export function HomePage({ onSelectMod }: HomePageProps) {
+export function HomePage({ route }: HomePageProps) {
+  usePage(route, 'หน้าแรก');
+  const onSelectMod = (slug: string) => {
+    window.location.hash = `#/mod/${slug}`;
+  };
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<ModCategory | 'all'>('all');
   const [onlyCustomized, setOnlyCustomized] = useState(false);
