@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { Pause, Play, RotateCcw } from 'lucide-react';
+import { SuccessBurst } from '../common/SuccessBurst';
 
 interface PhaseDef {
   step: number;
@@ -518,6 +519,15 @@ export function EnchantingApparatusAnimator() {
               </div>
             )}
           </AnimatePresence>
+
+          {isCrafting && inView && (
+            <SuccessBurst
+              color="#facc15"
+              delay={0.65}
+              style={{ left: pctX(CENTER_TILE.x), top: pctY(CENTER_TILE.y - 126), width: '34%' }}
+              className="z-[35]"
+            />
+          )}
 
           {/* RESULT: Dominion Wand rises glowing above center */}
           <AnimatePresence>

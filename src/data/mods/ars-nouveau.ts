@@ -421,6 +421,7 @@ export const arsNouveauGuide: ModGuide = {
       rows: [
         {
           id: 'tier-1',
+          accent: 'green',
           badgeLabel: 'T1',
           titleTh: 'Novice Spell Book',
           subtitleTh: 'ปลดล็อก Glyph ขั้นต้น • คราฟต์ได้ตั้งแต่ต้นเกม',
@@ -433,6 +434,7 @@ export const arsNouveauGuide: ModGuide = {
         },
         {
           id: 'tier-2',
+          accent: 'blue',
           badgeLabel: 'T2',
           titleTh: 'Apprentice Spell Book',
           subtitleTh: 'ใช้ Glyph Tier 2 ได้ เช่น Heal, AOE • อัปเกรดบนโต๊ะคราฟต์',
@@ -447,6 +449,8 @@ export const arsNouveauGuide: ModGuide = {
         },
         {
           id: 'tier-3',
+          accent: 'purple',
+          isWarning: true,
           badgeLabel: 'T3',
           titleTh: 'Archmage Spell Book',
           subtitleTh: 'ปลดล็อกทุก Glyph + โจมตีบอสเต็มรูปแบบ (Endgame)',

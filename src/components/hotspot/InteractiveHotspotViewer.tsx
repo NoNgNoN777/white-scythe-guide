@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import type { InteractiveHotspotGuide } from '../../types/guide';
-import { ArsSpellbookRealGui, HeartwoodCrossSectionSvg } from './MockupDiagrams';
+import { ArsSpellbookRealGui } from './MockupDiagrams';
 
 interface InteractiveHotspotViewerProps {
   guide: InteractiveHotspotGuide;
@@ -65,72 +65,73 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
       {/* Main Split View: Diagram + Synced Step Panel */}
       <div className="mt-5 grid gap-5 lg:grid-cols-[1.45fr_1fr] lg:items-start">
         {/* Diagram Surface */}
-        <div className="relative overflow-hidden rounded-xl border border-gold-500/35 bg-obsidian-950 shadow-[0_12px_28px_rgba(0,0,0,0.6)]">
-          <div
-            className="relative w-full"
-            style={{ aspectRatio: guide.aspectRatio ?? '16/9' }}
-          >
-            {guide.image ? (
-              <img
-                src={guide.image}
-                alt={guide.titleTh}
-                className="h-full w-full object-cover"
-              />
-            ) : guide.mockupId === 'heartwood-cross-section' ? (
-              <HeartwoodCrossSectionSvg />
-            ) : guide.mockupId === 'ars-spellbook-gui' ? (
-              <ArsSpellbookRealGui />
-            ) : null}
+        <figure className="min-w-0 space-y-1.5">
+          <div className="relative overflow-hidden rounded-xl border border-gold-500/35 bg-obsidian-950 shadow-[0_12px_28px_rgba(0,0,0,0.6)]">
+            <div
+              className="relative w-full"
+              style={{ aspectRatio: guide.aspectRatio ?? '16/9' }}
+            >
+              {guide.image ? (
+                <img
+                  src={guide.image}
+                  alt={guide.titleTh}
+                  className="h-full w-full object-cover"
+                />
+              ) : guide.mockupId === 'ars-spellbook-gui' ? (
+                <ArsSpellbookRealGui />
+              ) : null}
 
-            {/* Animated highlight box matching activeSpot.highlightArea */}
-            {activeSpot?.highlightArea && (
-              <motion.div
-                layoutId={`hotspot-box-${guide.id}`}
-                transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                style={{
-                  left: `${activeSpot.highlightArea.x}%`,
-                  top: `${activeSpot.highlightArea.y}%`,
-                  width: `${activeSpot.highlightArea.w}%`,
-                  height: `${activeSpot.highlightArea.h}%`,
-                }}
-                className="pointer-events-none absolute z-20 rounded-lg border-2 border-gold-300 bg-gold-400/10 shadow-[0_0_24px_rgba(226,200,120,0.45),inset_0_0_14px_rgba(226,200,120,0.2)]"
-              />
-            )}
+              {/* Animated highlight box matching activeSpot.highlightArea */}
+              {activeSpot?.highlightArea && (
+                <motion.div
+                  layoutId={`hotspot-box-${guide.id}`}
+                  transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                  style={{
+                    left: `${activeSpot.highlightArea.x}%`,
+                    top: `${activeSpot.highlightArea.y}%`,
+                    width: `${activeSpot.highlightArea.w}%`,
+                    height: `${activeSpot.highlightArea.h}%`,
+                  }}
+                  className="pointer-events-none absolute z-20 rounded-lg border-2 border-gold-300 bg-gold-400/10 shadow-[0_0_24px_rgba(226,200,120,0.45),inset_0_0_14px_rgba(226,200,120,0.2)]"
+                />
+              )}
 
-            {/* Pulsing Hotspot Dots */}
-            {sorted.map((spot, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={spot.id}
-                  type="button"
-                  onClick={() => handleSelect(idx)}
-                  style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-                  className="group absolute z-30 -translate-x-1/2 -translate-y-1/2 cursor-pointer focus:outline-none"
-                  aria-label={`จุดที่ ${spot.step}: ${spot.titleTh}`}
-                >
-                  {isActive && (
-                    <motion.span
-                      initial={{ scale: 0.9, opacity: 0.85 }}
-                      animate={{ scale: 2.1, opacity: 0 }}
-                      transition={{ repeat: Infinity, duration: 1.6, ease: 'easeOut' }}
-                      className="pointer-events-none absolute inset-0 rounded-full bg-gold-300"
-                    />
-                  )}
-                  <span
-                    className={`relative flex h-8 w-8 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-all ${
-                      isActive
-                        ? 'scale-110 border-parchment-50 bg-gold-500 text-obsidian-950 shadow-[0_0_18px_rgba(226,200,120,0.85)]'
-                        : 'border-gold-300/80 bg-obsidian-950/90 text-gold-200 hover:scale-110 hover:bg-gold-500/85 hover:text-obsidian-950'
-                    }`}
+              {/* Pulsing Hotspot Dots */}
+              {sorted.map((spot, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={spot.id}
+                    type="button"
+                    onClick={() => handleSelect(idx)}
+                    style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+                    className="group absolute z-30 -translate-x-1/2 -translate-y-1/2 cursor-pointer focus:outline-none"
+                    aria-label={`จุดที่ ${spot.step}: ${spot.titleTh}`}
                   >
-                    {spot.step}
-                  </span>
-                </button>
-              );
-            })}
+                    {isActive && (
+                      <motion.span
+                        initial={{ scale: 0.9, opacity: 0.85 }}
+                        animate={{ scale: 2.1, opacity: 0 }}
+                        transition={{ repeat: Infinity, duration: 1.6, ease: 'easeOut' }}
+                        className="pointer-events-none absolute inset-0 rounded-full bg-gold-300"
+                      />
+                    )}
+                    <span
+                      className={`relative flex h-8 w-8 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-all ${
+                        isActive
+                          ? 'scale-110 border-parchment-50 bg-gold-500 text-obsidian-950 shadow-[0_0_18px_rgba(226,200,120,0.85)]'
+                          : 'border-gold-300/80 bg-obsidian-950/90 text-gold-200 hover:scale-110 hover:bg-gold-500/85 hover:text-obsidian-950'
+                      }`}
+                    >
+                      {spot.step}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+          {guide.captionTh && <figcaption className="text-xs text-parchment-300">{guide.captionTh}</figcaption>}
+        </figure>
 
         {/* Step Details & Selector List */}
         <div className="flex flex-col gap-3">

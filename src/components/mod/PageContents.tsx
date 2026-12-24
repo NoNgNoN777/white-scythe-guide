@@ -47,7 +47,7 @@ export function PageContents({ slug, entries }: { slug: string; entries: Content
       className="sticky top-16 z-30 order-first min-w-0 border-b border-obsidian-700 bg-obsidian-950 py-2 lg:top-20 lg:order-last lg:w-56 lg:shrink-0 lg:self-start lg:rounded-[10px] lg:border lg:bg-obsidian-900 lg:p-3"
     >
       <p className="mb-1 hidden px-2 text-sm font-semibold text-parchment-300 lg:block">ในหน้านี้</p>
-      <ul ref={listRef} className="relative flex gap-1.5 overflow-x-auto lg:flex-col lg:gap-0.5">
+      <ul ref={listRef} className="relative flex gap-1.5 overflow-x-auto lg:flex-col lg:gap-0.5 lg:overflow-visible">
         {entries.map((entry) => {
           const current = entry.id === active;
           return (

@@ -63,7 +63,9 @@ export interface InteractiveHotspotGuide {
   titleTh: string;
   subtitleTh?: string;
   image?: string;
-  mockupId?: 'heartwood-cross-section' | 'ars-spellbook-gui';
+  mockupId?: 'ars-spellbook-gui';
+  /** บอกที่มาของภาพ แสดงใต้ภาพ */
+  captionTh?: string;
   aspectRatio?: string;
   hotspots: HotspotPoint[];
 }
@@ -73,8 +75,14 @@ export interface MechanicTierIngredient {
   count?: number;
 }
 
+/** สีประจำระดับบนแผงเลือกระดับ ใช้แยกระดับด้วยตาเท่านั้น ไม่ใช่ระดับความหายากในเกม */
+export type TierAccent = 'green' | 'blue' | 'purple' | 'orange';
+
 export interface MechanicTierRow {
   id: string;
+  accent?: TierAccent;
+  /** ข้อความใต้แผงเป็นเงื่อนไขที่ต้องระวัง แสดงเป็นป้ายแดง */
+  isWarning?: boolean;
   badgeLabel: string;
   titleTh: string;
   subtitleTh: string;

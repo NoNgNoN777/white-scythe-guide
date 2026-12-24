@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { Pause, Play, RotateCcw } from 'lucide-react';
+import { SuccessBurst } from '../common/SuccessBurst';
 
 interface PhaseDef {
   step: number;
@@ -302,6 +303,14 @@ export function HeartwoodDoorDiorama() {
               />
             </motion.div>
           </div>
+
+          {showSecret && inView && (
+            <SuccessBurst
+              color="#34d399"
+              style={{ left: pctX(SECRET_PT.x), top: pctY(SECRET_PT.y - 34), width: '34%' }}
+              className="z-30"
+            />
+          )}
 
           {/* Phase 3: Warden's Journal revealed behind Mangrove Roots */}
           <AnimatePresence>

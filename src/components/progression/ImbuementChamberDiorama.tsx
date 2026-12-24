@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { Pause, Play, RotateCcw, Zap } from 'lucide-react';
+import { SuccessBurst } from '../common/SuccessBurst';
 
 interface PhaseDef {
   step: number;
@@ -355,6 +356,14 @@ export function ImbuementChamberDiorama() {
               </motion.div>
             )}
           </AnimatePresence>
+
+          {phase === 3 && inView && (
+            <SuccessBurst
+              color="#e879f9"
+              style={{ left: pctX(CENTER.x), top: pctY(CENTER.y - 92), width: '34%' }}
+              className="z-30"
+            />
+          )}
 
           {/* Phase 3: Glowing Source Gem output */}
           <AnimatePresence>

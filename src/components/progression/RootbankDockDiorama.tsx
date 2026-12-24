@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { Pause, Play, RotateCcw } from 'lucide-react';
+import { SuccessBurst } from '../common/SuccessBurst';
 
 interface PhaseDef {
   step: number;
@@ -317,6 +318,14 @@ export function RootbankDockDiorama() {
               draggable={false}
             />
           </motion.div>
+
+          {phase === 3 && inView && (
+            <SuccessBurst
+              color="#facc15"
+              style={{ left: pctX(LANDING_PT.x), top: pctY(LANDING_PT.y - 46), width: '34%' }}
+              className="z-30"
+            />
+          )}
 
           {/* Phase 3: Glowing Root Key at Old Landing */}
           <AnimatePresence>

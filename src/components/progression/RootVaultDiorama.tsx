@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { Pause, Play, RotateCcw } from 'lucide-react';
+import { SuccessBurst } from '../common/SuccessBurst';
 
 interface PhaseDef {
   step: number;
@@ -334,6 +335,14 @@ export function RootVaultDiorama() {
               </motion.div>
             )}
           </AnimatePresence>
+
+          {phase === 3 && inView && (
+            <SuccessBurst
+              color="#facc15"
+              style={{ left: pctX(VAULT_PT.x), top: pctY(VAULT_PT.y - 104), width: '34%' }}
+              className="z-30"
+            />
+          )}
 
           {/* Phase 3: Treasure loot bursting cleanly above Vault */}
           <AnimatePresence>

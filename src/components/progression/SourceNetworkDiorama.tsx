@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { Pause, Play, RotateCcw } from 'lucide-react';
+import { SuccessBurst } from '../common/SuccessBurst';
 
 interface PhaseDef {
   step: number;
@@ -323,6 +324,14 @@ export function SourceNetworkDiorama() {
               </div>
             )}
           </AnimatePresence>
+
+          {phase === 3 && inView && (
+            <SuccessBurst
+              color="#facc15"
+              style={{ left: pctX(RELAY_PT.x), top: pctY(RELAY_PT.y - 20), width: '34%' }}
+              className="z-20"
+            />
+          )}
 
           {/* Source Relay (Right) */}
           <AnimatePresence>
