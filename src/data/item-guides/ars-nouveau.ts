@@ -49,7 +49,7 @@ export const arsNouveauProcesses: ProcessRecipe[] = [
     stationTh: 'พิธี Ritual of Awakening (Ritual Brazier)',
     stationItemId: 'ars_nouveau:ritual_brazier',
     inputs: [{ itemId: 'minecraft:writable_book', count: 1 }],
-    noteTh: 'ใช้ Tablet of Awakening บน Ritual Brazier แล้วโยน Book and Quill ลงก่อนเริ่มพิธี',
+    noteTh: 'ใช้ Tablet of Awakening กับ Ritual Brazier โยน Book and Quill ลงไป แล้วคลิกขวามือเปล่าเพื่อเริ่มพิธี',
     result: { itemId: 'ars_nouveau:bookwyrm_charm', count: 1 },
   },
 ];
@@ -188,7 +188,10 @@ export const arsNouveauItemGuides: ItemGuide[] = [
     groupTh: 'พลังงาน Source',
     whatTh: 'ส่ง Source ไปโถที่อยู่ไกล ได้ไกลสุด 30 บล็อก',
     obtain: [{ method: 'craft', textTh: 'คราฟต์จากทองแท่งกับบล็อก Source Gem', recipeId: 'source-relay' }],
-    usageTh: ['ใช้ Dominion Wand คลิกเชื่อมกับ Source Jar'],
+    usageTh: [
+      'ใช้ Dominion Wand คลิกโถต้นทางแล้วคลิก Relay ให้ Relay ดึง Source ออกมา',
+      'คลิก Relay แล้วคลิกโถปลายทางให้ส่งต่อ ต้องเชื่อมครบทั้งสองรอบ ช่วงละไม่เกิน 30 บล็อก',
+    ],
     sceneId: 'source-network',
     step: 5,
   },
@@ -236,7 +239,7 @@ export const arsNouveauItemGuides: ItemGuide[] = [
     whatTh: 'แท่นหนังสือรวมหีบและคราฟต์จากหน้าจอเดียว เหมือน Tom’s Simple Storage',
     obtain: [{ method: 'process', textTh: 'ทำบน Enchanting Apparatus จาก Lectern กับหีบ 4 ใบ', processId: 'storage-lectern' }],
     usageTh: [
-      'ใส่ Bookwyrm Charm เพื่อเพิ่มลิมิตเชื่อมหีบ 8 ใบต่อ 1 ตัว',
+      'ใส่ Bookwyrm Charm ก่อน ไม่อย่างนั้นจะเชื่อมหีบไม่ได้ 1 ตัวเชื่อมได้ 8 หีบ',
       'ใช้ Dominion Wand คลิกหีบฟาร์มแล้วคลิก Lectern (เชื่อมไร้สายได้ ~30 บล็อก)',
       'จับคู่ Sophisticated Storage Controller 1 จุด จะเห็นของทั้งกำแพงไม่ติดลิมิต 8 หีบ',
     ],
@@ -246,9 +249,12 @@ export const arsNouveauItemGuides: ItemGuide[] = [
   {
     itemId: 'ars_nouveau:bookwyrm_charm',
     groupTh: 'คลังของเวท',
-    whatTh: 'มังกรหนังสือผู้ดูแลคลังของ ให้ Storage Lectern เชื่อมหีบได้เพิ่ม 8 ใบต่อ 1 ตัว',
-    obtain: [{ method: 'process', textTh: 'ทำพิธี Ritual of Awakening บน Ritual Brazier โดยโยน Book and Quill', processId: 'bookwyrm-charm' }],
-    usageTh: ['คลิกขวาใส่ Storage Lectern เพื่อผูกเข้ากับระบบคลังของ'],
+    whatTh: 'มังกรหนังสือผู้ดูแลคลังของ ต้องมีก่อน Storage Lectern จึงเชื่อมหีบได้ ตัวละ 8 หีบ',
+    obtain: [{ method: 'process', textTh: 'ทำพิธี Ritual of Awakening บน Ritual Brazier ใช้ Tablet of Awakening 1 แผ่นกับ Book and Quill 1 เล่ม', processId: 'bookwyrm-charm' }],
+    usageTh: [
+      'Tablet of Awakening ทำบนโต๊ะคราฟต์ วางช่องไหนก็ได้ ใช้ท่อนไม้ Flourishing Archwood (สีเขียว) 1 ท่อน ต้นกล้า Archwood ครบ 4 สี สีละ 1 ต้น และ Source Gem 4 เม็ด',
+      'ได้ Charm แล้วคลิกขวาที่ Storage Lectern ก่อนเริ่มเชื่อมหีบ',
+    ],
     sceneId: 'storage-lectern',
     step: 7,
   },
@@ -257,7 +263,7 @@ export const arsNouveauItemGuides: ItemGuide[] = [
     groupTh: 'คลังของเวท',
     whatTh: 'กระถางทำพิธีเวท เช่น Ritual of Awakening เพื่อสร้าง Bookwyrm Charm',
     obtain: [{ method: 'craft', textTh: 'คราฟต์จากทองแท่ง ×3, บล็อก Source Gem ×1 และ Arcane Pedestal ×1', recipeId: 'ritual-brazier' }],
-    usageTh: ['ใส่ Tablet ที่ต้องการ โยนวัตถุดิบเสริมลงไป แล้วคลิกขวาเพื่อเริ่มพิธี'],
+    usageTh: ['ถือ Tablet ของพิธีที่ต้องการแล้วคลิกขวาที่กระถาง โยนของที่พิธีต้องใช้ลงไป แล้วคลิกขวามือเปล่าเพื่อเริ่ม'],
     step: 7,
   },
 ];

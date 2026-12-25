@@ -13,7 +13,7 @@ const PHASES: PhaseDef[] = [
   {
     step: 1,
     labelTh: 'วางแท่น & Bookwyrm',
-    calloutTh: 'ขั้นที่ 1: วาง Storage Lectern กลางบ้าน แล้วคลิกใส่ Bookwyrm Charm (1 ตัว = 8 หีบ)',
+    calloutTh: 'ขั้นที่ 1: วาง Storage Lectern แล้วคลิกใส่ Bookwyrm Charm ก่อนเชื่อมหีบ (1 ตัว = 8 หีบ)',
     subTh: 'ทำ Lectern จาก Enchanting Apparatus และทำ Bookwyrm จาก Ritual of Awakening',
   },
   {
@@ -26,7 +26,7 @@ const PHASES: PhaseDef[] = [
     step: 3,
     labelTh: 'ค้นหา & คราฟต์รวม!',
     calloutTh: 'ขั้นที่ 3: ของจากฟาร์มและหีบทุกใบไหลมาโผล่หน้าจอเดียวกัน เหมือน Tom’s Simple Storage!',
-    subTh: 'กดเปิด Lectern แล้วค้นหาของหรือกด + จาก JEI เพื่อคราฟต์ได้ทันทีไม่ต้องเดินหาหีบ',
+    subTh: 'กดเปิด Lectern แล้วค้นหาของและคราฟต์ได้ทันที ไม่ต้องเดินหาหีบ',
   },
 ];
 

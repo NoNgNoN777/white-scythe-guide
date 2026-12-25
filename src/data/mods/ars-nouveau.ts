@@ -17,7 +17,6 @@ export const arsNouveauGuide: ModGuide = {
     'กลางเกม: ประกอบแท่น Enchanting Apparatus ทำ Dominion Wand → ตั้งระบบ Source → อัปเกรดสมุด Tier 2',
     'คลังของเวทมนตร์ (แทน Tom’s): ใช้ Storage Lectern + Bookwyrm เชื่อมหีบฟาร์มไร้สาย (~30 บล็อก) และคราฟต์จากหน้าจอเดียว',
     'มีสูตรคาถาแนะนำครบทั้งสายขุดแร่ สำรวจวิหาร ต่อสู้ และฮีลช่วยเพื่อนในทีม Co-op 2–6 คน',
-    'Addon ที่ทีมคัดไว้คุย (ในชีต 06_Mod_Research): Ars Elemental, Ars Additions, Jade Ars, Not Enough Glyphs, Sophisticated Ars Compat',
   ],
   overrides: [],
   itemGuides: arsNouveauItemGuides,
@@ -194,7 +193,7 @@ export const arsNouveauGuide: ModGuide = {
     },
     {
       id: 'source-gem-block',
-      titleTh: 'บล็อก Source Gem (Block of Source Gem)',
+      titleTh: 'บล็อก Source Gem (Source Gem Block)',
       station: 'crafting_3x3',
       stationLabelTh: 'โต๊ะคราฟต์ / ช่องคราฟต์ 2×2',
       calloutTh: 'Source Gem ×4 → ได้ 1 บล็อก',
@@ -284,7 +283,7 @@ export const arsNouveauGuide: ModGuide = {
         'เรียน Glyph ใหม่ 1 อัน Max Mana เพิ่ม 15',
         'Heal, Slowfall, AOE, Fortune และ Extend Time เป็น Glyph Tier 2 ต้องอัปเกรดสมุดก่อน',
       ],
-      tipTh: "แนะนำให้ตั้ง Scribes' Table ไว้กลางฐานทีม 1 โต๊ะเพื่อให้เพื่อนทุกคนมาเรียน Glyph ด้วยกัน",
+      tipTh: "ตั้ง Scribes' Table ไว้กลางฐาน 1 โต๊ะ ใช้ร่วมกันได้ทั้งทีม แต่ Glyph 1 อันสอนได้คนเดียว",
       recipeIds: ['archwood-slab', 'scribes-table'],
     },
     {
@@ -316,7 +315,7 @@ export const arsNouveauGuide: ModGuide = {
       bulletsTh: [
         'Agronomic Sourcelink: ได้ Source เมื่อพืชในระยะ 15 บล็อกโตเอง การใส่ผงกระดูกไม่ได้ Source',
         'Source Jar ต้องอยู่ห่างจาก Sourcelink ไม่เกิน 5 บล็อก',
-        'ถ้าต้องส่งไกลกว่านั้น ใช้ Source Relay (ไกลสุด 30 บล็อก) แล้วคลิกเชื่อมด้วย Dominion Wand',
+        'ถ้าต้องส่งไกลกว่านั้น ใช้ Source Relay แล้วเชื่อมด้วย Dominion Wand 2 รอบ คลิกโถต้นทาง → Relay แล้วคลิก Relay → โถปลายทาง ช่วงละไม่เกิน 30 บล็อก',
         'ระวัง Volcanic Sourcelink: ความร้อนเปลี่ยนหินรอบๆ เป็นแมกมาและลาวาได้ อย่าวางในบ้าน',
       ],
       recipeIds: ['source-jar', 'agronomic-sourcelink', 'source-gem-block', 'source-relay'],
@@ -368,7 +367,9 @@ export const arsNouveauGuide: ModGuide = {
       structureDiagram: 'storage-lectern',
       bulletsTh: [
         'ทำ Storage Lectern จาก Enchanting Apparatus (Lectern กลาง + หีบ 4 ใบรอบๆ ไม่ใช้ Source)',
-        'ทำ Bookwyrm Charm จากพิธี Ritual of Awakening (โยน Book and Quill ลง Ritual Brazier) แล้วคลิกใส่แท่นหนังสือ (1 ตัว = 8 หีบ)',
+        'ทำ Bookwyrm Charm จากพิธี Ritual of Awakening: ใช้ Tablet of Awakening กับ Ritual Brazier โยน Book and Quill ลงไป แล้วคลิกขวามือเปล่าเพื่อเริ่ม',
+        'Tablet of Awakening ทำบนโต๊ะคราฟต์ วางช่องไหนก็ได้ ใช้ท่อนไม้ Flourishing Archwood (สีเขียว) 1 ท่อน ต้นกล้า Archwood ครบ 4 สี สีละ 1 ต้น และ Source Gem 4 เม็ด',
+        'ใส่ Bookwyrm Charm ที่ Lectern ก่อน ไม่อย่างนั้นจะเชื่อมหีบไม่ได้ 1 ตัวเชื่อมได้ 8 หีบ',
         'เชื่อมหีบฟาร์มอัตโนมัติ: ใช้ Dominion Wand คลิกหีบฟาร์ม → คลิก Lectern (ระยะไร้สาย ~30 บล็อก)',
         'จับคู่กับ Sophisticated Storage Controller 1 จุด จะเห็นหีบทั้งกำแพงไม่ติดลิมิต 8 ใบ (และใส่ Ars Compat เพื่อซ่อมของด้วย Source ได้)',
       ],
@@ -398,8 +399,7 @@ export const arsNouveauGuide: ModGuide = {
         { name: 'Projectile', role: 'Form', iconPath: './assets/items/ars_nouveau/glyphs/projectile.png' },
         { name: 'Light', role: 'Effect', iconPath: './assets/items/ars_nouveau/glyphs/light.png' },
       ],
-      descriptionTh: 'ยิงดวงไฟเวทไปแปะผนังถ้ำหรือเพดาน Heartwood ไม่ต้องพก Torch เต็มกระเป๋า',
-      upgradeTipTh: 'เปลี่ยนสีดวงไฟในแท็บ Color ของหนังสือเวทให้เข้ากับธีมทีมได้',
+      descriptionTh: 'ยิงดวงไฟเวทไปแปะผนังถ้ำหรือเพดาน Heartwood ไม่ต้องพก Torch เต็มกระเป๋า เปลี่ยนสีดวงไฟได้ที่แท็บ Spell Style ด้านซ้ายของหนังสือเวท',
     },
     {
       id: 'combo-leap',
@@ -534,7 +534,7 @@ export const arsNouveauGuide: ModGuide = {
           y: 12,
           titleTh: 'คลัง Glyph (หน้าซ้าย–ขวา)',
           descriptionTh:
-            'เลือกไอคอน Glyph จริงที่ปลดล็อกผ่าน Scribes’ Table — คลิกเพื่อเพิ่มเข้าแถบคาถาด้านล่าง (หน้าซ้าย: Form & Effect / หน้าขวา: Augment เสริมพลัง)',
+            'คลิกไอคอน Glyph ที่เรียนแล้วเพื่อเพิ่มเข้าแถบคาถาด้านล่าง ไอคอนเรียง Form ก่อน ตามด้วย Augment แล้วจึงเป็น Effect พอเรียนเยอะขึ้นจะต่อไปหน้าขวา',
           highlightArea: { x: 9, y: 11, w: 78, h: 52 },
         },
         {
@@ -571,7 +571,7 @@ export const arsNouveauGuide: ModGuide = {
     },
   ],
   coopTipsTh: [
-    "สร้าง Scribes' Table ไว้กลางฐานบ้านหนึ่งโต๊ะแล้วแบ่งกันคราฟต์ Glyph เพื่อลดการฟาร์มซ้ำซ้อน",
+    "ใช้ Scribes' Table โต๊ะเดียวร่วมกันได้ แต่ Glyph 1 อันสอนได้คนเดียว ใครอยากได้คาถาไหนต้องทำ Glyph ของตัวเอง",
     'สายสนับสนุนในปาร์ตี้ 2–6 คนควรเตรียมคาถา Touch + Heal + Amplify ไว้ช่วยเพื่อนในห้อง Trial Spawner ของ Heartwood',
     'ตั้ง Storage Lectern ไว้กลางคลังทีมเพื่อให้ทุกคนค้นหาของและคราฟต์จากจอเดียวกันได้ทันที (ถ้ามี Sophisticated Storage ให้เชื่อมที่ Controller จุดเดียว)',
     'หากลง Addon เพิ่ม: Not Enough Glyphs มี Target Filter กันคาถาโดนเพื่อนในทีม, Ars Elemental แยกสาย 4 ธาตุเล่นไม่ซ้ำกันได้',

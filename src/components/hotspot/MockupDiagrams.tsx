@@ -3,18 +3,18 @@ export function ArsSpellbookRealGui() {
     { file: 'projectile.png', label: 'Projectile', role: 'Form' },
     { file: 'self.png', label: 'Self', role: 'Form' },
     { file: 'touch.png', label: 'Touch', role: 'Form' },
-    { file: 'harm.png', label: 'Harm', role: 'Effect' },
-    { file: 'heal.png', label: 'Heal', role: 'Effect' },
+    { file: 'aoe.png', label: 'AOE', role: 'Augment' },
+    { file: 'amplify.png', label: 'Amplify', role: 'Augment' },
+    { file: 'extend_time.png', label: 'Extend', role: 'Augment' },
+    { file: 'fortune.png', label: 'Fortune', role: 'Augment' },
     { file: 'break.png', label: 'Break', role: 'Effect' },
-    { file: 'light.png', label: 'Light', role: 'Effect' },
-    { file: 'leap.png', label: 'Leap', role: 'Effect' },
   ];
 
   const rightPageGlyphs = [
-    { file: 'amplify.png', label: 'Amplify', role: 'Augment' },
-    { file: 'aoe.png', label: 'AOE', role: 'Augment' },
-    { file: 'extend_time.png', label: 'Extend', role: 'Augment' },
-    { file: 'fortune.png', label: 'Fortune', role: 'Augment' },
+    { file: 'light.png', label: 'Light', role: 'Effect' },
+    { file: 'harm.png', label: 'Harm', role: 'Effect' },
+    { file: 'heal.png', label: 'Heal', role: 'Effect' },
+    { file: 'leap.png', label: 'Leap', role: 'Effect' },
   ];
 
   const activeSpell = [
@@ -76,13 +76,13 @@ export function ArsSpellbookRealGui() {
           })}
         </div>
 
-        {/* Left Page: Form & Effect Glyph Grid */}
+        {/* หน้าซ้าย: เรียง Form, Augment, Effect เหมือนในเกม */}
         <div
           className="absolute"
           style={{ left: '9.5%', top: '12%', width: '37%', height: '50%' }}
         >
           <div className="mb-1 text-[9px] sm:text-[11px] font-bold text-[#4a321e] drop-shadow-[0_1px_0_rgba(255,255,255,0.4)]">
-            Form &amp; Effect (คลังคาถา)
+            Form, Augment, Effect
           </div>
           <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
             {leftPageGlyphs.map((g) => (
@@ -113,13 +113,13 @@ export function ArsSpellbookRealGui() {
           </div>
         </div>
 
-        {/* Right Page: Augment Glyph Grid */}
+        {/* หน้าขวา: Effect ที่ล้นมาจากหน้าซ้าย */}
         <div
           className="absolute"
           style={{ left: '53.5%', top: '12%', width: '34%', height: '50%' }}
         >
           <div className="mb-1 text-[9px] sm:text-[11px] font-bold text-[#4a321e] drop-shadow-[0_1px_0_rgba(255,255,255,0.4)]">
-            Augments (เสริมพลัง)
+            Effect (ต่อ)
           </div>
           <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
             {rightPageGlyphs.map((g) => (

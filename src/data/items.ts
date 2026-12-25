@@ -315,7 +315,7 @@ export const ITEMS: Record<string, ItemDef> = {
   'ars_nouveau:source_gem_block': {
     id: 'ars_nouveau:source_gem_block',
     nameTh: 'บล็อก Source Gem',
-    nameEn: "Block of Source Gem",
+    nameEn: "Source Gem Block",
     modName: "Ars Nouveau",
     icon: './assets/items/ars_nouveau/source_gem_block.png',
     rarity: 'uncommon',
