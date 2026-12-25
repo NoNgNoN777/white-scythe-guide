@@ -33,6 +33,25 @@ export const arsNouveauProcesses: ProcessRecipe[] = [
     noteTh: 'Starbuncle Token วางบนแท่นกลาง ทองแท่งวางบน Arcane Pedestal แท่นละชิ้น ไม่ใช้ Source',
     result: { itemId: 'ars_nouveau:starbuncle_charm', count: 1 },
   },
+  {
+    id: 'storage-lectern',
+    stationTh: 'ทำบนแท่น Enchanting Apparatus',
+    stationItemId: 'ars_nouveau:enchanting_apparatus',
+    inputs: [
+      { itemId: 'minecraft:lectern', count: 1 },
+      { itemId: 'minecraft:chest', count: 4 },
+    ],
+    noteTh: 'วาง Lectern บนแท่นกลาง และวาง Chest 4 ใบบน Arcane Pedestal รอบๆ ไม่ใช้ Source',
+    result: { itemId: 'ars_nouveau:storage_lectern', count: 1 },
+  },
+  {
+    id: 'bookwyrm-charm',
+    stationTh: 'พิธี Ritual of Awakening (Ritual Brazier)',
+    stationItemId: 'ars_nouveau:ritual_brazier',
+    inputs: [{ itemId: 'minecraft:writable_book', count: 1 }],
+    noteTh: 'ใช้ Tablet of Awakening บน Ritual Brazier แล้วโยน Book and Quill ลงก่อนเริ่มพิธี',
+    result: { itemId: 'ars_nouveau:bookwyrm_charm', count: 1 },
+  },
 ];
 
 export const arsNouveauItemGuides: ItemGuide[] = [
@@ -210,5 +229,35 @@ export const arsNouveauItemGuides: ItemGuide[] = [
     groupTh: 'วัตถุดิบหลัก',
     whatTh: 'ใช้ทำสมุดเวทระดับ 3',
     obtain: [{ method: 'mob', textTh: 'ได้จากการปราบบอส Wilden Chimera' }],
+  },
+  {
+    itemId: 'ars_nouveau:storage_lectern',
+    groupTh: 'คลังของเวท',
+    whatTh: 'แท่นหนังสือรวมหีบและคราฟต์จากหน้าจอเดียว เหมือน Tom’s Simple Storage',
+    obtain: [{ method: 'process', textTh: 'ทำบน Enchanting Apparatus จาก Lectern กับหีบ 4 ใบ', processId: 'storage-lectern' }],
+    usageTh: [
+      'ใส่ Bookwyrm Charm เพื่อเพิ่มลิมิตเชื่อมหีบ 8 ใบต่อ 1 ตัว',
+      'ใช้ Dominion Wand คลิกหีบฟาร์มแล้วคลิก Lectern (เชื่อมไร้สายได้ ~30 บล็อก)',
+      'จับคู่ Sophisticated Storage Controller 1 จุด จะเห็นของทั้งกำแพงไม่ติดลิมิต 8 หีบ',
+    ],
+    sceneId: 'storage-lectern',
+    step: 7,
+  },
+  {
+    itemId: 'ars_nouveau:bookwyrm_charm',
+    groupTh: 'คลังของเวท',
+    whatTh: 'มังกรหนังสือผู้ดูแลคลังของ ให้ Storage Lectern เชื่อมหีบได้เพิ่ม 8 ใบต่อ 1 ตัว',
+    obtain: [{ method: 'process', textTh: 'ทำพิธี Ritual of Awakening บน Ritual Brazier โดยโยน Book and Quill', processId: 'bookwyrm-charm' }],
+    usageTh: ['คลิกขวาใส่ Storage Lectern เพื่อผูกเข้ากับระบบคลังของ'],
+    sceneId: 'storage-lectern',
+    step: 7,
+  },
+  {
+    itemId: 'ars_nouveau:ritual_brazier',
+    groupTh: 'คลังของเวท',
+    whatTh: 'กระถางทำพิธีเวท เช่น Ritual of Awakening เพื่อสร้าง Bookwyrm Charm',
+    obtain: [{ method: 'craft', textTh: 'คราฟต์จากทองแท่ง ×3, บล็อก Source Gem ×1 และ Arcane Pedestal ×1', recipeId: 'ritual-brazier' }],
+    usageTh: ['ใส่ Tablet ที่ต้องการ โยนวัตถุดิบเสริมลงไป แล้วคลิกขวาเพื่อเริ่มพิธี'],
+    step: 7,
   },
 ];

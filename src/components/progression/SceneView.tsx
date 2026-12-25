@@ -12,6 +12,9 @@ const SCENES: Record<SceneId, ComponentType> = {
   'enchanting-apparatus': lazy(() =>
     import('./EnchantingApparatusAnimator').then((m) => ({ default: m.EnchantingApparatusAnimator }))
   ),
+  'storage-lectern': lazy(() =>
+    import('./StorageLecternDiorama').then((m) => ({ default: m.StorageLecternDiorama }))
+  ),
   'rootbank-dock': lazy(() =>
     import('./RootbankDockDiorama').then((m) => ({ default: m.RootbankDockDiorama }))
   ),

@@ -15,8 +15,9 @@ export const arsNouveauGuide: ModGuide = {
   highlightsTh: [
     'ต้นเกม: คราฟต์ Novice Spell Book → กลั่น Source Gem ใน Imbuement Chamber → ปลดล็อก Glyph ผ่าน Scribes’ Table',
     'กลางเกม: ประกอบแท่น Enchanting Apparatus ทำ Dominion Wand → ตั้งระบบ Source → อัปเกรดสมุด Tier 2',
+    'คลังของเวทมนตร์ (แทน Tom’s): ใช้ Storage Lectern + Bookwyrm เชื่อมหีบฟาร์มไร้สาย (~30 บล็อก) และคราฟต์จากหน้าจอเดียว',
     'มีสูตรคาถาแนะนำครบทั้งสายขุดแร่ สำรวจวิหาร ต่อสู้ และฮีลช่วยเพื่อนในทีม Co-op 2–6 คน',
-    'สมุดเวทแต่ละระดับอัปเกรดบนโต๊ะคราฟต์ธรรมดา ส่วนแท่น Enchanting Apparatus ใช้ทำอุปกรณ์และเครื่องราง',
+    'Addon ที่ทีมคัดไว้คุย (ในชีต 06_Mod_Research): Ars Elemental, Ars Additions, Jade Ars, Not Enough Glyphs, Sophisticated Ars Compat',
   ],
   overrides: [],
   itemGuides: arsNouveauItemGuides,
@@ -217,6 +218,19 @@ export const arsNouveauGuide: ModGuide = {
       ],
       result: { itemId: 'ars_nouveau:archmage_spell_book', count: 1 },
     },
+    {
+      id: 'ritual-brazier',
+      titleTh: 'กระถางพิธีกรรม (Ritual Brazier)',
+      station: 'crafting_3x3',
+      stationLabelTh: 'โต๊ะคราฟต์ 3×3 • สูตรต้นฉบับ (Shapeless)',
+      calloutTh: 'Arcane Pedestal ×1 + บล็อก Source Gem ×1 + ทองแท่ง ×3 (วางตรงไหนก็ได้)',
+      grid: [
+        'minecraft:gold_ingot', 'minecraft:gold_ingot', 'minecraft:gold_ingot',
+        null, 'ars_nouveau:source_gem_block', null,
+        null, 'ars_nouveau:arcane_pedestal', null,
+      ],
+      result: { itemId: 'ars_nouveau:ritual_brazier', count: 1 },
+    },
   ],
   progressionSteps: [
     {
@@ -342,6 +356,24 @@ export const arsNouveauGuide: ModGuide = {
         },
       ],
       recipeIds: ['apprentice-spell-book'],
+    },
+    {
+      step: 7,
+      shortTh: 'คลังของเวทมนตร์',
+      iconItemId: 'ars_nouveau:storage_lectern',
+      stage: 'mid',
+      titleTh: 'ทำคลังของไร้สาย Storage Lectern + Bookwyrm',
+      summaryTh:
+        'สายขี้เกียจจัดของไม่ต้องลง Tom’s Simple Storage ก็ทำได้! แท่นหนังสือ Storage Lectern รวมหีบทุกใบให้ค้นหาและคราฟต์จากหน้าจอเดียว เชื่อมไร้สายด้วย Dominion Wand',
+      structureDiagram: 'storage-lectern',
+      bulletsTh: [
+        'ทำ Storage Lectern จาก Enchanting Apparatus (Lectern กลาง + หีบ 4 ใบรอบๆ ไม่ใช้ Source)',
+        'ทำ Bookwyrm Charm จากพิธี Ritual of Awakening (โยน Book and Quill ลง Ritual Brazier) แล้วคลิกใส่แท่นหนังสือ (1 ตัว = 8 หีบ)',
+        'เชื่อมหีบฟาร์มอัตโนมัติ: ใช้ Dominion Wand คลิกหีบฟาร์ม → คลิก Lectern (ระยะไร้สาย ~30 บล็อก)',
+        'จับคู่กับ Sophisticated Storage Controller 1 จุด จะเห็นหีบทั้งกำแพงไม่ติดลิมิต 8 ใบ (และใส่ Ars Compat เพื่อซ่อมของด้วย Source ได้)',
+      ],
+      tipTh: 'ถ้าฟาร์มอยู่ไกลกว่า 30 บล็อก ใช้ Starbuncle วิ่งขนของ หรือลง Addon Ars Controle เพื่อเชื่อมระยะไกลแทนสายเคเบิลได้',
+      recipeIds: ['ritual-brazier'],
     },
   ],
   spellCombos: [
@@ -541,5 +573,7 @@ export const arsNouveauGuide: ModGuide = {
   coopTipsTh: [
     "สร้าง Scribes' Table ไว้กลางฐานบ้านหนึ่งโต๊ะแล้วแบ่งกันคราฟต์ Glyph เพื่อลดการฟาร์มซ้ำซ้อน",
     'สายสนับสนุนในปาร์ตี้ 2–6 คนควรเตรียมคาถา Touch + Heal + Amplify ไว้ช่วยเพื่อนในห้อง Trial Spawner ของ Heartwood',
+    'ตั้ง Storage Lectern ไว้กลางคลังทีมเพื่อให้ทุกคนค้นหาของและคราฟต์จากจอเดียวกันได้ทันที (ถ้ามี Sophisticated Storage ให้เชื่อมที่ Controller จุดเดียว)',
+    'หากลง Addon เพิ่ม: Not Enough Glyphs มี Target Filter กันคาถาโดนเพื่อนในทีม, Ars Elemental แยกสาย 4 ธาตุเล่นไม่ซ้ำกันได้',
   ],
 };

@@ -118,6 +118,7 @@ export type SceneId =
   | 'imbuement-chamber'
   | 'source-network'
   | 'enchanting-apparatus'
+  | 'storage-lectern'
   | 'rootbank-dock'
   | 'heartwood-door'
   | 'root-vault';
