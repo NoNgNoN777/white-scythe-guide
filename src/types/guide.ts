@@ -230,6 +230,9 @@ export interface PackChapter {
   /** ใส่เมื่อบทนี้พูดถึงม็อดที่ยังไม่อยู่ในแพ็ก */
   planned?: boolean;
   tasks: { labelTh: string; to: string }[];
+  /** วิธีทำทีละข้อ แยกตามโปรแกรม ใช้ในโหนดติดตั้ง */
+  howTo?: { titleTh: string; stepsTh: string[] }[];
+  notesTh?: string[];
 }
 
 export interface ModCommandTip {

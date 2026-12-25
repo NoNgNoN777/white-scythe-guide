@@ -1,3 +1,4 @@
+import { PACK_CHAPTERS } from '../data/chapters';
 import { getItem } from '../data/items';
 import { ALL_MODS } from '../data/mods';
 import { itemHref } from './relations';
@@ -26,7 +27,24 @@ export const SEARCH_GROUPS: { type: SearchType; labelTh: string }[] = [
 const MAX_PER_GROUP = 5;
 const lower = (...parts: (string | undefined)[]) => parts.filter(Boolean).map((p) => p!.toLowerCase());
 
-const ENTRIES: SearchEntry[] = ALL_MODS.flatMap((mod): SearchEntry[] => [
+/** บทที่มีวิธีทำในตัว (การติดตั้ง) บทอื่นเป็นแค่ลิงก์ไปหน้าม็อดที่ค้นเจออยู่แล้ว */
+const CHAPTER_ENTRIES = PACK_CHAPTERS.flatMap((chapter): SearchEntry[] =>
+  chapter.howTo
+    ? [
+        {
+          type: 'step',
+          titleTh: chapter.titleTh,
+          subtitle: 'หน้าแรก · เส้นทางเล่น',
+          href: `#/chapter/${chapter.id}`,
+          iconItemId: chapter.iconItemId,
+          names: lower(chapter.titleTh, chapter.id),
+          text: lower(chapter.introTh, ...chapter.howTo.flatMap((g) => [g.titleTh, ...g.stepsTh]), ...(chapter.notesTh ?? [])).join(' '),
+        },
+      ]
+    : []
+);
+
+const MOD_ENTRIES = ALL_MODS.flatMap((mod): SearchEntry[] => [
   {
     type: 'mod',
     titleTh: mod.name,
@@ -70,6 +88,8 @@ const ENTRIES: SearchEntry[] = ALL_MODS.flatMap((mod): SearchEntry[] => [
     })
   ),
 ]);
+
+const ENTRIES = [...CHAPTER_ENTRIES, ...MOD_ENTRIES];
 
 /** 0 = ขึ้นต้นตรง, 1 = อยู่ในชื่อ, 2 = อยู่ในข้อความอื่น, undefined = ไม่ตรง */
 function rank(entry: SearchEntry, query: string) {

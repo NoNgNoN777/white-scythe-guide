@@ -4,12 +4,13 @@ import { scrollIfSameHash } from '../../lib/jump';
 import type { HomeSection } from '../../lib/routes';
 import { ImageSource } from '../ui/ImageCredits';
 
-/** ปุ่มเรียงแบบหน้าเปิดเกม: สองปุ่มยาว แล้วสองปุ่มครึ่ง */
-const LINKS: { section: HomeSection; titleTh: string; wide?: boolean }[] = [
-  { section: 'start', titleTh: 'เริ่มเล่น', wide: true },
-  { section: 'mods', titleTh: 'ม็อด', wide: true },
-  { section: 'places', titleTh: 'สถานที่น่าไป' },
-  { section: 'pack-changes', titleTh: 'แพ็กนี้ปรับอะไร' },
+/** ปุ่มเรียงแบบหน้าเปิดเกม: สามปุ่มยาว แล้วสองปุ่มครึ่ง */
+const LINKS: { href: string; section: HomeSection; titleTh: string; wide?: boolean }[] = [
+  { href: '#/chapter/start', section: 'start', titleTh: 'เริ่มเล่น', wide: true },
+  { href: '#/chapter/install', section: 'start', titleTh: 'ติดตั้งแพ็ก', wide: true },
+  { href: '#/mods', section: 'mods', titleTh: 'ม็อด', wide: true },
+  { href: '#/places', section: 'places', titleTh: 'สถานที่น่าไป' },
+  { href: '#/pack-changes', section: 'pack-changes', titleTh: 'แพ็กนี้ปรับอะไร' },
 ];
 
 /** ข้อความสุ่มข้างชื่อ ทุกข้อมาจากเนื้อหาในคู่มือ */
@@ -49,8 +50,8 @@ export function HomeHero() {
         <nav aria-label="ทางลัด" className="grid w-full max-w-md grid-cols-2 gap-2">
           {LINKS.map((link) => (
             <a
-              key={link.section}
-              href={`#/${link.section}`}
+              key={link.href}
+              href={link.href}
               onClick={(event) => scrollIfSameHash(event, link.section)}
               className={`mc-btn text-lg ${link.wide ? 'col-span-2' : ''}`}
             >

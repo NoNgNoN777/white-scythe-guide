@@ -1,7 +1,41 @@
 import type { PackChapter } from '../types/guide';
 
-/** ลำดับแนะนำของทั้งแพ็ก เล่นข้ามบทได้ */
+/** โหนดแรกคือการติดตั้ง ไม่นับเป็นบท ที่เหลือคือลำดับแนะนำของทั้งแพ็ก เล่นข้ามบทได้ */
 export const PACK_CHAPTERS: PackChapter[] = [
+  {
+    id: 'install',
+    titleTh: 'ติดตั้งแพ็ก',
+    iconItemId: 'minecraft:book',
+    introTh: 'ขอไฟล์ .zip ของแพ็กจากคนในทีม แล้วนำเข้าโปรแกรมเปิดเกมที่ใช้อยู่ ไม่ต้องแตกไฟล์ แพ็กใช้แรม 6–8 GB แต่โปรแกรมตั้งมาให้แค่ 4 GB ต้องเพิ่มเองหนึ่งครั้ง',
+    tasks: [],
+    howTo: [
+      {
+        titleTh: 'CurseForge App',
+        stepsTh: [
+          'เปิดหน้า Minecraft กด Import แล้วกด Choose .zip file ใต้หัวข้อ Import Profile .zip เลือกไฟล์ของแพ็ก',
+          'ถ้าแอปเตือนว่ามีไฟล์ที่ไม่ได้อยู่บน CurseForge ให้แน่ใจก่อนว่าได้ไฟล์มาจากคนในทีม แล้วเลือก All Files ถ้าเลือก CurseForge Files Only ค่าที่แพ็กปรับไว้จะหายไป',
+          'โหลดครบแล้วเปิดหน้าแพ็ก กดจุดสามจุด เลือก Profile Options แล้วเลื่อนแรมเป็น 8192 MB',
+          'กด Play',
+        ],
+      },
+      {
+        titleTh: 'Prism Launcher',
+        stepsTh: [
+          'กด Add Instance เลือก Import แล้วเลือกไฟล์ของแพ็ก',
+          'ถ้ามีหน้าต่าง Blocked mods found ให้กด Open Missing แล้วโหลดไฟล์จากหน้าเว็บที่เปิดขึ้นมา พอครบหน้าต่างจะปิดเอง',
+          'เลือกแพ็ก กด Edit ไปที่ Settings > Java ติ๊ก Memory แล้วตั้ง Maximum Memory Usage เป็น 8192 MiB',
+          'กด Launch',
+        ],
+      },
+    ],
+    notesTh: [
+      'คอมที่แรมน้อยตั้งเป็น 6144 MB ได้',
+      'ถ้าได้ไฟล์ชื่อ White-Scythe-Magic-cf.zip ให้แตกก่อนหนึ่งรอบ แล้วใช้ White-Scythe-Magic.zip ที่อยู่ข้างใน',
+      'แพ็กใช้ Java 21 ซึ่ง CurseForge App ลงให้เอง ส่วน Prism ให้เปิด Auto-download Mojang Java ใน Settings > Java',
+      'ตอนสร้างโลกให้เปิด Generate Structures ไว้ ถ้าปิดจะไม่มีหมู่บ้าน เมือง Rootbank และ Heartwood',
+      'เล่นด้วยกันต้องใช้ไฟล์แพ็กรุ่นเดียวกันทุกเครื่อง',
+    ],
+  },
   {
     id: 'start',
     titleTh: 'ออกเดินทาง',
