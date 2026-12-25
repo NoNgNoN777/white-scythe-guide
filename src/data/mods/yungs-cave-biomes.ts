@@ -18,7 +18,8 @@ export const yungsCaveBiomesGuide: ModGuide = {
   highlightsTh: [
     'Frosted Caves: ระวัง Ice Cube เลือด 32 ที่กระโจนใส่ผู้เล่น มันหนี Magma Cube และ Blaze',
     'Lost Caves: พายุทรายเกิดทุก 20–40 นาที ครั้งละ 2–10 นาที ระหว่างนั้นเดินช้าและมุมมองแคบลง',
-    'Sand Snapper ไม่ใช่ศัตรู ให้ผล Prickly Peach แล้วมันเป็นมิตร 3 นาทีและขุดของมาให้ได้',
+    'Sand Snapper ไม่ใช่ศัตรู ถือ Prickly Peach คลิกขวาป้อน แล้วมันเป็นมิตร 3 นาทีและขุดของมาให้ 1 ชิ้น ป้อนซ้ำได้ทุก 1 นาที',
+    'อย่าคลิกขวา Sand Snapper ด้วยของอื่น เช่น ดาบ มันจะเอาไปฝังทราย 1 ชิ้น ตามไปดูว่าฝังตรงไหนแล้วใช้แปรง (Brush) ปัดเอาคืน ถ้าทุบบล็อกนั้นของจะหาย',
     'ของที่ Sand Snapper ขุดได้คือ Hourglass Sherd, Clock Sherd, แผ่นลายเกราะ Ancient, มรกต, อิฐ หรือไม้แท่ง',
   ],
   overrides: [

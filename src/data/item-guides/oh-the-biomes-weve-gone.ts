@@ -44,7 +44,7 @@ export const ohTheBiomesWeveGoneItemGuides: ItemGuide[] = [
     itemId: 'biomeswevegone:oddion_bulb',
     groupTh: 'วัตถุดิบ',
     whatTh: 'ย่างแล้วใช้ทำซุปออดเดียน',
-    obtain: [{ method: 'mob', textTh: 'ล้มออดเดียน (Oddion) ได้ตัวละ 1–2 หัว' }],
+    obtain: [{ method: 'mob', textTh: 'ล้มออดเดียน (Oddion) ได้ตัวละ 1–2 หัว พบเฉพาะไบโอม Allium Shrubland' }],
   },
   {
     itemId: 'biomeswevegone:cooked_oddion_bulb',

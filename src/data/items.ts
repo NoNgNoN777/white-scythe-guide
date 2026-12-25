@@ -40,7 +40,7 @@ export const ITEMS: Record<string, ItemDef> = {
     icon: './assets/items/yggdrasil/root_key.png',
     rarity: 'rare',
     loreTh: [
-      'ได้จากหีบกุญแจ 3 ใบ ห้อง Trial Spawner 8 ห้อง และหีบที่ Old Landing',
+      'ได้จากหีบกุญแจ 3 ใบ Trial Spawner 10 จุด และหีบที่ Old Landing',
       'ใช้เปิดตู้สมบัติ Root Vault ที่ชั้นล่างสุด (ทุกคนเปิดได้คนละ 1 ครั้ง)',
     ],
   },
@@ -51,7 +51,7 @@ export const ITEMS: Record<string, ItemDef> = {
     modName: 'Yggdrasil Basin',
     icon: './assets/items/minecraft/filled_map.png',
     rarity: 'uncommon',
-    loreTh: ['แลกได้จากนักทำแผนที่ (Journeyman Cartographer) เพื่อนำทางสู่แอ่งต้นไม้โลก'],
+    loreTh: ['ซื้อจากนักทำแผนที่ระดับ 3 (Journeyman) บางคนไม่มีขาย'],
   },
   'yggdrasil:root_splitter': {
     id: 'yggdrasil:root_splitter',
@@ -59,7 +59,7 @@ export const ITEMS: Record<string, ItemDef> = {
     nameEn: 'Root-Splitter',
     modName: 'Yggdrasil Basin',
     icon: './assets/items/minecraft/diamond_axe.png',
-    rarity: 'epic',
+    rarity: 'rare',
     loreTh: ['ขวานเพชร Efficiency V, Unbreaking III สุ่มได้จาก Root Vault'],
   },
   'yggdrasil:boatman_boots': {

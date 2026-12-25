@@ -11,8 +11,8 @@ export const yggdrasilBasinItemGuides: ItemGuide[] = [
     whatTh: 'กุญแจเปิดตู้สมบัติ Root Vault ใช้ 1 ดอกต่อคน',
     obtain: [
       { method: 'loot', textTh: 'หีบกุญแจ 3 ใบใน Heartwood โซนละ 1 ใบ' },
-      { method: 'mob', textTh: 'ชนะห้อง Trial Spawner ได้คนละ 1 ดอกต่อห้อง มี 8 ห้อง' },
-      { method: 'loot', textTh: 'หีบที่ท่าเรือเก่า (Old Landing)' },
+      { method: 'mob', textTh: 'ชนะ Trial Spawner ได้คนละ 1 ดอกต่อจุด มีห้องต่อสู้ 8 ห้อง และอีก 2 จุดในห้องสมบัติชั้น 10' },
+      { method: 'loot', textTh: 'หีบที่ท่าเรือเก่า (Old Landing) มีราว 3 ใน 10 แอ่ง ส่วนท่าเรือร้างไม่มีกุญแจ' },
     ],
     usageTh: ['ลงไปชั้น 10 ของ Heartwood', 'ใช้กุญแจกับ Root Vault เปิดได้คนละ 1 ครั้ง'],
     sceneId: 'root-vault',
@@ -21,8 +21,8 @@ export const yggdrasilBasinItemGuides: ItemGuide[] = [
   {
     itemId: 'yggdrasil:expedition_map',
     groupTh: 'ของสำคัญ',
-    whatTh: 'แผนที่พาไปหาต้นไม้โลก',
-    obtain: [{ method: 'trade', textTh: 'มีโอกาสแลกได้จากนักทำแผนที่ระดับ Journeyman' }],
+    whatTh: 'แผนที่พาไปหาต้นไม้โลกที่ใกล้คนขายที่สุด',
+    obtain: [{ method: 'trade', textTh: 'ซื้อจากนักทำแผนที่ระดับ 3 (Journeyman) ด้วยมรกต 14 เม็ดกับเข็มทิศ 1 อัน บางคนไม่มีขาย' }],
     step: 1,
   },
   {
@@ -53,7 +53,7 @@ export const yggdrasilBasinItemGuides: ItemGuide[] = [
     itemId: 'yggdrasil:yggdrasil_wood',
     groupTh: 'ไม้อิกดราซิล',
     whatTh: 'ไม้จากต้นไม้โลก ติดไฟช้าแต่ไม่กันไฟ ใช้ทำแผ่นไม้ เชื้อเพลิง หรือเผาเป็นถ่าน',
-    obtain: [{ method: 'gather', textTh: 'ตัดจากลำต้นของต้นไม้โลก' }],
+    obtain: [{ method: 'gather', textTh: 'ตัดจากลำต้น ราก หรือกิ่งที่ยังติดกับต้นไม้โลก กิ่งใหญ่ที่หล่นบนพื้นเป็นไม้ Dark Oak' }],
     step: 3,
   },
   {

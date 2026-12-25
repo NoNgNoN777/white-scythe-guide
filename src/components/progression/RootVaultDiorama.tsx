@@ -14,8 +14,8 @@ const PHASES: PhaseDef[] = [
   {
     step: 1,
     labelTh: 'ปราบ Trial Spawner',
-    calloutTh: 'ขั้นที่ 1: ลงห้องต่อสู้ Trial Spawner (มี 8 ห้อง) ปราบเวฟศัตรูให้ครบ',
-    subTh: 'ทุกครั้งที่ชนะห้อง Trial Spawner ระบบจะดรอป Root Key ให้ผู้ร่วมสู้ทุกคน',
+    calloutTh: 'ขั้นที่ 1: ลงห้องต่อสู้ Trial Spawner (8 ห้อง) ปราบศัตรูให้ครบ ระวังอีก 2 จุดที่เฝ้าตู้ชั้น 10',
+    subTh: 'ชนะ Trial Spawner 1 จุด ทุกคนที่ร่วมสู้ได้ Root Key คนละ 1 ดอก',
   },
   {
     step: 2,
@@ -398,7 +398,7 @@ export function RootVaultDiorama() {
         <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-sm border border-[#2c263b] bg-[#14111c]/90 px-3 py-2 text-[11px] font-medium text-parchment-200">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm border border-orange-400 bg-[#382522]" />
-            Trial Spawner ×8 (ดรอป Key)
+            Trial Spawner ×10 (ดรอป Key)
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm border border-gold-300 bg-[#3b2e17]" />

@@ -36,7 +36,7 @@ export const PACK_CHAPTERS: PackChapter[] = [
     id: 'basin',
     titleTh: 'ตามหาต้นไม้โลก',
     iconItemId: 'yggdrasil:yggdrasil_wood',
-    introTh: 'แลกแผนที่จากนักทำแผนที่แล้วออกตามหาแอ่งต้นไม้โลก แวะเมืองท่า Rootbank และพายเรือไปเอากุญแจดอกแรก',
+    introTh: 'หาแผนที่จากนักทำแผนที่แล้วออกตามหาแอ่งต้นไม้โลก ถ้าแอ่งนั้นมีเมืองท่า Rootbank ให้แวะอ่านสมุดคนเรือ อาจได้กุญแจดอกแรกจากท่าเรือเก่า',
     tasks: [
       { labelTh: 'หาแผนที่และแอ่งต้นไม้โลก', to: '#/mod/yggdrasil-basin/step/1' },
       { labelTh: 'พายเรือไปท่าเรือเก่า', to: '#/mod/yggdrasil-basin/step/2' },
@@ -46,7 +46,7 @@ export const PACK_CHAPTERS: PackChapter[] = [
     id: 'heartwood',
     titleTh: 'บุก Heartwood',
     iconItemId: 'yggdrasil:root_key',
-    introTh: 'ดันเจี้ยน 10 ชั้นในลำต้น สู้ผ่าน 8 ห้อง เก็บกุญแจให้ครบทีม แล้วเปิดตู้สมบัติที่ชั้นล่างสุดได้คนละครั้ง',
+    introTh: 'ดันเจี้ยน 10 ชั้นในลำต้น สู้ผ่าน 8 ห้อง เก็บกุญแจให้ครบทีม แล้วฝ่าตัวเฝ้าห้องสมบัติชั้นล่างสุดไปเปิดตู้ได้คนละครั้ง',
     tasks: [
       { labelTh: 'หาทางเข้าลำต้น', to: '#/mod/yggdrasil-basin/step/4' },
       { labelTh: 'เก็บกุญแจให้ครบทีม', to: '#/mod/yggdrasil-basin/item/root_key' },
