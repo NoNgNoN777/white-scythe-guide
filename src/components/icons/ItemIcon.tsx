@@ -20,7 +20,7 @@ export function ItemIcon({ item, size = 36, className = '' }: ItemIconProps) {
         height={size}
         loading="lazy"
         decoding="async"
-        className={`${item.smoothIcon ? '' : 'pixelated '}select-none object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] ${className}`}
+        className={`${item.smoothIcon ? '' : 'pixelated '}select-none object-contain ${className}`}
         draggable={false}
       />
     );
@@ -35,7 +35,7 @@ export function ItemIcon({ item, size = 36, className = '' }: ItemIconProps) {
       viewBox="0 0 16 16"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`select-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] ${className}`}
+      className={`select-none ${className}`}
       shapeRendering={pixels ? 'crispEdges' : 'auto'}
       aria-hidden={pixels ? true : undefined}
       role={pixels ? undefined : 'img'}
@@ -55,8 +55,8 @@ function renderInitials(item: ItemDef) {
   return (
     <>
       <title>{item.nameTh}</title>
-      <rect x="1" y="1" width="14" height="14" rx="3" fill="#171c2e" stroke="#c8a24a" />
-      <text x="8" y="10.5" textAnchor="middle" fontSize="7" fontWeight="700" fill="#f0dfa8">
+      <rect x="1" y="1" width="14" height="14" fill="#2c2c2f" stroke="#ababab" />
+      <text x="8" y="10.5" textAnchor="middle" fontSize="7" fontWeight="700" fill="#ffffff">
         {initials}
       </text>
     </>

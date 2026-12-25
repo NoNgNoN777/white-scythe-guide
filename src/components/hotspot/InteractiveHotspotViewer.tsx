@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import type { InteractiveHotspotGuide } from '../../types/guide';
+import { PixelIcon } from '../icons/PixelIcon';
 import { ArsSpellbookRealGui } from './MockupDiagrams';
 
 interface InteractiveHotspotViewerProps {
@@ -29,34 +29,30 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
   };
 
   return (
-    <div className="rounded-lg border border-obsidian-700 bg-obsidian-950 p-4 md:p-5">
+    <div>
       {/* Header */}
-      <div className="flex flex-col gap-3 border-b border-gold-500/20 pb-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h3 className="mt-1 text-lg font-bold text-parchment-50">
+          <h3 className="text-xl leading-snug font-bold text-white">
             {guide.titleTh}
           </h3>
           {guide.subtitleTh && (
-            <p className="mt-1 text-xs text-parchment-300">{guide.subtitleTh}</p>
+            <p className="mt-1 text-sm leading-relaxed text-parchment-200">{guide.subtitleTh}</p>
           )}
         </div>
 
         <button
           type="button"
           onClick={() => setAutoPlay((p) => !p)}
-          className={`inline-flex shrink-0 cursor-pointer items-center min-h-10 gap-1.5 rounded-lg border px-3 text-sm font-semibold transition-colors ${
-            autoPlay
-              ? 'border-arcane-400/60 bg-arcane-500/20 text-arcane-200'
-              : 'border-gold-400/45 bg-gold-500/15 text-gold-200 hover:bg-gold-500/25'
-          }`}
+          className="mc-btn min-h-10 shrink-0 px-3 text-[15px]"
         >
           {autoPlay ? (
             <>
-              <Pause className="h-3.5 w-3.5" /> หยุดทัวร์อัตโนมัติ
+              <PixelIcon name="pause" size={14} /> หยุด
             </>
           ) : (
             <>
-              <Play className="h-3.5 w-3.5" /> เล่นทัวร์ทีละจุด
+              <PixelIcon name="play" size={14} /> เล่นทีละจุด
             </>
           )}
         </button>
@@ -66,7 +62,7 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
       <div className="mt-5 grid gap-5 lg:grid-cols-[1.45fr_1fr] lg:items-start">
         {/* Diagram Surface */}
         <figure className="min-w-0 space-y-1.5">
-          <div className="relative overflow-hidden rounded-xl border border-gold-500/35 bg-obsidian-950 shadow-[0_12px_28px_rgba(0,0,0,0.6)]">
+          <div className="relative overflow-hidden border-2 border-black bg-obsidian-950">
             <div
               className="relative w-full"
               style={{ aspectRatio: guide.aspectRatio ?? '16/9' }}
@@ -92,7 +88,7 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
                     width: `${activeSpot.highlightArea.w}%`,
                     height: `${activeSpot.highlightArea.h}%`,
                   }}
-                  className="pointer-events-none absolute z-20 rounded-lg border-2 border-gold-300 bg-gold-400/10 shadow-[0_0_24px_rgba(226,200,120,0.45),inset_0_0_14px_rgba(226,200,120,0.2)]"
+                  className="pointer-events-none absolute z-20 border-[3px] border-white [box-shadow:0_0_0_2px_#000,inset_0_0_0_2px_#000]"
                 />
               )}
 
@@ -113,14 +109,14 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
                         initial={{ scale: 0.9, opacity: 0.85 }}
                         animate={{ scale: 2.1, opacity: 0 }}
                         transition={{ repeat: Infinity, duration: 1.6, ease: 'easeOut' }}
-                        className="pointer-events-none absolute inset-1 rounded-full bg-gold-300 sm:inset-0"
+                        className="pointer-events-none absolute inset-1 bg-white sm:inset-0"
                       />
                     )}
                     <span
-                      className={`relative flex h-6 w-6 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-all sm:h-8 sm:w-8 ${
+                      className={`relative flex h-6 w-6 items-center justify-center border-2 text-sm font-bold sm:h-8 sm:w-8 sm:text-base ${
                         isActive
-                          ? 'scale-110 border-parchment-50 bg-gold-500 text-obsidian-950 shadow-[0_0_18px_rgba(226,200,120,0.85)]'
-                          : 'border-gold-300/80 bg-obsidian-950 text-gold-200 hover:scale-110 hover:bg-gold-500 hover:text-obsidian-950'
+                          ? 'border-black bg-gold-200 text-black'
+                          : 'border-white bg-black text-white group-hover:bg-gold-200 group-hover:text-black'
                       }`}
                     >
                       {spot.step}
@@ -130,13 +126,13 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
               })}
             </div>
           </div>
-          {guide.captionTh && <figcaption className="text-xs text-parchment-300">{guide.captionTh}</figcaption>}
+          {guide.captionTh && <figcaption className="text-xs leading-relaxed text-parchment-300">{guide.captionTh}</figcaption>}
         </figure>
 
         {/* Step Details & Selector List */}
         <div className="flex flex-col gap-3">
           {/* Active Step Card */}
-          <div className="rounded-xl border border-gold-400/45 bg-obsidian-950/85 p-4 shadow-inner">
+          <div className="border-2 border-black bg-obsidian-850 p-4">
             <AnimatePresence mode="wait">
               {activeSpot && (
                 <motion.div
@@ -147,7 +143,7 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
                   transition={{ duration: 0.22 }}
                   className="space-y-2"
                 >
-                  <div className="flex items-center justify-between text-xs font-mono text-gold-300">
+                  <div className="flex items-center justify-between text-sm text-parchment-300">
                     <span>
                       จุดที่ {activeSpot.step} / {sorted.length}
                     </span>
@@ -157,25 +153,25 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
                         onClick={() =>
                           handleSelect((activeIndex - 1 + sorted.length) % sorted.length)
                         }
-                        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded border border-obsidian-700 text-parchment-200 hover:border-gold-400/50 hover:text-gold-200"
+                        className="mc-btn min-h-10 w-10 px-0"
                         aria-label="จุดก่อนหน้า"
                       >
-                        <ChevronLeft className="h-4 w-4" />
+                        <PixelIcon name="left" size={14} />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleSelect((activeIndex + 1) % sorted.length)}
-                        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded border border-obsidian-700 text-parchment-200 hover:border-gold-400/50 hover:text-gold-200"
+                        className="mc-btn min-h-10 w-10 px-0"
                         aria-label="จุดถัดไป"
                       >
-                        <ChevronRight className="h-4 w-4" />
+                        <PixelIcon name="right" size={14} />
                       </button>
                     </div>
                   </div>
-                  <h4 className="text-base font-bold text-gold-200">
+                  <h4 className="text-lg leading-snug font-bold text-white">
                     {activeSpot.titleTh}
                   </h4>
-                  <p className="text-sm leading-relaxed text-parchment-200">
+                  <p className="text-base leading-relaxed text-parchment-100">
                     {activeSpot.descriptionTh}
                   </p>
                 </motion.div>
@@ -184,7 +180,7 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
           </div>
 
           {/* Clickable Step List */}
-          <div className="space-y-1.5">
+          <div>
             {sorted.map((spot, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -192,22 +188,14 @@ export function InteractiveHotspotViewer({ guide }: InteractiveHotspotViewerProp
                   key={spot.id}
                   type="button"
                   onClick={() => handleSelect(idx)}
-                  className={`flex min-h-10 w-full cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm transition-all ${
+                  className={`flex min-h-10 w-full cursor-pointer items-center gap-3 border-2 px-2 py-1 text-left text-[15px] ${
                     isActive
-                      ? 'border-gold-400/60 bg-gold-500/15 text-parchment-50'
-                      : 'border-obsidian-700/80 bg-obsidian-900/60 text-parchment-300 hover:border-gold-500/35 hover:text-parchment-100'
+                      ? 'border-parchment-300 bg-black font-bold text-gold-200'
+                      : 'border-transparent text-parchment-100 hover:text-gold-200'
                   }`}
                 >
-                  <span
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
-                      isActive
-                        ? 'bg-gold-400 text-obsidian-950'
-                        : 'bg-obsidian-800 text-gold-300'
-                    }`}
-                  >
-                    {spot.step}
-                  </span>
-                  <span className="font-medium">{spot.titleTh}</span>
+                  <span className="w-5 shrink-0 text-right">{spot.step}</span>
+                  <span>{spot.titleTh}</span>
                 </button>
               );
             })}

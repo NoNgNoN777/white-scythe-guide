@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Search } from 'lucide-react';
 import type { PlaceGuide } from '../../types/guide';
 import { PLACE_IMAGES } from '../../data/placeImages';
-import { CopyButton } from '../common/CopyButton';
+import { CommandLine } from '../common/CommandLine';
+import { PixelIcon } from '../icons/PixelIcon';
+import { ImageSource } from '../ui/ImageCredits';
 
 type KindFilter = 'all' | PlaceGuide['kind'];
 
@@ -37,10 +38,10 @@ export function PlaceGuideGrid({ places }: { places: PlaceGuide[] }) {
   const groups = [...new Set(visible.map((place) => place.groupTh))];
 
   return (
-    <div className="space-y-5">
-      <details className="rounded-lg border-l-4 border-amber-400/70 bg-amber-950/20 px-3 text-sm leading-relaxed text-amber-100">
-        <summary className="flex min-h-10 cursor-pointer items-center font-semibold">ก่อนใช้คำสั่งหาพิกัด</summary>
-        <ul className="list-disc space-y-1 pb-3 pl-5">
+    <div className="space-y-7">
+      <details className="text-base leading-relaxed text-parchment-200">
+        <summary className="mc-link inline-flex min-h-10 cursor-pointer items-center">อ่านก่อนใช้คำสั่งหาพิกัด</summary>
+        <ul className="list-[square] space-y-1 pt-1 pb-2 pl-5 marker:text-parchment-400">
           <li>คำสั่ง /locate ใช้ได้เมื่อเป็นแอดมินหรือเปิดสูตรโกง</li>
           <li>พื้นที่ที่สำรวจไปแล้วจะไม่เปลี่ยนตามม็อดที่เพิ่มทีหลัง</li>
           {places.some((place) => PLACE_IMAGES[place.id]) && (
@@ -60,41 +61,37 @@ export function PlaceGuideGrid({ places }: { places: PlaceGuide[] }) {
                   type="button"
                   aria-pressed={kind === option.id}
                   onClick={() => setKind(option.id)}
-                  className={`min-h-10 cursor-pointer rounded-lg border px-3.5 text-sm font-semibold transition-colors ${
-                    kind === option.id
-                      ? 'border-gold-400 bg-gold-500/15 text-gold-200'
-                      : 'border-obsidian-700 bg-obsidian-950 text-parchment-200 hover:border-gold-500/60'
-                  }`}
+                  className="mc-btn min-h-10 px-3.5 text-[15px]"
                 >
                   {option.labelTh} ({count})
                 </button>
               );
             })}
           </div>
-          <div className="relative md:w-64">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gold-400" />
+          <div className="relative md:w-72">
+            <PixelIcon name="search" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-parchment-300" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="ค้นชื่อไทยหรืออังกฤษ..."
               aria-label="ค้นหาสถานที่"
-              className="min-h-10 w-full rounded-lg border border-obsidian-700 bg-obsidian-950 pr-3 pl-9 text-base text-parchment-100 placeholder:text-parchment-400 focus:border-gold-400"
+              className="mc-input pr-3 pl-10 text-base"
             />
           </div>
         </div>
       )}
 
       {visible.length === 0 && (
-        <p className="rounded-lg border border-obsidian-700 p-6 text-center text-sm text-parchment-300">
+        <p className="py-8 text-center text-base text-parchment-200">
           ไม่พบสถานที่ที่ตรงกับคำค้น
         </p>
       )}
 
       {groups.map((group) => (
         <div key={group} className="space-y-3">
-          <h3 className="text-base font-bold text-gold-200">{group}</h3>
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
+          <h3 className="head text-xl text-parchment-50">{group}</h3>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-8 md:grid-cols-2">
             {visible
               .filter((place) => place.groupTh === group)
               .map((place) => (
@@ -108,7 +105,7 @@ export function PlaceGuideGrid({ places }: { places: PlaceGuide[] }) {
         <button
           type="button"
           onClick={() => setShowAll(true)}
-          className="min-h-11 w-full cursor-pointer rounded-lg border border-gold-400/60 text-base font-semibold text-gold-200 transition-colors hover:bg-gold-500/15"
+          className="mc-btn w-full text-base"
         >
           ดูทั้งหมด {places.length} แห่ง
         </button>
@@ -118,11 +115,10 @@ export function PlaceGuideGrid({ places }: { places: PlaceGuide[] }) {
 }
 
 function PlaceCard({ place }: { place: PlaceGuide }) {
-  const command = `/locate ${place.kind} ${place.id}`;
   const image = PLACE_IMAGES[place.id];
 
   return (
-    <article className="flex min-w-0 flex-col gap-2 rounded-lg border border-obsidian-700 bg-obsidian-950 p-3">
+    <article className="flex min-w-0 flex-col gap-2">
       {image && (
         <figure className="space-y-1">
           <img
@@ -136,24 +132,25 @@ function PlaceCard({ place }: { place: PlaceGuide }) {
               const figure = e.currentTarget.closest('figure');
               if (figure) figure.hidden = true;
             }}
-            className="aspect-video w-full rounded-md object-cover"
+            className="aspect-video w-full border-2 border-black object-cover"
           />
-          <figcaption className="truncate text-right text-xs text-parchment-300">
-            <a href={image.creditUrl} target="_blank" rel="noreferrer" className="hover:text-gold-200 hover:underline">
-              ภาพ: {image.creditTh}
-            </a>
+          <figcaption className="text-xs text-parchment-300">
+            ภาพ:{' '}
+            <a href={image.creditUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-gold-200">
+              {image.author}
+            </a>{' '}
+            <ImageSource image={image} />
           </figcaption>
         </figure>
       )}
       <div>
-        <h4 className="text-base font-bold text-parchment-50">{place.nameTh}</h4>
+        <h4 className="text-lg leading-snug font-bold text-white">{place.nameTh}</h4>
         <p className="text-sm text-parchment-300">{place.nameEn}</p>
       </div>
-      {place.whereTh && <p className="text-sm leading-relaxed text-emerald-200">พบใน: {place.whereTh}</p>}
-      {place.descriptionTh && <p className="text-sm leading-relaxed text-parchment-100">{place.descriptionTh}</p>}
-      <div className="mt-auto flex items-center justify-between gap-2 rounded-md bg-obsidian-900 p-2">
-        <code className="min-w-0 font-mono text-xs break-all text-emerald-300">{command}</code>
-        <CopyButton text={command} />
+      {place.descriptionTh && <p className="text-base leading-relaxed text-parchment-100">{place.descriptionTh}</p>}
+      {place.whereTh && <p className="text-sm leading-relaxed text-parchment-200">พบใน {place.whereTh}</p>}
+      <div className="mt-auto pt-1">
+        <CommandLine command={`/locate ${place.kind} ${place.id}`} />
       </div>
     </article>
   );

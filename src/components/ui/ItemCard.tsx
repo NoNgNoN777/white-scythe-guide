@@ -5,16 +5,17 @@ import { ItemSlot } from './ItemSlot';
 
 export function ItemCard({ guide }: { guide: ItemGuide }) {
   return (
-    <a
-      href={itemHref(guide.itemId)}
-      className="flex min-w-0 items-center gap-3 rounded-lg border border-obsidian-700 bg-obsidian-950 p-2.5 transition-colors hover:border-gold-400"
-    >
-      <ItemSlot itemId={guide.itemId} />
+    <a href={itemHref(guide.itemId)} className="group flex min-w-0 items-start gap-3 py-1.5">
+      <span className="relative flex">
+        <ItemSlot itemId={guide.itemId} />
+        {/* ช่องสว่างขึ้นตอนชี้ เหมือนช่องเก็บของในเกม */}
+        <span className="absolute inset-0.5 hidden bg-white/45 group-hover:block" />
+      </span>
       <span className="min-w-0">
-        <span className="block text-[15px] leading-snug font-semibold text-parchment-50">
+        <span className="block text-base leading-snug font-bold text-white group-hover:text-gold-200">
           {getItem(guide.itemId).nameTh}
         </span>
-        <span className="block text-sm leading-snug text-parchment-300">{guide.whatTh}</span>
+        <span className="block text-sm leading-normal text-parchment-200">{guide.whatTh}</span>
       </span>
     </a>
   );

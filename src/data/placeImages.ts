@@ -1,20 +1,29 @@
 export interface PlaceImage {
   src: string;
-  creditTh: string;
+  /** เจ้าของภาพ */
+  author: string;
+  /** ที่มา */
+  sourceTh: string;
+  /** สัญญาอนุญาตที่ให้ดัดแปลงได้ ต้องบอกด้วยว่าดัดแปลงอะไร */
+  license?: { name: string; url: string; changesTh: string };
+  /** หน้าของภาพนั้นที่ต้นทาง */
   creditUrl: string;
 }
 
 /** ภาพจากวิกิของผู้สร้าง สัญญาอนุญาต CC BY-SA 4.0 (ย่อและตัดขอบแล้ว) */
 const wiki = (file: string, user: string, page: string): PlaceImage => ({
   src: `./assets/places/terralith/${file}`,
-  creditTh: `${user} · Stardust Labs Wiki · CC BY-SA 4.0`,
+  author: user,
+  sourceTh: 'Stardust Labs Wiki',
+  license: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/', changesTh: 'ย่อและตัดขอบ' },
   creditUrl: page,
 });
 
 /** ม็อดสงวนลิขสิทธิ์: แสดงจากแกลเลอรีทางการโดยตรง ห้ามคัดลอกไฟล์เข้า repo */
 const gallery = (src: string, author: string, page: string): PlaceImage => ({
   src,
-  creditTh: `© ${author} · แกลเลอรีบน Modrinth`,
+  author: `© ${author}`,
+  sourceTh: 'Modrinth',
   creditUrl: page,
 });
 

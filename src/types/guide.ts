@@ -250,6 +250,8 @@ export interface ModGuide {
   iconItemId: string;
   /** รหัสสถานที่ใน PLACE_IMAGES ที่ใช้เป็นภาพหัว ถ้ามี */
   coverPlaceId?: string;
+  /** ภาพหัวของม็อดที่ทีมทำเอง ใช้แทน coverPlaceId */
+  coverImage?: { src: string; captionTh: string };
   category: ModCategory;
   badges: OverrideBadgeType[];
   summaryTh: string;

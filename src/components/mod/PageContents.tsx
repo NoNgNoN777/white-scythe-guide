@@ -5,7 +5,6 @@ import type { ModSection } from '../../lib/routes';
 export interface ContentsEntry {
   id: ModSection;
   titleTh: string;
-  count?: number;
 }
 
 /** สารบัญของหน้า จอกว้างอยู่ด้านขวา จอเล็กเป็นแถบเลื่อนใต้หัวเว็บ */
@@ -44,10 +43,10 @@ export function PageContents({ slug, entries }: { slug: string; entries: Content
   return (
     <nav
       aria-label="ในหน้านี้"
-      className="sticky top-16 z-30 order-first min-w-0 border-b border-obsidian-700 bg-obsidian-950 py-2 lg:top-20 lg:order-last lg:w-56 lg:shrink-0 lg:self-start lg:rounded-[10px] lg:border lg:bg-obsidian-900 lg:p-3"
+      className="sticky top-14 z-30 order-first -mx-4 min-w-0 border-b-2 border-black bg-obsidian-900 px-4 sm:-mx-6 sm:px-6 lg:top-20 lg:order-last lg:mx-0 lg:w-52 lg:shrink-0 lg:self-start lg:border-0 lg:bg-transparent lg:p-0"
     >
-      <p className="mb-1 hidden px-2 text-sm font-semibold text-parchment-300 lg:block">ในหน้านี้</p>
-      <ul ref={listRef} className="relative flex gap-1.5 overflow-x-auto lg:flex-col lg:gap-0.5 lg:overflow-visible">
+      <p className="mb-1 hidden text-sm text-parchment-300 lg:block">ในหน้านี้</p>
+      <ul ref={listRef} className="relative flex gap-4 overflow-x-auto lg:flex-col lg:gap-0 lg:overflow-visible">
         {entries.map((entry) => {
           const current = entry.id === active;
           return (
@@ -56,14 +55,14 @@ export function PageContents({ slug, entries }: { slug: string; entries: Content
                 href={`#/mod/${slug}/${entry.id}`}
                 onClick={(event) => scrollIfSameHash(event, entry.id)}
                 aria-current={current ? 'location' : undefined}
-                className={`flex min-h-10 items-center justify-between gap-2 rounded-md border px-3 text-[15px] whitespace-nowrap lg:border-transparent lg:px-2 ${
-                  current
-                    ? 'border-gold-400/60 bg-gold-500/15 text-gold-200'
-                    : 'border-obsidian-700 text-parchment-200 hover:text-gold-200'
+                className={`flex min-h-10 items-center gap-1.5 text-[15px] whitespace-nowrap ${
+                  current ? 'font-bold text-gold-200' : 'text-parchment-200 hover:text-gold-200'
                 }`}
               >
+                {/* ข้อที่กำลังอ่านมีเครื่องหมาย > < เหมือนปุ่มที่กำลังตั้งค่าในเกม */}
+                {current && <span aria-hidden="true">&gt;</span>}
                 {entry.titleTh}
-                {entry.count !== undefined && <span className="text-sm text-parchment-300">{entry.count}</span>}
+                {current && <span aria-hidden="true">&lt;</span>}
               </a>
             </li>
           );

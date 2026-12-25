@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CopyButton } from '../components/common/CopyButton';
+import { CommandLine } from '../components/common/CommandLine';
 import { InteractiveHotspotViewer } from '../components/hotspot/InteractiveHotspotViewer';
 import { ModHeader } from '../components/mod/ModHeader';
 import { PageContents, type ContentsEntry } from '../components/mod/PageContents';
@@ -17,6 +17,7 @@ import { usePage } from '../lib/usePage';
 import type { ModGuide } from '../types/guide';
 
 interface PageSection extends ContentsEntry {
+  count?: number;
   unitTh?: string;
   body: ReactNode;
 }
@@ -36,9 +37,9 @@ function buildSections(mod: ModGuide, route: Route): PageSection[] {
       id: 'about',
       titleTh: 'รู้จักม็อดนี้',
       body: (
-        <div className="space-y-3 text-base leading-relaxed text-parchment-100">
-          <p>{mod.summaryTh}</p>
-          <ul className="list-disc space-y-1.5 pl-5 marker:text-gold-400">
+        <div className="space-y-4 text-base leading-relaxed text-parchment-100">
+          <p className="text-[17px] text-parchment-50">{mod.summaryTh}</p>
+          <ul className="list-[square] space-y-2 pl-5 marker:text-parchment-400">
             {mod.highlightsTh.map((line) => (
               <li key={line}>{line}</li>
             ))}
@@ -59,11 +60,11 @@ function buildSections(mod: ModGuide, route: Route): PageSection[] {
       count: items.length,
       unitTh: 'ชิ้น',
       body: (
-        <div className="space-y-5">
+        <div className="space-y-7">
           {groups.map((group) => (
-            <div key={group} className="space-y-2.5">
-              <h3 className="text-base font-bold text-gold-200">{group}</h3>
-              <div className="grid grid-cols-[minmax(0,1fr)] gap-2.5 sm:grid-cols-2">
+            <div key={group} className="space-y-2">
+              <h3 className="head text-xl text-parchment-50">{group}</h3>
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1.5 sm:grid-cols-2">
                 {items
                   .filter((guide) => guide.groupTh === group)
                   .map((guide) => (
@@ -95,7 +96,7 @@ function buildSections(mod: ModGuide, route: Route): PageSection[] {
       count: diagrams,
       unitTh: 'ภาพ',
       body: (
-        <div className="space-y-6">
+        <div className="space-y-12">
           {mod.interactiveGuides.map((guide) => (
             <InteractiveHotspotViewer key={guide.id} guide={guide} />
           ))}
@@ -111,7 +112,7 @@ function buildSections(mod: ModGuide, route: Route): PageSection[] {
       count: mod.overrides.length,
       unitTh: 'จุด',
       body: (
-        <div className="space-y-3">
+        <div>
           {mod.overrides.map((override) => (
             <OverrideDiffCard key={override.titleTh} override={override} />
           ))}
@@ -124,24 +125,21 @@ function buildSections(mod: ModGuide, route: Route): PageSection[] {
       count: tips,
       unitTh: 'ข้อ',
       body: (
-        <div className="space-y-5">
+        <div className="space-y-8">
           {mod.commands && mod.commands.length > 0 && (
-            <ul className="space-y-3">
+            <ul className="space-y-5">
               {mod.commands.map((item) => (
-                <li key={item.command} className="rounded-lg border border-obsidian-700 bg-obsidian-950 p-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <code className="min-w-0 font-mono text-sm break-all text-emerald-300">{item.command}</code>
-                    <CopyButton text={item.command} />
-                  </div>
-                  <p className="mt-1.5 text-sm leading-relaxed text-parchment-300">{item.descriptionTh}</p>
+                <li key={item.command}>
+                  <CommandLine command={item.command} />
+                  <p className="mt-1.5 text-base leading-relaxed text-parchment-200">{item.descriptionTh}</p>
                 </li>
               ))}
             </ul>
           )}
           {mod.coopTipsTh && mod.coopTipsTh.length > 0 && (
             <div className="space-y-2">
-              <h3 className="text-base font-bold text-gold-200">เล่นด้วยกัน 2–6 คน</h3>
-              <ul className="list-disc space-y-1.5 pl-5 text-base leading-relaxed text-parchment-100 marker:text-gold-400">
+              <h3 className="head text-xl text-parchment-50">เล่นด้วยกัน 2–6 คน</h3>
+              <ul className="list-[square] space-y-2 pl-5 text-base leading-relaxed text-parchment-100 marker:text-parchment-400">
                 {mod.coopTipsTh.map((tip) => (
                   <li key={tip}>{tip}</li>
                 ))}
@@ -159,16 +157,15 @@ function buildSections(mod: ModGuide, route: Route): PageSection[] {
 export function ModDetailPage({ mod, route }: { mod: ModGuide; route: Route }) {
   usePage(route, mod.name);
   const sections = buildSections(mod, route);
-  const counts = sections.flatMap((s) => (s.count === undefined ? [] : [`${s.titleTh} ${s.count} ${s.unitTh}`]));
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <Breadcrumb items={[{ labelTh: 'หน้าแรก', href: '#/' }, { labelTh: mod.name }]} />
-      <ModHeader mod={mod} countsTh={counts} />
+      <ModHeader mod={mod} />
       {mod.status === 'planned' && <PlannedNotice />}
 
-      <div className="has-toc flex flex-col gap-5 lg:flex-row lg:items-start">
-        <div className="min-w-0 space-y-5 lg:flex-1">
+      <div className="has-toc flex flex-col gap-6 pt-4 lg:flex-row lg:items-start lg:gap-12">
+        <div className="min-w-0 space-y-14 lg:flex-1">
           {sections.map(({ id, titleTh, count, unitTh, body }) => (
             <Section key={id} id={id} titleTh={titleTh} count={count} unitTh={unitTh}>
               {body}

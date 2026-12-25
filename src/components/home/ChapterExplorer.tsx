@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { PACK_CHAPTERS } from '../../data/chapters';
 import type { Route } from '../../lib/routes';
 import { replaceHash } from '../../lib/useRoute';
+import { PixelIcon } from '../icons/PixelIcon';
 import { SelectorTabs } from '../ui/SelectorTabs';
 
 const chapterOf = (route: Route) => (route.page === 'home' ? route.chapter : undefined);
@@ -34,23 +34,18 @@ export function ChapterExplorer({ route }: { route: Route }) {
         replaceHash(`#/chapter/${id}`);
       }}
     >
-      <div className="space-y-3">
-        <h3 className="text-xl font-bold text-parchment-50">{chapter.titleTh}</h3>
-        {chapter.planned && (
-          <p className="inline-block rounded-md border border-amber-400/60 px-2 py-0.5 text-sm text-amber-200">
-            ม็อดของบทนี้ยังไม่อยู่ในแพ็ก
-          </p>
-        )}
-        <p className="text-base leading-relaxed text-parchment-100">{chapter.introTh}</p>
-        <ul className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2">
+      <div className="adv-banner flex-wrap">
+        <h3 className="head text-2xl">{chapter.titleTh}</h3>
+        {chapter.planned && <p className="text-sm text-gold-200">ม็อดของบทนี้ยังไม่อยู่ในแพ็ก</p>}
+      </div>
+      <div className="border-2 border-t-0 border-black bg-obsidian-850 p-4 sm:p-6">
+        <p className="max-w-3xl text-[17px] leading-relaxed text-parchment-50">{chapter.introTh}</p>
+        <ul className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           {chapter.tasks.map((task) => (
             <li key={task.to}>
-              <a
-                href={task.to}
-                className="flex h-full min-h-11 items-center justify-between gap-2 rounded-r-md border-l-[3px] border-gold-400 bg-obsidian-900 px-3 py-2 text-base text-parchment-50 transition-colors hover:bg-gold-500/15"
-              >
+              <a href={task.to} className="mc-btn w-full">
                 {task.labelTh}
-                <ArrowRight className="h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
+                <PixelIcon name="right" size={14} />
               </a>
             </li>
           ))}

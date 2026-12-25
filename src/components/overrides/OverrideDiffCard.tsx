@@ -5,36 +5,29 @@ export function OverrideDiffCard({ override }: { override: PackOverrideDiff }) {
   const isRecipe = override.type === 'kubejs';
 
   return (
-    <article className="min-w-0 rounded-lg border border-obsidian-700 bg-obsidian-950 p-4">
-      <p
-        className={`inline-block rounded-md border px-2 py-0.5 text-xs font-semibold ${
-          isRecipe ? 'border-amber-400/50 text-amber-200' : 'border-arcane-400/50 text-arcane-200'
-        }`}
-      >
-        {isRecipe ? 'ปรับสูตร' : 'ปรับค่า'}
-      </p>
-      <h3 className="mt-2 text-base font-bold text-parchment-50">{override.titleTh}</h3>
+    <article className="min-w-0 border-t-2 border-obsidian-700 py-4 first:border-t-0 first:pt-0">
+      <h3 className="text-lg leading-snug font-bold text-white">
+        {override.titleTh}
+        {isRecipe && <span className="ml-2 text-sm font-normal text-mc-gold">ปรับสูตร</span>}
+      </h3>
       <p className="mt-1 text-base leading-relaxed text-parchment-100">{override.effectTh}</p>
       {override.reasonTh && (
-        <p className="mt-1 text-sm leading-relaxed text-parchment-200">
-          <span className="font-semibold text-gold-300">เหตุผลที่ปรับ: </span>
-          {override.reasonTh}
-        </p>
+        <p className="mt-1 text-base leading-relaxed text-parchment-200">ปรับเพราะ {override.reasonTh}</p>
       )}
-      <details className="mt-1 text-sm text-parchment-200">
-        <summary className="flex min-h-10 cursor-pointer items-center font-semibold text-gold-300">ดูค่าที่ปรับ</summary>
-        <dl className="space-y-2 leading-relaxed">
+      <details className="mt-1 text-base text-parchment-100">
+        <summary className="mc-link inline-flex min-h-10 cursor-pointer items-center text-sm">ดูค่าที่ปรับ</summary>
+        <dl className="grid gap-x-5 gap-y-2 pt-1 leading-relaxed sm:grid-cols-[auto_minmax(0,1fr)] [&>div]:contents">
           <div>
-            <dt className="font-semibold text-rose-300">ต้นฉบับ</dt>
+            <dt className="text-parchment-300">เดิม</dt>
             <dd>{override.beforeTh}</dd>
           </div>
           <div>
-            <dt className="font-semibold text-emerald-300">ใน White Scythe Magic</dt>
-            <dd>{override.afterTh}</dd>
+            <dt className="text-parchment-300">แพ็กนี้</dt>
+            <dd className="font-bold text-white">{override.afterTh}</dd>
           </div>
           <div>
-            <dt className="font-semibold text-parchment-300">ไฟล์</dt>
-            <dd className="font-mono text-xs break-all">{override.filePath}</dd>
+            <dt className="text-parchment-300">ไฟล์</dt>
+            <dd className="font-mono text-sm break-all">{override.filePath}</dd>
           </div>
         </dl>
       </details>

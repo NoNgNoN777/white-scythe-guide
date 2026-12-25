@@ -1,4 +1,13 @@
-# White Scythe Magic — Handoff Summary (2026-12-24)
+# White Scythe Magic — Handoff Summary (2026-12-25)
+
+## รุ่น 4: หน้าตาแบบเมนูในเกม (2026-12-25)
+
+- **แนวหน้าตา:** ใช้หน้าตาของ Minecraft เองแทนธีมเข้มขอบทองเดิม หน้าแรกคือหน้าเปิดเกม, เส้นทางเล่นคือหน้าต่างความก้าวหน้า, รายการม็อดคือหน้าเลือกโลก, ปุ่มเป็นปุ่มหิน `.mc-btn`
+- **ฟอนต์:** ชื่อเว็บ `Jacquard 24`, หัวข้อ `Noto Sans Thai` แคบหนา (`.head`), เนื้อความ `Noto Sans Thai Looped`
+- **ไฟล์ใหม่:** `src/components/home/ModList.tsx`, `src/components/icons/PixelIcon.tsx`, `src/components/common/CommandLine.tsx`, พื้นผิวที่วาดเองใน `src/assets/ui/`, ภาพหัวเว็บใน `public/assets/title/`
+- **ไฟล์ที่ลบเพราะไม่มีใครใช้:** `src/components/badges/`, `src/components/home/ModGrid.tsx`, `src/data/categories.ts`
+- **ห้ามเติมกลับ:** แสงฟุ้ง, ไล่สี, ป้ายมนกลม, การ์ดซ้อนการ์ด, เส้นสีข้างการ์ด, อีโมจิ
+- ฉาก 3 มิติทั้งหมดใช้ตำแหน่ง จังหวะ และปุ่มเดิม
 
 ## รุ่น 3: หน้าตาใหม่ (รวมเข้า `main` และขึ้นเว็บจริงแล้วเมื่อ 2026-12-24)
 
@@ -57,10 +66,10 @@
 
 ## ✅ สิ่งที่ทำเสร็จแล้ววันนี้
 
-### 1. สถาปัตยกรรมเว็บ & ธีม Dark Fantasy RPG
+### 1. สถาปัตยกรรมเว็บ & ธีม Dark Fantasy RPG (ธีมนี้ถูกแทนด้วยรุ่น 4 ด้านบน)
 - **Tech Stack:** `Vite 6` + `React 19` + `TypeScript` + `Tailwind CSS v4` + `Framer Motion` + `lucide-react`
 - **Routing:** Hash-based (`#/` และ `#/mod/<slug>`) Deploy ขึ้น GitHub Pages ฟรี 100% ผ่าน `.github/workflows/deploy.yml`
-- **Data-Driven:** แยกข้อมูลเป็น `src/types/guide.ts`, `src/data/items.ts`, `src/data/categories.ts`, `src/data/mods/<slug>.ts`
+- **Data-Driven:** แยกข้อมูลเป็น `src/types/guide.ts`, `src/data/items.ts`, `src/data/mods/<slug>.ts`
 - **หน้าแรก (`HomePage.tsx`):** ค้นหาชื่อม็อด/ไอเทมไทย-อังกฤษ, กรองหมวดหมู่, และสวิตช์ **"เฉพาะม็อดที่ปรับ Config/สูตร"**
 - **หน้าม็อดรายตัว (`ModDetailPage.tsx`):** โครงสร้าง **4 แท็บมาตรฐาน**:
   1. `ภาพรวม & จุดปรับแต่ง` (Summary, Highlights, ไอเทมเด่น, Override Diffs, Commands, Co-op Tips)

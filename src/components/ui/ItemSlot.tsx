@@ -6,7 +6,7 @@ export function ItemSlot({ itemId, size = 48 }: { itemId: string; size?: number 
   return (
     <span
       aria-hidden="true"
-      className="mc-slot flex shrink-0 items-center justify-center rounded-md"
+      className="mc-slot flex shrink-0 items-center justify-center"
       style={{ width: size, height: size }}
     >
       <ItemIcon item={getItem(itemId)} size={Math.round(size * 0.7)} />

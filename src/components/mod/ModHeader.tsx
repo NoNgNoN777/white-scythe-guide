@@ -1,47 +1,47 @@
+import { ALL_MODS } from '../../data/mods';
 import { PLACE_IMAGES } from '../../data/placeImages';
 import type { ModGuide } from '../../types/guide';
-import { OverrideBadge } from '../badges/OverrideBadge';
-import { StatusBadge } from '../badges/StatusBadge';
 import { ImageCredits } from '../ui/ImageCredits';
 import { ItemSlot } from '../ui/ItemSlot';
 
-/** หัวหน้าม็อด: ชื่อ คำอธิบายบรรทัดเดียว สถานะ และจำนวนเนื้อหา */
-export function ModHeader({ mod, countsTh }: { mod: ModGuide; countsTh: string[] }) {
-  const cover = mod.coverPlaceId ? PLACE_IMAGES[mod.coverPlaceId] : undefined;
+const placeName = (id: string) => ALL_MODS.flatMap((m) => m.places ?? []).find((p) => p.id === id)?.nameTh ?? id;
+
+/** หัวหน้าม็อด: ชื่อ คำอธิบายบรรทัดเดียว สถานะ และภาพถ้ามี */
+export function ModHeader({ mod }: { mod: ModGuide }) {
+  const place = mod.coverPlaceId ? PLACE_IMAGES[mod.coverPlaceId] : undefined;
+  const cover = mod.coverImage?.src ?? place?.src;
 
   return (
-    <header className="relative overflow-hidden rounded-[10px] border border-obsidian-700 bg-obsidian-900">
-      {cover && (
-        <>
-          <img
-            src={cover.src}
-            alt=""
-            onError={(e) => (e.currentTarget.hidden = true)}
-            className="absolute inset-0 h-full w-full object-cover opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-obsidian-900 via-obsidian-900/85 to-obsidian-900/30" />
-        </>
-      )}
-
-      <div className="relative space-y-3 p-4 sm:p-6">
-        <div className="flex items-center gap-4">
-          <ItemSlot itemId={mod.iconItemId} size={72} />
-          <div className="min-w-0">
-            <h1 className="font-display text-2xl leading-tight font-bold text-parchment-50 sm:text-4xl">{mod.name}</h1>
-            <p className="mt-1 text-base text-gold-200">{mod.taglineTh}</p>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 text-sm text-parchment-200">
-          <StatusBadge status={mod.status} />
-          {mod.badges.includes('custom-mod') && <OverrideBadge type="custom-mod" />}
-          {mod.version && <span className="text-parchment-300">รุ่น {mod.version}</span>}
-        </div>
-
-        {countsTh.length > 0 && <p className="text-sm text-parchment-200">{countsTh.join(' · ')}</p>}
-
-        {cover && mod.coverPlaceId && <ImageCredits placeIds={[mod.coverPlaceId]} className="text-right" />}
+    <header className={cover ? 'grid items-center gap-x-8 gap-y-5 md:grid-cols-[1fr_minmax(0,30rem)]' : ''}>
+      <div className="min-w-0">
+        <ItemSlot itemId={mod.iconItemId} size={60} />
+        <h1 className="head mt-3 text-4xl leading-tight text-white sm:text-[3.25rem] sm:leading-[1.05]">{mod.name}</h1>
+        <p className="mt-2 text-lg leading-relaxed text-parchment-50">{mod.taglineTh}</p>
+        {mod.status === 'installed' && (
+          <p className="mt-1 text-base text-parchment-300">
+            <span className="text-mc-green">อยู่ในแพ็กแล้ว</span>
+            {mod.version && ` รุ่น ${mod.version}`}
+            {mod.badges.includes('custom-mod') && ' · ม็อดที่ทีมทำเอง'}
+          </p>
+        )}
       </div>
+
+      {cover && (
+        <figure className="min-w-0">
+          <img
+            src={cover}
+            alt=""
+            onError={(e) => e.currentTarget.closest('figure')?.setAttribute('hidden', '')}
+            className="aspect-video w-full border-2 border-black object-cover"
+          />
+          <figcaption className="mt-1.5 text-xs leading-relaxed text-parchment-300">
+            {mod.coverImage?.captionTh}
+            {!mod.coverImage && place && (
+              <ImageCredits images={[{ labelTh: placeName(mod.coverPlaceId!), image: place }]} />
+            )}
+          </figcaption>
+        </figure>
+      )}
     </header>
   );
 }

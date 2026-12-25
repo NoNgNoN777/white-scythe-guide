@@ -11,21 +11,17 @@ interface SectionProps {
 
 export function Section({ id, titleTh, count, unitTh, leadTh, children }: SectionProps) {
   return (
-    <section
-      id={id}
-      className="min-w-0 scroll-mt-20 rounded-[10px] border border-obsidian-700 bg-obsidian-900 p-4 sm:p-6"
-    >
-      <h2 className="flex flex-wrap items-baseline gap-x-2 border-b-2 border-gold-500/70 pb-2.5 text-[22px] leading-snug font-bold text-parchment-50">
+    <section id={id} className="min-w-0 scroll-mt-20">
+      <h2 className="head text-[1.9rem] leading-tight text-white sm:text-4xl">
         {titleTh}
         {count !== undefined && (
-          <span className="text-base font-medium text-parchment-300">
-            ({count}
-            {unitTh ? ` ${unitTh}` : ''})
+          <span className="ml-3 font-sans text-base font-normal text-parchment-300 [text-shadow:none]">
+            {count} {unitTh}
           </span>
         )}
       </h2>
-      {leadTh && <p className="mt-2 text-sm leading-relaxed text-parchment-300">{leadTh}</p>}
-      <div className="mt-4">{children}</div>
+      {leadTh && <p className="mt-2 max-w-3xl text-base leading-relaxed text-parchment-200">{leadTh}</p>}
+      <div className="mt-5">{children}</div>
     </section>
   );
 }

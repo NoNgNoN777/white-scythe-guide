@@ -1,19 +1,19 @@
 import { useState } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
 import type { SpellCombo } from '../../types/guide';
+import { PixelIcon } from '../icons/PixelIcon';
 
 const ROLE_STYLES = {
-  Form: 'border-indigo-400/50 bg-indigo-500/20 text-indigo-200',
-  Effect: 'border-rose-400/50 bg-rose-500/20 text-rose-200',
-  Augment: 'border-fuchsia-400/50 bg-fuchsia-500/20 text-fuchsia-200',
+  Form: 'text-sky-300',
+  Effect: 'text-rose-300',
+  Augment: 'text-fuchsia-300',
 };
 
 const CATEGORIES: { id: SpellCombo['category'] | 'all'; labelTh: string }[] = [
   { id: 'all', labelTh: 'ทั้งหมด' },
-  { id: 'mining', labelTh: '⛏️ ขุดแร่' },
-  { id: 'explore', labelTh: '🧭 สำรวจ' },
-  { id: 'combat', labelTh: '⚔️ ต่อสู้' },
-  { id: 'coop', labelTh: '💚 Co-op' },
+  { id: 'mining', labelTh: 'ขุดแร่' },
+  { id: 'explore', labelTh: 'สำรวจ' },
+  { id: 'combat', labelTh: 'ต่อสู้' },
+  { id: 'coop', labelTh: 'เล่นด้วยกัน' },
 ];
 
 interface SpellComboGridProps {
@@ -27,8 +27,7 @@ export function SpellComboGrid({ combos }: SpellComboGridProps) {
     filter === 'all' ? combos : combos.filter((c) => c.category === filter);
 
   return (
-    <div className="space-y-5">
-      {/* Filter Pills */}
+    <div className="space-y-8">
       <div className="flex flex-wrap items-center gap-2">
         {CATEGORIES.map((cat) => {
           const isActive = filter === cat.id;
@@ -36,12 +35,9 @@ export function SpellComboGrid({ combos }: SpellComboGridProps) {
             <button
               key={cat.id}
               type="button"
+              aria-pressed={isActive}
               onClick={() => setFilter(cat.id)}
-              className={`min-h-10 cursor-pointer rounded-lg border px-3.5 text-sm font-semibold transition-colors ${
-                isActive
-                  ? 'border-gold-400/70 bg-gold-500/20 text-gold-200'
-                  : 'border-obsidian-700 bg-obsidian-900/70 text-parchment-300 hover:border-gold-500/40'
-              }`}
+              className="mc-btn min-h-10 px-3.5 text-[15px]"
             >
               {cat.labelTh}
             </button>
@@ -49,21 +45,13 @@ export function SpellComboGrid({ combos }: SpellComboGridProps) {
         })}
       </div>
 
-      {/* Combo Cards */}
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="space-y-10">
         {visible.map((combo) => (
-          <div
-            key={combo.id}
-            className="flex flex-col gap-4 rounded-lg border border-obsidian-700 bg-obsidian-950 p-4 sm:p-5"
-          >
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <h3 className="text-base font-bold text-parchment-50">
-                {combo.nameTh}
-              </h3>
-              <span className="rounded-full border border-gold-400/45 bg-gold-500/15 px-2.5 py-0.5 text-xs font-semibold text-gold-200">
-                {combo.tierLabel}
-              </span>
-            </div>
+          <div key={combo.id} className="flex flex-col gap-3">
+            <h3 className="text-lg leading-snug font-bold text-white">
+              {combo.nameTh}
+              <span className="ml-2 text-sm font-normal text-parchment-300">{combo.tierLabel}</span>
+            </h3>
 
             {/* Stone-brick Glyph Formula Strip using real spell_glyph_slot.png + Glyph icons */}
             <div className="stone-brick-frame rounded-md p-3.5">
@@ -85,36 +73,30 @@ export function SpellComboGrid({ combos }: SpellComboGridProps) {
                           draggable={false}
                         />
                       </div>
-                      <span className="font-mono text-xs font-bold text-parchment-100">
+                      <span className="text-sm font-bold text-white">
                         {glyph.name}
                       </span>
-                      <span
-                        className={`rounded-full border px-1.5 py-0.2 text-xs font-semibold ${ROLE_STYLES[glyph.role]}`}
-                      >
+                      <span className={`text-xs ${ROLE_STYLES[glyph.role]}`}>
                         {glyph.role}
                       </span>
                     </div>
 
                     {idx < combo.glyphs.length - 1 && (
-                      <ArrowRight className="h-4 w-4 shrink-0 text-gold-300" />
+                      <PixelIcon name="right" size={16} className="text-gold-300" />
                     )}
                   </div>
                 ))}
               </div>
             </div>
 
-            <p className="text-sm leading-relaxed text-parchment-200">
+            <p className="text-base leading-relaxed text-parchment-100">
               {combo.descriptionTh}
             </p>
 
             {combo.upgradeTipTh && (
-              <div className="mt-auto flex items-start gap-2 rounded-lg border border-arcane-500/25 bg-arcane-950/25 px-3 py-2 text-xs text-arcane-200">
-                <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-arcane-300" />
-                <span>
-                  <strong className="font-semibold">อัปเกรดกลางเกม: </strong>
-                  {combo.upgradeTipTh}
-                </span>
-              </div>
+              <p className="text-base leading-relaxed text-parchment-200">
+                <strong className="font-bold text-white">พอถึงกลางเกม</strong> {combo.upgradeTipTh}
+              </p>
             )}
           </div>
         ))}

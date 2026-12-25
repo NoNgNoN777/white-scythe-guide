@@ -1,5 +1,6 @@
-import { useId, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
-import { ItemSlot } from './ItemSlot';
+import { useId, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { getItem } from '../../data/items';
+import { ItemIcon } from '../icons/ItemIcon';
 
 export interface SelectorItem {
   id: string;
@@ -17,12 +18,12 @@ interface SelectorTabsProps {
   children: ReactNode;
 }
 
-/** แถวการ์ดให้เลือก แล้วเนื้อหาเปลี่ยนในแผงด้านล่าง */
+/** โหนดต่อเส้นแบบหน้าต่างความก้าวหน้าในเกม กดแล้วเนื้อหาเปลี่ยนในแผงด้านล่าง */
 export function SelectorTabs({ labelTh, items, activeId, onSelect, children }: SelectorTabsProps) {
   const baseId = useId();
   const listRef = useRef<HTMLDivElement>(null);
 
-  // เลื่อนเฉพาะแถบ (จอเล็ก) ให้เห็นการ์ดที่เลือก ไม่ใช้ scrollIntoView เพราะจะดึงทั้งหน้า
+  // เลื่อนเฉพาะแถบ (จอเล็ก) ให้เห็นโหนดที่เลือก ไม่ใช้ scrollIntoView เพราะจะดึงทั้งหน้า
   useLayoutEffect(() => {
     const list = listRef.current;
     const tab = list?.querySelector<HTMLElement>('[aria-selected="true"]');
@@ -41,50 +42,44 @@ export function SelectorTabs({ labelTh, items, activeId, onSelect, children }: S
 
   return (
     <div className="min-w-0">
-      <div
-        ref={listRef}
-        role="tablist"
-        aria-label={labelTh}
-        onKeyDown={move}
-        style={{ '--cols': Math.min(items.length, 6) } as CSSProperties}
-        className="relative flex gap-2 overflow-x-auto p-0.5 pb-2 lg:grid lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))] lg:overflow-visible lg:pb-0.5"
-      >
-        {items.map((item) => {
-          const active = item.id === activeId;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              id={`${baseId}-tab-${item.id}`}
-              data-id={item.id}
-              aria-selected={active}
-              aria-controls={`${baseId}-panel`}
-              tabIndex={active ? 0 : -1}
-              onClick={() => onSelect(item.id)}
-              className={`flex w-30 shrink-0 cursor-pointer flex-col items-center gap-1.5 rounded-lg border px-2 py-3 text-center transition-colors lg:w-auto ${
-                active
-                  ? 'border-gold-400 bg-gold-500/15'
-                  : 'border-obsidian-700 bg-obsidian-950 hover:border-gold-500/60'
-              }`}
-            >
-              {item.number !== undefined && (
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-500/20 font-mono text-sm font-bold text-emerald-300">
-                  {item.number}
+      <div className="mc-window px-2.5 pt-1.5 pb-2.5 sm:px-3 sm:pb-3">
+        <p className="mb-1.5 text-sm font-semibold">{labelTh}</p>
+        <div ref={listRef} role="tablist" aria-label={labelTh} onKeyDown={move} className="adv-canvas">
+          {items.map((item) => {
+            const active = item.id === activeId;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                id={`${baseId}-tab-${item.id}`}
+                data-id={item.id}
+                aria-selected={active}
+                aria-controls={`${baseId}-panel`}
+                tabIndex={active ? 0 : -1}
+                onClick={() => onSelect(item.id)}
+                className="adv-node"
+              >
+                <span className="adv-frame">
+                  <span aria-hidden="true">
+                    <ItemIcon item={getItem(item.iconItemId)} size={34} />
+                  </span>
+                  {item.number !== undefined && <span className="adv-count">{item.number}</span>}
                 </span>
-              )}
-              <ItemSlot itemId={item.iconItemId} size={44} />
-              <span className="text-sm leading-snug font-semibold text-parchment-50">{item.titleTh}</span>
-              {item.noteTh && <span className="text-xs text-parchment-300">{item.noteTh}</span>}
-            </button>
-          );
-        })}
+                <span className="adv-name">
+                  {item.titleTh}
+                  {item.noteTh && <span className="block text-xs font-normal text-parchment-200">{item.noteTh}</span>}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
       <div
         role="tabpanel"
         id={`${baseId}-panel`}
         aria-labelledby={`${baseId}-tab-${activeId}`}
-        className="mt-2 min-w-0 rounded-lg border border-obsidian-700 bg-obsidian-950 p-4 sm:p-5"
+        className="mt-3 min-w-0"
       >
         {children}
       </div>

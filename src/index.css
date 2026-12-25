@@ -1,33 +1,52 @@
 @import "tailwindcss";
 
+/*
+ * หน้าตาเว็บอิงหน้าจอของเกม: ปุ่มหิน หน้าต่างเทา ช่องเก็บของ และข้อความเงาแข็ง
+ * ภาพพื้นผิวใน src/assets/ui วาดเองทั้งหมด ไม่ใช่ไฟล์ของ Mojang
+ */
 @theme {
-  --font-sans: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
-  --font-display: "Cinzel", "Noto Sans Thai", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Noto Sans Thai Looped", "Noto Sans Thai", system-ui, sans-serif;
+  --font-head: "Noto Sans Thai", system-ui, sans-serif;
+  --font-title: "Jacquard 24", "Noto Sans Thai", serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
 
-  --color-obsidian-950: #090b12;
-  --color-obsidian-900: #0f1320;
-  --color-obsidian-850: #14192a;
-  --color-obsidian-800: #171c2e;
-  --color-obsidian-700: #232a44;
+  /* มุมเกือบเหลี่ยมทั้งเว็บ */
+  --radius-xs: 0;
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
 
-  --color-gold-200: #f0dfa8;
-  --color-gold-300: #e2c878;
+  --color-obsidian-950: #121213;
+  --color-obsidian-900: #1c1c1e;
+  --color-obsidian-850: #232325;
+  --color-obsidian-800: #2c2c2f;
+  --color-obsidian-700: #4a4a4e;
+
+  --color-gold-100: #fffbd6;
+  --color-gold-200: #ffffa0;
+  --color-gold-300: #f4dc7a;
   --color-gold-400: #d4b25a;
   --color-gold-500: #c8a24a;
   --color-gold-600: #9f7c2e;
   --color-gold-700: #6f541d;
 
-  --color-arcane-300: #a5b4fc;
-  --color-arcane-400: #818cf8;
-  --color-arcane-500: #6366f1;
-  --color-arcane-600: #4f46e5;
+  --color-arcane-200: #dcd0ff;
+  --color-arcane-300: #bfa8f5;
+  --color-arcane-400: #9d7fe0;
+  --color-arcane-500: #7d5cc4;
+  --color-arcane-600: #5d3fa3;
 
-  --color-parchment-50: #fbf8f1;
-  --color-parchment-100: #f1ead8;
-  --color-parchment-200: #d9cfb8;
-  --color-parchment-300: #b2a891;
-  --color-parchment-400: #877f6d;
+  --color-parchment-50: #ffffff;
+  --color-parchment-100: #ececec;
+  --color-parchment-200: #d2d2d2;
+  --color-parchment-300: #ababab;
+  --color-parchment-400: #8f8f8f;
+
+  /* สีสถานะ ชุดเดียวกับสีข้อความในแชทของเกม */
+  --color-mc-yellow: #ffff55;
+  --color-mc-gold: #ffb52e;
+  --color-mc-green: #6fe86f;
 }
 
 @layer base {
@@ -38,18 +57,303 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-obsidian-950);
-    background-image:
-      radial-gradient(circle at 18% 0%, rgba(99, 102, 241, 0.14), transparent 36%),
-      radial-gradient(circle at 82% 8%, rgba(200, 162, 74, 0.12), transparent 34%),
-      radial-gradient(circle at 50% 100%, rgba(15, 19, 32, 0.9), transparent 60%);
-    background-attachment: fixed;
+    background: #19191a url('./assets/ui/stone-dark.png') 0 0 / 64px 64px;
+    image-rendering: pixelated;
     min-height: 100vh;
   }
 
+  img {
+    image-rendering: auto;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-gold-400);
+    outline: 2px solid #fff;
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* หัวข้อ: ตัวแคบหนา เงาแข็งแบบตัวหนังสือในเกม */
+  .head {
+    font-family: var(--font-head);
+    font-stretch: 75%;
+    font-weight: 800;
+    text-shadow: 2px 2px 0 #000;
+  }
+
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  /* ปุ่มหิน */
+  .mc-btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border: 2px solid #000;
+    background: #6f6f6f url('./assets/ui/stone-button.png') 0 0 / 32px 32px;
+    box-shadow:
+      inset 2px 2px 0 #aaa,
+      inset -2px -4px 0 #4d4d4d;
+    padding: 0.3rem 1rem 0.45rem;
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    text-shadow: 2px 2px 0 #303030;
+    image-rendering: pixelated;
+  }
+  .mc-btn:hover,
+  .mc-btn:focus-visible {
+    border-color: #fff;
+    outline: none;
+    background-color: #7d7d7d;
+    color: var(--color-gold-200);
+  }
+  .mc-btn:active {
+    box-shadow:
+      inset 2px 4px 0 #4d4d4d,
+      inset -2px -2px 0 #8b8b8b;
+  }
+  /* ตัวเลือกที่เลือกอยู่ มืดลงเหมือนปุ่มที่กดไม่ได้ในเกม แต่ตัวหนังสือยังอ่านชัด */
+  .mc-btn[aria-pressed='true'] {
+    background: #2b2b2b;
+    box-shadow:
+      inset 2px 2px 0 #171717,
+      inset -2px -2px 0 #474747;
+    color: var(--color-gold-200);
+  }
+
+  /* หน้าต่างเทาแบบช่องเก็บของ มุมบากหนึ่งพิกเซล */
+  .mc-window {
+    background: #c6c6c6;
+    border: 4px solid;
+    border-color: #fff #565656 #565656 #fff;
+    box-shadow: 0 0 0 2px #000;
+    color: #383838;
+    clip-path: polygon(
+      0 -2px, calc(100% - 2px) -2px, calc(100% - 2px) 0, calc(100% + 2px) 0,
+      calc(100% + 2px) calc(100% - 0px), 100% 100%, 100% calc(100% + 2px),
+      2px calc(100% + 2px), 2px 100%, -2px 100%, -2px 2px, 0 2px
+    );
+  }
+
+  /* ช่องกรอกข้อความในเกม: พื้นดำ ขอบเทา */
+  .mc-input {
+    min-height: 2.5rem;
+    width: 100%;
+    border: 2px solid #a0a0a0;
+    background: #000;
+    color: #fff;
+  }
+  .mc-input::placeholder {
+    color: #9a9a9a;
+    opacity: 1;
+  }
+  .mc-input:focus {
+    border-color: #fff;
+    outline: none;
+  }
+  .mc-input::-webkit-search-cancel-button {
+    filter: grayscale(1) brightness(1.8);
+  }
+
+  /* แถบรายการเต็มความกว้าง มีเส้นคู่บนล่างเหมือนหน้าเลือกโลก */
+  .mc-band {
+    border-block: 2px solid #000;
+    background: rgb(0 0 0 / 0.42);
+    box-shadow:
+      0 -2px 0 rgb(255 255 255 / 0.12),
+      0 2px 0 rgb(255 255 255 / 0.12);
+  }
+
+  /* ป้ายชื่อเหนือหัวตัวละคร */
+  .mc-nametag {
+    background: rgb(0 0 0 / 0.62);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    color: #fff;
+    padding: 0.1rem 0.45rem 0.2rem;
+  }
+
+  .mc-link {
+    color: var(--color-gold-300);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .mc-link:hover {
+    color: var(--color-gold-200);
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* หน้าแรก: ภาพเต็มจอแบบหน้าเปิดเกม */
+@layer components {
+  .title-screen {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: min(44rem, calc(100svh - 3.5rem));
+    flex-direction: column;
+    overflow: hidden;
+    border-bottom: 2px solid #000;
+    background: #7f97ab;
+  }
+  /* ขยายภาพไปทางขวา ปราสาทจะได้พ้นแถวปุ่มที่อยู่ซ้าย */
+  .title-photo {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    height: 100%;
+    width: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+  @media (min-width: 1024px) {
+    .title-photo {
+      width: 122%;
+    }
+  }
+  .title-name {
+    font-family: var(--font-title);
+    font-size: clamp(3.4rem, 15.5vw, 7rem);
+    line-height: 0.82;
+    color: #fff;
+    text-shadow:
+      2px 2px 0 #26303b,
+      4px 4px 0 #26303b,
+      6px 6px 0 rgb(12 18 26 / 0.55);
+  }
+  .title-splash {
+    position: absolute;
+    color: var(--color-mc-yellow);
+    font-weight: 700;
+    text-shadow: 2px 2px 0 #3f3f15;
+    white-space: nowrap;
+    transform: rotate(-14deg);
+    animation: splash 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes splash {
+    to {
+      transform: rotate(-14deg) scale(1.07);
+    }
+  }
+}
+
+/* หน้าต่างความก้าวหน้า: โหนดต่อเส้นบนพื้นหิน ใช้กับบทในหน้าแรกและขั้นในหน้าม็อด */
+@layer components {
+  .adv-canvas {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    border: 2px solid;
+    border-color: #373737 #fff #fff #373737;
+    background: #3b3b3d url('./assets/ui/stone-path.png') 0 0 / 64px 64px;
+    box-shadow: inset 0 0 0 2px #000;
+    image-rendering: pixelated;
+    padding: 1.25rem 0.5rem 1rem;
+  }
+  .adv-node {
+    position: relative;
+    display: flex;
+    min-width: 6.75rem;
+    flex: 1 0 0;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.35rem;
+    text-align: center;
+  }
+  .adv-node + .adv-node::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    right: 50%;
+    z-index: 0;
+    height: 8px;
+    width: 100%;
+    border-block: 2px solid #000;
+    background: #fff;
+  }
+  .adv-frame {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    height: 56px;
+    width: 56px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #000;
+    background: #a5a5a5;
+    box-shadow:
+      inset 4px 4px 0 #e4e4e4,
+      inset -4px -4px 0 #6a6a6a;
+  }
+  .adv-node:hover .adv-frame {
+    background: #c4c4c4;
+  }
+  .adv-node[aria-selected='true'] .adv-frame {
+    background: #c08a1c;
+    box-shadow:
+      inset 4px 4px 0 #ffdf6b,
+      inset -4px -4px 0 #7d5410;
+  }
+  .adv-node:focus-visible {
+    outline: none;
+  }
+  .adv-node:focus-visible .adv-frame {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .adv-count {
+    position: absolute;
+    right: 3px;
+    bottom: -1px;
+    color: #fff;
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.4;
+    text-shadow: 2px 2px 0 #202020;
+  }
+  .adv-name {
+    color: #e6e6e6;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-shadow: 1px 1px 0 #000;
+  }
+  .adv-node:hover .adv-name,
+  .adv-node[aria-selected='true'] .adv-name {
+    color: var(--color-gold-200);
+  }
+  /* แถบชื่อสีฟ้า เหมือนตอนชี้ความก้าวหน้าที่ยังไม่ได้ทำ */
+  .adv-banner {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    gap: 0.85rem;
+    border: 2px solid #000;
+    background: #0a6b9b;
+    box-shadow:
+      inset 2px 2px 0 #4fa9d2,
+      inset -2px -2px 0 #074a6c;
+    padding: 0.5rem 1rem;
+    color: #fff;
   }
 }
 
@@ -77,9 +381,7 @@
   border: 3px solid #6b5723;
   box-shadow:
     inset 0 0 0 2px #26221c,
-    inset 0 0 0 4px #9e7c2e,
-    inset 0 0 24px rgba(0, 0, 0, 0.55),
-    0 12px 30px rgba(0, 0, 0, 0.65);
+    inset 0 0 0 4px #9e7c2e;
 }
 
 .stone-brick-frame::before,
@@ -99,21 +401,18 @@
     linear-gradient(#f0c94d, #f0c94d) bottom right / 3px 14px no-repeat;
 }
 
-/* Signature dark glowing callout box matching reference video */
-.callout-pill {
-  background: linear-gradient(180deg, rgba(24, 20, 30, 0.96) 0%, rgba(15, 13, 20, 0.98) 100%);
+/* กล่องอธิบายใต้ฉากและใต้ตาราง ขอบคมแบบกล่องข้อความในเกม */
+.callout-pill,
+.callout-pill-neutral {
   border: 2px solid #e2b84a;
+  background: #151416;
   box-shadow:
-    0 0 18px rgba(226, 184, 74, 0.32),
-    inset 0 0 12px rgba(226, 184, 74, 0.08);
+    0 0 0 2px #000,
+    inset 0 0 0 2px #000;
 }
 
 .callout-pill-neutral {
-  background: linear-gradient(180deg, rgba(22, 19, 26, 0.94) 0%, rgba(14, 12, 18, 0.96) 100%);
-  border: 2px solid rgba(240, 234, 216, 0.72);
-  box-shadow:
-    0 0 14px rgba(0, 0, 0, 0.5),
-    0 0 10px rgba(240, 234, 216, 0.12);
+  border-color: #b9b9b9;
 }
 
 /* Authentic Minecraft dark stone slot bevel (matches reference video) */
@@ -126,36 +425,25 @@
   box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.55);
 }
 
-/* Authentic Minecraft inventory slot bevel */
+/* ช่องเก็บของในเกม */
 .mc-slot {
-  background: linear-gradient(135deg, #1b1f2e 0%, #242a3d 100%);
-  border-top: 2px solid #0c0e16;
-  border-left: 2px solid #0c0e16;
-  border-right: 2px solid #3c445f;
-  border-bottom: 2px solid #3c445f;
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.45);
+  background: #8b8b8b;
+  border: 2px solid;
+  border-color: #373737 #fff #fff #373737;
 }
 
 .mc-slot-result {
-  background: linear-gradient(135deg, #352e22 0%, #443b2a 100%);
-  border-top: 2px solid #1d1810;
-  border-left: 2px solid #1d1810;
-  border-right: 2px solid #d4b25a;
-  border-bottom: 2px solid #d4b25a;
-  box-shadow:
-    inset 0 0 14px rgba(200, 162, 74, 0.2),
-    0 0 18px rgba(200, 162, 74, 0.18);
+  background: #3f372a;
+  border: 2px solid;
+  border-color: #1d1810 #d4b25a #d4b25a #1d1810;
 }
 
-/* Authentic Minecraft #100010 purple-bordered tooltip */
+/* กล่องชื่อไอเทมตอนชี้เมาส์ในเกม */
 .mc-tooltip {
-  background: rgba(16, 0, 16, 0.96);
-  border: 2px solid #100010;
-  outline: 2px solid #5000ff;
-  outline-offset: -4px;
-  box-shadow:
-    inset 0 0 0 1px rgba(80, 0, 255, 0.45),
-    0 10px 28px rgba(0, 0, 0, 0.72);
+  border: 2px solid;
+  border-image: linear-gradient(#5000ff, #28007f) 1;
+  background: #130313;
+  box-shadow: 0 0 0 2px #130313;
 }
 
 .pixelated {
@@ -163,20 +451,18 @@
   image-rendering: crisp-edges;
 }
 
-/* Scrollbar styling */
+/* แถบเลื่อนแบบในเกม: รางดำ ตัวเลื่อนเทามีขอบ */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 12px;
+  height: 12px;
 }
 ::-webkit-scrollbar-track {
-  background: #090b12;
+  background: #000;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2b324b;
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #c8a24a;
+  border: 2px solid;
+  border-color: #c0c0c0 #6a6a6a #6a6a6a #c0c0c0;
+  background: #8b8b8b;
 }
 
 /* Lightweight GPU-composited dashed energy beam for Isometric 3D dioramas */
@@ -198,7 +484,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .iso-dash-line,
-  .iso-dash-line-fast {
+  .iso-dash-line-fast,
+  .title-splash {
     animation: none;
   }
 }
@@ -206,6 +493,6 @@
 /* หน้าที่มีสารบัญแบบแถบ (จอเล็ก) ต้องเผื่อที่ให้หัวเว็บกับแถบ */
 @media (max-width: 1023px) {
   .has-toc section[id] {
-    scroll-margin-top: 8.25rem;
+    scroll-margin-top: 7.75rem;
   }
 }

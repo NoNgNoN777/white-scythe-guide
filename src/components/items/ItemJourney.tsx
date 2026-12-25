@@ -1,8 +1,8 @@
-import { ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 import { getItem } from '../../data/items';
 import { getInputs, getUses, itemHref, type ItemPage } from '../../lib/relations';
 import { ItemIcon } from '../icons/ItemIcon';
+import { ItemSlot } from '../ui/ItemSlot';
 import { Section } from '../ui/Section';
 import { DashArrow } from './DashArrow';
 
@@ -13,18 +13,15 @@ function Node({ itemId, currentId, label }: { itemId: string; currentId: string;
   const href = itemId === currentId ? undefined : itemHref(itemId);
   const content = (
     <>
-      <span aria-hidden="true" className="flex shrink-0">
-        <ItemIcon item={getItem(itemId)} size={30} />
-      </span>
-      <span className="min-w-0 text-[15px] leading-snug text-parchment-50">{label}</span>
+      <ItemSlot itemId={itemId} size={40} />
+      <span className="min-w-0 text-base leading-snug">{label}</span>
     </>
   );
-  const box = 'flex min-h-11 items-center gap-2.5 rounded-lg border border-obsidian-700 bg-obsidian-950 px-2.5 py-1.5';
+  const box = 'flex min-h-11 items-center gap-3';
 
   return href ? (
-    <a href={href} className={`${box} transition-colors hover:border-gold-400`}>
+    <a href={href} className={`${box} text-white underline decoration-parchment-400 underline-offset-4 hover:text-gold-200 hover:decoration-current`}>
       {content}
-      <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
     </a>
   ) : (
     <div className={box}>{content}</div>
@@ -32,7 +29,7 @@ function Node({ itemId, currentId, label }: { itemId: string; currentId: string;
 }
 
 function ColumnTitle({ children }: { children: string }) {
-  return <h3 className="text-sm font-semibold text-parchment-300">{children}</h3>;
+  return <h3 className="text-sm text-parchment-300">{children}</h3>;
 }
 
 export function ItemJourney({ page }: { page: ItemPage }) {
@@ -47,13 +44,13 @@ export function ItemJourney({ page }: { page: ItemPage }) {
   return (
     <Section
       titleTh={uses.length > 0 ? 'ชิ้นนี้มาจากไหน เอาไปทำอะไร' : 'ชิ้นนี้ได้มาจากไหน'}
-      leadTh="ชิ้นที่มีลูกศร › กดเปิดดูต่อได้"
+      leadTh="ชิ้นที่ขีดเส้นใต้กดเปิดดูต่อได้"
     >
       <div
-        className={`grid items-center gap-2 ${
+        className={`grid items-center gap-2 sm:justify-start sm:gap-x-7 ${
           uses.length > 0
-            ? 'sm:grid-cols-[minmax(0,1fr)_auto_auto_auto_minmax(0,1fr)]'
-            : 'sm:grid-cols-[minmax(0,1fr)_auto_auto]'
+            ? 'sm:grid-cols-[minmax(0,auto)_auto_auto_auto_minmax(0,auto)]'
+            : 'sm:grid-cols-[minmax(0,auto)_auto_auto]'
         }`}
       >
         <div className="grid min-w-0 gap-2">
@@ -76,7 +73,7 @@ export function ItemJourney({ page }: { page: ItemPage }) {
               {sources.map((source) => (
                 <p
                   key={source.textTh}
-                  className="rounded-lg border border-obsidian-700 bg-obsidian-950 px-3 py-2 text-[15px] leading-relaxed text-parchment-100"
+                  className="text-base leading-relaxed text-parchment-50"
                 >
                   {source.textTh}
                 </p>
@@ -87,11 +84,11 @@ export function ItemJourney({ page }: { page: ItemPage }) {
 
         <DashArrow />
 
-        <div className="flex flex-col items-center gap-2 rounded-[10px] border-2 border-gold-400 bg-gold-500/15 p-4 text-center sm:max-w-44">
-          <span aria-hidden="true">
-            <ItemIcon item={item} size={52} />
+        <div className="flex flex-col items-center gap-2 text-center sm:max-w-44">
+          <span aria-hidden="true" className="mc-slot-result flex h-24 w-24 items-center justify-center">
+            <ItemIcon item={item} size={64} />
           </span>
-          <span className="text-[15px] font-semibold text-parchment-50">{item.nameTh}</span>
+          <span className="text-base font-bold text-white">{item.nameTh}</span>
         </div>
 
         {uses.length > 0 && (
@@ -106,7 +103,7 @@ export function ItemJourney({ page }: { page: ItemPage }) {
                 <button
                   type="button"
                   onClick={() => setShowAll(true)}
-                  className="min-h-10 cursor-pointer rounded-lg border border-gold-400/50 text-sm font-semibold text-gold-200 hover:bg-gold-500/15"
+                  className="mc-btn min-h-10 text-[15px]"
                 >
                   ดูอีก {uses.length - FIRST_USES} ชิ้น
                 </button>

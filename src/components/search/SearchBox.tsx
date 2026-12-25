@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { MapPin, Search, X } from 'lucide-react';
 import { getItem } from '../../data/items';
 import { search, SEARCH_GROUPS, type SearchEntry } from '../../lib/search';
 import { ItemIcon } from '../icons/ItemIcon';
+import { PixelIcon } from '../icons/PixelIcon';
 
 /** ช่องค้นหาบนหัวเว็บ จอเล็กเป็นปุ่มแว่นขยายที่กางช่องเต็มความกว้าง */
 export function SearchBox() {
@@ -62,7 +62,7 @@ export function SearchBox() {
   return (
     <div
       ref={rootRef}
-      className="shrink-0 sm:relative sm:w-80"
+      className="ml-auto shrink-0 sm:relative sm:w-80"
       onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
@@ -72,16 +72,16 @@ export function SearchBox() {
         aria-label={open ? 'ปิดช่องค้นหา' : 'ค้นหา'}
         onPointerDown={(event) => event.stopPropagation()}
         onClick={() => setOpen(!open)}
-        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-obsidian-700 text-gold-200 sm:hidden"
+        className="mc-btn min-h-10 w-11 px-0 sm:hidden"
       >
-        {open ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
+        <PixelIcon name={open ? 'close' : 'search'} />
       </button>
 
       <div
-        className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full border-b border-gold-500/25 bg-obsidian-950 p-3 sm:static sm:block sm:border-0 sm:bg-transparent sm:p-0`}
+        className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full border-b-2 border-black bg-obsidian-900 p-3 sm:static sm:block sm:border-0 sm:bg-transparent sm:p-0`}
       >
         <div className="relative">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gold-400" />
+          <PixelIcon name="search" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-parchment-300" />
           <input
             ref={inputRef}
             type="search"
@@ -100,7 +100,7 @@ export function SearchBox() {
             }}
             onFocus={() => setOpen(true)}
             onKeyDown={onKeyDown}
-            className="min-h-10 w-full rounded-lg border border-obsidian-700 bg-obsidian-950 pr-3 pl-9 text-base text-parchment-100 placeholder:text-parchment-400 focus:border-gold-400"
+            className="mc-input pr-3 pl-10 text-base"
           />
         </div>
 
@@ -109,7 +109,7 @@ export function SearchBox() {
             id="search-results"
             role="listbox"
             aria-label="ผลค้นหา"
-            className="mt-2 max-h-[70vh] overflow-y-auto rounded-lg border border-obsidian-700 bg-obsidian-900 p-1.5 shadow-2xl sm:absolute sm:right-0 sm:w-[26rem]"
+            className="mt-2 max-h-[70vh] overflow-y-auto border-2 border-parchment-300 bg-black p-1.5 sm:absolute sm:right-0 sm:w-[26rem]"
           >
             {results.length === 0 && <p className="px-3 py-3 text-sm text-parchment-300">ไม่พบ ลองพิมพ์ชื่ออังกฤษ</p>}
             {SEARCH_GROUPS.map(({ type, labelTh }) => {
@@ -117,7 +117,7 @@ export function SearchBox() {
               if (group.length === 0) return null;
               return (
                 <div key={type} role="group" aria-label={labelTh}>
-                  <p className="px-2 pt-2 pb-1 text-xs font-semibold text-parchment-300">{labelTh}</p>
+                  <p className="px-2 pt-2 pb-1 text-xs text-parchment-300">{labelTh}</p>
                   {group.map(({ entry, index }) => (
                     <a
                       key={`${entry.href} ${entry.titleTh}`}
@@ -127,17 +127,17 @@ export function SearchBox() {
                       href={entry.href}
                       onClick={() => finish(entry)}
                       onMouseMove={() => setActive(index)}
-                      className={`flex min-h-11 items-center gap-2.5 rounded-md px-2 py-1.5 ${index === active ? 'bg-gold-500/15' : ''}`}
+                      className={`flex min-h-11 items-center gap-2.5 px-2 py-1.5 ${index === active ? 'bg-obsidian-700' : ''}`}
                     >
                       <span aria-hidden="true" className="flex w-7 shrink-0 justify-center">
                         {entry.iconItemId ? (
                           <ItemIcon item={getItem(entry.iconItemId)} size={26} />
                         ) : (
-                          <MapPin className="h-5 w-5 text-sky-300" />
+                          <ItemIcon item={getItem('yggdrasil:expedition_map')} size={24} />
                         )}
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[15px] leading-snug text-parchment-50">{entry.titleTh}</span>
+                        <span className={`block text-[15px] leading-snug ${index === active ? 'text-gold-200' : 'text-white'}`}>{entry.titleTh}</span>
                         <span className="block truncate text-xs text-parchment-300">{entry.subtitle}</span>
                       </span>
                     </a>

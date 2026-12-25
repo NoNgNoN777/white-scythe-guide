@@ -1,7 +1,14 @@
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { PixelIcon } from '../icons/PixelIcon';
 
-export function CopyButton({ text }: { text: string }) {
+interface CopyButtonProps {
+  text: string;
+  /** ใช้เมื่อวางทับภาพ ข้อความจะโผล่เฉพาะตอนคัดลอกแล้ว */
+  iconOnly?: boolean;
+  className?: string;
+}
+
+export function CopyButton({ text, iconOnly = false, className = '' }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -18,18 +25,12 @@ export function CopyButton({ text }: { text: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex shrink-0 cursor-pointer items-center gap-1 min-h-10 rounded-md border border-obsidian-700 bg-obsidian-900 px-3 text-xs text-parchment-200 hover:border-gold-400/50 hover:text-gold-200"
       aria-label={`คัดลอก ${text}`}
+      title={`คัดลอก ${text}`}
+      className={`mc-btn min-h-10 shrink-0 text-sm ${iconOnly ? 'px-2.5' : 'px-3'} ${className}`}
     >
-      {copied ? (
-        <>
-          <Check className="h-3 w-3 text-emerald-400" /> คัดลอกแล้ว
-        </>
-      ) : (
-        <>
-          <Copy className="h-3 w-3" /> คัดลอก
-        </>
-      )}
+      <PixelIcon name={copied ? 'check' : 'copy'} size={18} />
+      {copied ? 'คัดลอกแล้ว' : !iconOnly && 'คัดลอก'}
     </button>
   );
 }

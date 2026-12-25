@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { TriangleAlert } from 'lucide-react';
 import type { InteractiveTierShowcase, TierAccent } from '../../types/guide';
 import { getItem } from '../../data/items';
 import { SuccessBurst } from '../common/SuccessBurst';
 import { ItemIcon } from '../icons/ItemIcon';
+import { PixelIcon } from '../icons/PixelIcon';
 
 const ACCENT_COLOR: Record<TierAccent, string> = {
   green: '#6ee7b7',
@@ -47,26 +47,24 @@ export function InteractiveTierPanel({ showcase }: InteractiveTierPanelProps) {
     <div className="space-y-4">
       {/* Header */}
       <div>
-        <h3 className="mt-1 text-lg font-bold text-parchment-50">
+        <h3 className="text-xl leading-snug font-bold text-white">
           {showcase.titleTh}
         </h3>
         {showcase.subtitleTh && (
-          <p className="mt-0.5 text-xs text-parchment-300">
+          <p className="mt-1 text-sm leading-relaxed text-parchment-200">
             {showcase.subtitleTh}
           </p>
         )}
       </div>
 
       {/* Stone-Brick Frame */}
-      <div className="stone-brick-frame rounded-md p-5 sm:p-6">
+      <div className="stone-brick-frame p-5 sm:p-6">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-[auto_minmax(0,1fr)] md:items-center">
           {/* Left Preview: Main Item + 2 Sub Material Slots */}
-          <div className="mx-auto flex flex-col items-center gap-2 rounded-sm border-2 border-[#161410] bg-[#1e1b16]/85 p-3 shadow-[0_8px_20px_rgba(0,0,0,0.65)]">
+          <div className="mx-auto flex flex-col items-center gap-2 border-2 border-[#161410] bg-[#1e1b16]/85 p-3">
             <div
-              className="mc-slot-result relative flex h-24 w-24 items-center justify-center rounded-sm transition-shadow duration-300"
-              style={{
-                boxShadow: `inset 0 0 22px ${tierColor}66, 0 0 0 2px ${tierColor}, 0 0 18px ${tierColor}55`,
-              }}
+              className="mc-slot-result relative flex h-24 w-24 items-center justify-center"
+              style={{ boxShadow: `0 0 0 2px #000, 0 0 0 4px ${tierColor}` }}
             >
               {changeCount > 0 && (
                 <SuccessBurst
@@ -100,7 +98,7 @@ export function InteractiveTierPanel({ showcase }: InteractiveTierPanelProps) {
                   >
                     <ItemIcon item={ingItem} size={32} />
                     {(ing.count ?? 1) > 1 && (
-                      <span className="absolute right-1 bottom-0.5 font-mono text-xs font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">
+                      <span className="absolute right-1 bottom-0 text-sm font-bold text-white [text-shadow:2px_2px_0_#000]">
                         {ing.count}
                       </span>
                     )}
@@ -109,13 +107,13 @@ export function InteractiveTierPanel({ showcase }: InteractiveTierPanelProps) {
               })}
             </div>
 
-            <span className="max-w-[112px] text-center text-xs leading-snug font-semibold text-gold-200">
+            <span className="max-w-[112px] text-center text-sm leading-snug font-bold text-white">
               {mainItem.nameTh}
             </span>
           </div>
 
           {/* Right Stacked Tier Rows */}
-          <div className="space-y-2.5 rounded-sm border-2 border-[#161410] bg-[#1b1813]/85 p-2.5">
+          <div className="space-y-2 border-2 border-[#161410] bg-[#1b1813]/85 p-2">
             {showcase.rows.map((row, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -123,15 +121,15 @@ export function InteractiveTierPanel({ showcase }: InteractiveTierPanelProps) {
                   key={row.id}
                   type="button"
                   onClick={() => selectRow(idx)}
-                  className={`flex w-full cursor-pointer items-center gap-3.5 rounded-sm border-2 px-4 py-3 text-left transition-all ${
+                  className={`flex w-full cursor-pointer items-center gap-3.5 border-2 px-3 py-2.5 text-left ${
                     isActive
-                      ? 'border-[#f5d56e] bg-[#d9a23b] text-[#1c160c] shadow-[0_0_20px_rgba(217,162,59,0.38)]'
-                      : 'border-[#252019] bg-[#453e33]/92 text-[#c8bfa8] hover:border-[#8e7442] hover:bg-[#52493b]'
+                      ? 'border-[#f5d56e] bg-[#d9a23b] text-[#1c160c]'
+                      : 'border-[#252019] bg-[#453e33]/92 text-[#d8d0bc] hover:border-white'
                   }`}
                 >
                   {/* Pixel Badge */}
                   <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border-2 font-mono text-sm font-bold ${
+                    className={`flex h-10 w-15 shrink-0 items-center justify-center border-2 text-[15px] font-bold whitespace-nowrap ${
                       isActive
                         ? 'border-[#1c160c] bg-[#1c160c]/15 text-[#1c160c]'
                         : 'border-[#252019] bg-[#2a251e]'
@@ -150,9 +148,7 @@ export function InteractiveTierPanel({ showcase }: InteractiveTierPanelProps) {
                       {row.titleTh}
                     </div>
                     <div
-                      className={`text-xs sm:truncate sm:text-[13px] ${
-                        isActive ? 'text-[#2e2412] font-medium' : 'text-parchment-300'
-                      }`}
+                      className={`text-[13px] leading-snug ${isActive ? 'text-[#2e2412]' : 'text-parchment-200'}`}
                     >
                       {row.subtitleTh}
                     </div>
@@ -164,14 +160,11 @@ export function InteractiveTierPanel({ showcase }: InteractiveTierPanelProps) {
         </div>
       </div>
 
-      {/* Signature Glowing Callout Box */}
+      {/* กล่องอธิบายระดับที่เลือก */}
       <div className="flex justify-center">
         <div
-          className="callout-pill w-full max-w-2xl rounded-xl px-6 py-3.5 text-center transition-[border-color,box-shadow] duration-300"
-          style={{
-            borderColor: calloutColor,
-            boxShadow: `0 0 18px ${calloutColor}52, inset 0 0 12px ${calloutColor}14`,
-          }}
+          className="callout-pill w-full max-w-2xl px-5 py-3 text-center"
+          style={{ borderColor: calloutColor }}
         >
           <AnimatePresence mode="wait">
             <motion.p
@@ -184,7 +177,7 @@ export function InteractiveTierPanel({ showcase }: InteractiveTierPanelProps) {
               style={{ color: calloutColor }}
             >
               {activeRow?.isWarning && (
-                <TriangleAlert className="mr-1.5 inline h-4 w-4 align-[-2px]" aria-label="ข้อควรรู้" />
+                <PixelIcon name="warn" className="mr-2 inline align-[-3px]" />
               )}
               {activeRow?.calloutTh}
             </motion.p>

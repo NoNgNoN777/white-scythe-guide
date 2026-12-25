@@ -10,6 +10,10 @@ export const yggdrasilBasinGuide: ModGuide = {
   thaiSubtitle: 'แอ่งต้นไม้โลก • เขาวงกตแก่นไม้ 10 ชั้น • เมืองท่า Rootbank',
   taglineTh: 'ต้นไม้โลกยักษ์ มีเมืองท่าและดันเจี้ยนในลำต้น',
   iconItemId: 'yggdrasil:root_key',
+  coverImage: {
+    src: './assets/guides/heartwood-hall.webp',
+    captionTh: 'ห้องตู้สมบัติชั้นล่างสุดของ Heartwood ภาพเรนเดอร์จากโครงสร้างในม็อด',
+  },
   category: 'worldgen-temples',
   badges: ['custom-mod'],
   summaryTh:
